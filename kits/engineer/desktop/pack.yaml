@@ -8,6 +8,7 @@ project:
     plans: plans/
     docs: docs/
     data: .heykit/
+  suggest: { repos: true }
 entities: [plan, task, issue, journal]
 views: [overview, board, issues, roadmap, journal, console]
 agents:
@@ -24,3 +25,31 @@ actions:
   - { id: fix-it, label: "Sửa issue", skill: fix, args: "{{item.title}}", on: [issue] }
   - { id: journal-it, label: "Ghi journal", skill: journal, args: "{{item.title}}", on: [plan] }
   - { id: pm-triage, label: "PM: triage", agent: pm, on: [] }
+import:
+  folders:
+    - { path: "plans/{yymmdd-hhmm}-{slug}", holds: "plan.md and phase-NN-<name>.md files of one plan" }
+    - { path: "plans/reports", holds: "reports" }
+    - { path: "plans/journals", holds: "journal entries" }
+    - { path: "docs", holds: "project documentation" }
+    - { path: "docs/imported", holds: "documents with no better place; listed in the summary" }
+  map:
+    - from: [jira-export, azure-devops-export, trello-export, issue-list]
+      entity: issue
+      how: "One issue per defect-like row (type Bug, Defect, Incident): title, severity from priority, status mapped to open, triaged, fixing or closed; source names the file and the key or row."
+    - from: [jira-export, azure-devops-export, trello-export, task-list, wbs, ms-project]
+      entity: task
+      place: "plans/{yymmdd-hhmm}-{slug}"
+      how: "Rows that are work, not defects, become tasks in the phase files of a first plan (status draft until the user approves it); estimate in hours when given; the body cites file and row."
+    - from: [spec, architecture, readme, confluence-export, notion-export]
+      place: "docs"
+      how: "Documentation moves or is copied into docs/, keeping its folder names. Documentation inside a git repository stays where it is."
+    - from: [office-folder, generic]
+      place: "docs/imported"
+      how: "Kept as they are and listed in the summary."
+    - from: [git-repo]
+      how: "Read for context only: languages, build and test commands, README. Never moved, renamed or edited."
+    - from: [ai-tool-setup]
+      how: "Rules from CLAUDE.md, AGENTS.md, .cursor and the like are read; useful ones are proposed as additions to the project's CLAUDE.md. The files stay."
+  naming:
+    - "Plan folders: plans/<YYMMDD-HHMM>-<slug>/, slug in lower case ASCII joined by -."
+    - "Phase files: phase-01-<name>.md, numbered in order."
