@@ -7,6 +7,7 @@ project:
   paths:
     customers: customers/
     data: .heykit/
+  suggest: { documents: [docx, xlsx, pptx, pdf] }
 entities: [opportunity, customer, artifact, requirement, meeting, task]
 views: [overview, pipeline, artifacts, requirements, meetings]
 agents:
@@ -22,3 +23,43 @@ actions:
   - { id: draft-it, label: "Viết proposal", skill: draft, args: "{{item.id}}", on: [opportunity, artifact] }
   - { id: consistency-it, label: "Kiểm tra nhất quán", skill: consistency, args: "{{item.id}}", on: [opportunity, artifact] }
   - { id: recap-it, label: "Tóm tắt cuộc họp", skill: recap, args: "{{item.id}}", on: [meeting] }
+import:
+  folders:
+    - { path: "customers/{customer}", holds: "customer.yaml: one customer" }
+    - { path: "customers/{customer}/{opportunity}", holds: "opportunity.yaml and requirements.yaml of one deal" }
+    - { path: "customers/{customer}/{opportunity}/meetings", holds: "meeting notes, one {date}-{slug}.md each" }
+    - { path: "customers/{customer}/{opportunity}/artifacts/{type}/{name}", holds: "one document: meta.yaml and current.<ext>; older copies in imported/" }
+    - { path: "customers/{customer}/{opportunity}/plan", holds: "WBS, timeline and project plan files of the deal" }
+    - { path: "customers/{customer}/{opportunity}/other", holds: "files the import could not place; listed in the summary for the user to sort" }
+  map:
+    - from: [office-folder, rfp, proposal, wbs, generic]
+      entity: customer
+      how: "One customer per company the material is for. The name comes from folder and document titles and is confirmed with the user."
+    - from: [office-folder, rfp, proposal, wbs, generic]
+      entity: opportunity
+      how: "One opportunity per deal. customer links to the customer above. stage, value, due and contact are asked, never guessed. ai_allowed is the user's answer to the consent question."
+    - from: [rfp]
+      entity: artifact
+      place: "customers/{customer}/{opportunity}/artifacts/{type}/{name}"
+      how: "type rfp, source customer; the file becomes current.<ext>. Requirements are drawn from it afterwards with the intake skill (R-01, R-02...), each citing page or section."
+    - from: [proposal, estimate, architecture, contract, deck, spec, office-folder]
+      entity: artifact
+      place: "customers/{customer}/{opportunity}/artifacts/{type}/{name}"
+      how: "type from the document's role (proposal, estimate, architecture, sow for a contract, deck); source customer when the customer sent it, otherwise ours. The newest file becomes current.<ext>, older copies go to imported/ beside it. No version is frozen: only the user freezes."
+    - from: [meeting-notes]
+      entity: meeting
+      place: "customers/{customer}/{opportunity}/meetings"
+      how: "date and attendees from the notes; the body keeps the notes and a todo list. The original file is kept as an artifact of type minutes."
+    - from: [wbs, ms-project, task-list, trello-export, jira-export, azure-devops-export]
+      entity: task
+      place: "customers/{customer}/{opportunity}/plan"
+      how: "One task per row or card: title, status (todo, doing, done), due; opportunity links to the deal; the body names the file, sheet and row. The file itself goes to plan/."
+    - from: [notion-export, confluence-export, generic, readme]
+      place: "customers/{customer}/{opportunity}/other"
+      how: "Kept as they are and listed in the summary; documents whose role becomes clear when read are mapped as above instead."
+    - from: [git-repo, ai-tool-setup]
+      how: "Read for context only; never moved or edited."
+  naming:
+    - "Folder names: lower case ASCII, words joined by -, accents removed (Nova Bank Data Assistant -> novabank/data-assistant)."
+    - "Meeting files: YYYY-MM-DD-<slug>.md."
+    - "Requirement ids R-01, R-02... are given once and never renumbered."

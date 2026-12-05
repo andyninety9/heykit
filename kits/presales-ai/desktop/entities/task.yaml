@@ -3,7 +3,7 @@ label: Task
 title_field: title
 storage:
   kind: markdown-dir
-  dir: .heykit/tasks
+  dir: .heykit/presales/tasks
 fields:
   title: { type: string, label: Tiêu đề, required: true }
   status:

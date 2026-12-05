@@ -1,6 +1,6 @@
 id: presales-ai
 name: Presales AI Kit
-version: 0.1.1
+version: 0.1.2
 description: Skills and an agent for presales work, from RFP intake to a consistent, versioned proposal
 runtimes: [claude-code]
 skills:
@@ -8,4 +8,4 @@ skills:
 agents: [presales-pm]
 rules: [presales]
 requires:
-  heykit: ">=0.1.0"
+  heykit: ">=0.2.0"
