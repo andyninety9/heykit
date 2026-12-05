@@ -30,6 +30,8 @@ Outcome / Constraints / Non-goals / Acceptance criteria (copy from brainstorm).
 How to undo the whole plan.
 ```
 
+The frontmatter is YAML and must parse, or the plan drops out of the board. Put a value in single quotes when it starts with a quote, `[`, `{`, `*`, `&` or `!`, or contains `: ` or ` #`; double any single quote inside it: `outcome: '"a b" selects both; it''s done.'`
+
 The phase `Status` column and the frontmatter `status` are kept in sync by {{cmd:cook}}.
 
 ## phase-NN-<name>.md

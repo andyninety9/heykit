@@ -15,6 +15,10 @@ hooks:
   - id: rules-reminder
     event: user_prompt
     run: heykit hook rules-reminder
+  - id: frontmatter-check
+    event: post_tool
+    match: [write, edit]
+    run: heykit hook frontmatter-check
   - id: plan-next-step
     event: subagent_stop
     run: heykit hook plan-next-step
