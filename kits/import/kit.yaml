@@ -1,0 +1,10 @@
+id: import
+name: Import Kit
+version: 0.1.0
+description: Brings an existing project folder into HeyKit, whatever tool it came from, through one reviewed and undoable proposal
+runtimes: [claude-code]
+skills:
+  core: [import]
+agents: [migrator]
+requires:
+  heykit: ">=0.2.0"
