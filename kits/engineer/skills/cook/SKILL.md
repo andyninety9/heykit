@@ -7,6 +7,11 @@ modes: [default, fast, auto, interactive]
 suggested_alias: c
 follows: [plan]
 precedes: [test, review]
+next:
+  - skill: test
+    label: Chạy test
+  - skill: review
+    label: Review
 ---
 
 # Cook

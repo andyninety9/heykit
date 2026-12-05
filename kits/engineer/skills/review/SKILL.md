@@ -7,6 +7,11 @@ modes: [pending, pr, commit, codebase]
 suggested_alias: rv
 follows: [cook, fix, test]
 precedes: [ship]
+next:
+  - skill: ship
+    label: Ship
+  - skill: security
+    label: Kiểm tra bảo mật
 ---
 
 # Review

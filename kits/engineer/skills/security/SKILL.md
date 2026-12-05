@@ -7,6 +7,9 @@ modes: [scan, threat, fix]
 suggested_alias: sec
 follows: [review]
 precedes: [ship]
+next:
+  - skill: ship
+    label: Ship
 ---
 
 # Security

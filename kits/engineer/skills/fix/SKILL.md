@@ -7,6 +7,11 @@ modes: [default, quick, review]
 suggested_alias: f
 follows: [debug]
 precedes: [test, review]
+next:
+  - skill: test
+    label: Chạy test
+  - skill: review
+    label: Review
 ---
 
 # Fix

@@ -7,6 +7,9 @@ modes: [run, create, update, audit, ui]
 suggested_alias: t
 follows: [cook, fix]
 precedes: [review]
+next:
+  - skill: review
+    label: Review
 ---
 
 # Test

@@ -7,6 +7,9 @@ modes: [fast, hard, parallel]
 suggested_alias: p
 follows: [brainstorm]
 precedes: [cook]
+next:
+  - skill: cook
+    label: Duyệt và cook
 ---
 
 # Plan

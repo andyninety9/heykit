@@ -6,6 +6,9 @@ args: "[idea] [--ask]"
 modes: [default, ask]
 suggested_alias: bs
 precedes: [plan]
+next:
+  - skill: plan
+    label: Lên plan
 ---
 
 # Brainstorm

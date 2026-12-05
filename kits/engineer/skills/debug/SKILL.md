@@ -6,6 +6,9 @@ args: "[symptom | issue | log path] [--trace|--ci|--perf|--ui]"
 modes: [bug, trace, ci, perf, ui]
 suggested_alias: d
 precedes: [fix]
+next:
+  - skill: fix
+    label: Sửa lỗi
 ---
 
 # Debug

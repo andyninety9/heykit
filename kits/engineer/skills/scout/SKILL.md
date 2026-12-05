@@ -6,6 +6,11 @@ args: "[question | name | area] [--parallel]"
 modes: [default, parallel]
 suggested_alias: sc
 precedes: [plan, debug]
+next:
+  - skill: plan
+    label: Lên plan
+  - skill: debug
+    label: Tìm nguyên nhân
 ---
 
 # Scout
