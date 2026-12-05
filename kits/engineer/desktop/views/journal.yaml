@@ -1,0 +1,11 @@
+id: journal
+type: timeline
+label: Journal
+entity: journal
+card:
+  title: title
+  badges: [kind]
+  meta: [date]
+options:
+  date_field: date
+  order: desc

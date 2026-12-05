@@ -1,0 +1,8 @@
+id: issues
+type: table
+label: Issues
+entity: issue
+columns: [title, severity, status, source, plan]
+options:
+  sort: { field: severity, dir: asc }
+  row_actions: [debug-it, fix-it, plan-it]

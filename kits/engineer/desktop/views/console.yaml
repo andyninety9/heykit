@@ -1,0 +1,5 @@
+id: console
+type: agent-console
+label: Agent console
+options:
+  show: [runs, logs, changes]

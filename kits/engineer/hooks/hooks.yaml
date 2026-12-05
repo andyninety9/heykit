@@ -1,0 +1,20 @@
+hooks:
+  - id: privacy-block
+    event: pre_tool
+    match: [read, write, edit, shell]
+    run: heykit hook privacy-block
+    on_error: closed
+    timeout_ms: 3000
+  - id: scout-block
+    event: pre_tool
+    match: [read, shell]
+    run: heykit hook scout-block
+  - id: session-init
+    event: session_start
+    run: heykit hook session-init
+  - id: rules-reminder
+    event: user_prompt
+    run: heykit hook rules-reminder
+  - id: plan-next-step
+    event: subagent_stop
+    run: heykit hook plan-next-step

@@ -1,0 +1,26 @@
+id: engineer
+name: Dev Workspace
+version: 0.1.0
+shell: ">=0.1"
+project:
+  detect: [".git", "package.json", "*.sln", "plans"]
+  paths:
+    plans: plans/
+    docs: docs/
+    data: .heykit/
+entities: [plan, task, issue, journal]
+views: [overview, board, issues, roadmap, journal, console]
+agents:
+  - id: pm
+    agent: pm
+    label: PM
+    tools: ["mcp:workspace"]
+    triggers: [on_open, daily, manual]
+actions:
+  - { id: plan-it, label: "Lên plan", skill: plan, args: "{{item.title}}", on: [issue, task] }
+  - { id: cook-it, label: "Cook task", skill: cook, args: "{{item.phase}}", on: [task] }
+  - { id: review-it, label: "Chạy review", skill: review, args: "--pending", on: [task] }
+  - { id: debug-it, label: "Debug", skill: debug, args: "{{item.title}}", on: [issue] }
+  - { id: fix-it, label: "Sửa issue", skill: fix, args: "{{item.title}}", on: [issue] }
+  - { id: journal-it, label: "Ghi journal", skill: journal, args: "{{item.title}}", on: [plan] }
+  - { id: pm-triage, label: "PM: triage", agent: pm, on: [] }

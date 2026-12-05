@@ -1,0 +1,17 @@
+id: board
+type: board
+label: Board
+entity: task
+group_by: status
+card:
+  title: title
+  badges: [priority, assignee]
+  meta: [estimate, phase]
+columns: [backlog, todo, doing, review, done]
+on_move:
+  doing: { suggest_action: cook-it }
+  review: { suggest_action: review-it }
+options:
+  collapse: [done]
+  wip: { doing: 3 }
+  filters: [all, mine, agent, p0]

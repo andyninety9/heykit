@@ -1,0 +1,22 @@
+id: journal
+label: Journal
+title_field: title
+storage:
+  kind: markdown-dir
+  dir: plans/journals
+fields:
+  title: { type: string, label: Tiêu đề, required: true }
+  date: { type: date, label: Ngày, required: true }
+  kind:
+    type: enum
+    label: Loại
+    values: [plan, cook, fix, ship, incident, decision]
+    value_labels:
+      plan: Lập plan
+      cook: Cook
+      fix: Sửa lỗi
+      ship: Phát hành
+      incident: Sự cố
+      decision: Quyết định
+  plan: { type: string, label: Plan }
+  tags: { type: list, label: Tag }

@@ -1,0 +1,12 @@
+id: overview
+type: dashboard
+label: Overview
+options:
+  widgets:
+    - { kind: plan-progress, entity: plan, filter: { status: [approved, in-progress] } }
+    - { kind: count, entity: task, label: "Task đang mở", filter: { status: [backlog, todo, doing, review] }, breakdown: status }
+    - { kind: count, entity: issue, label: "Issue mở", filter: { status: [open, triaged, fixing] }, breakdown: severity }
+    - { kind: pull-requests, label: "PR chờ" }
+    - { kind: agent-summary, agent: pm, label: "Tóm tắt đầu ngày" }
+    - { kind: queue, entity: task, label: "Hàng việc tiếp theo", sort: { field: priority, dir: asc }, limit: 4 }
+    - { kind: activity, limit: 10 }

@@ -1,0 +1,11 @@
+id: engineer
+name: Engineer Kit
+version: 0.1.1
+description: Skills and agents for the software development lifecycle, from contract to pull request
+runtimes: [claude-code]
+skills:
+  core: [brainstorm, plan, cook, test, debug, fix, review, ship, scout, security, git, journal]
+agents: [planner, implementer, tester, reviewer, debugger, explorer, counsel, pm]
+rules: [workflow, development, decisions, delegation]
+requires:
+  heykit: ">=0.1.0"

@@ -1,0 +1,28 @@
+id: plan
+label: Plan
+title_field: title
+storage:
+  kind: plan-dir
+  glob: "plans/*/plan.md"
+fields:
+  title: { type: string, label: Tên, required: true }
+  outcome: { type: text, label: Outcome }
+  status:
+    type: enum
+    label: Trạng thái
+    values: [draft, approved, in-progress, done, archived]
+    value_labels:
+      draft: Nháp
+      approved: Đã duyệt
+      in-progress: Đang làm
+      done: Xong
+      archived: Lưu trữ
+    default: draft
+  priority:
+    type: enum
+    label: Ưu tiên
+    values: [P0, P1, P2, P3]
+    value_labels: { P0: Khẩn cấp, P1: Cao, P2: Trung bình, P3: Thấp }
+  created: { type: date, label: Ngày tạo }
+  phases: { type: list, label: Phase }
+  progress: { type: number, label: Tiến độ, unit: "%" }

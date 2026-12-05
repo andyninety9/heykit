@@ -1,0 +1,11 @@
+id: roadmap
+type: timeline
+label: Roadmap
+entity: plan
+card:
+  title: title
+  badges: [status]
+  meta: [progress]
+options:
+  start_field: created
+  children: phases

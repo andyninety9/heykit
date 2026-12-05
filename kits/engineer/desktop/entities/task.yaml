@@ -1,0 +1,37 @@
+id: task
+label: Task
+title_field: title
+storage:
+  kind: plan-checklist
+  glob: "plans/*/phase-*.md"
+  fallback:
+    kind: markdown-dir
+    dir: .heykit/tasks
+fields:
+  title: { type: string, label: Tiêu đề, required: true }
+  status:
+    type: enum
+    label: Trạng thái
+    values: [backlog, todo, doing, review, done]
+    value_labels:
+      backlog: Chưa xếp
+      todo: Cần làm
+      doing: Đang làm
+      review: Chờ review
+      done: Xong
+    default: todo
+  priority:
+    type: enum
+    label: Ưu tiên
+    values: [P0, P1, P2, P3]
+    value_labels: { P0: Khẩn cấp, P1: Cao, P2: Trung bình, P3: Thấp }
+    default: P2
+  assignee:
+    type: enum
+    label: Người làm
+    values: [me, agent]
+    value_labels: { me: Bạn, agent: Agent }
+    default: me
+  estimate: { type: number, label: Ước lượng, unit: h }
+  phase: { type: string, label: Phase }
+  plan: { type: string, label: Plan }

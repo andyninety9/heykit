@@ -1,0 +1,32 @@
+id: issue
+label: Issue
+title_field: title
+storage:
+  kind: github-issues
+  fallback:
+    kind: markdown-dir
+    dir: .heykit/issues
+fields:
+  title: { type: string, label: Tiêu đề, required: true }
+  severity:
+    type: enum
+    label: Mức độ
+    values: [P0, P1, P2, P3]
+    value_labels: { P0: Khẩn cấp, P1: Cao, P2: Trung bình, P3: Thấp }
+    default: P2
+  status:
+    type: enum
+    label: Trạng thái
+    values: [open, triaged, fixing, closed]
+    value_labels: { open: Mở, triaged: Đã phân loại, fixing: Đang sửa, closed: Đã đóng }
+    default: open
+  state:
+    type: enum
+    label: Trạng thái GitHub
+    values: [open, closed]
+    value_labels: { open: Mở, closed: Đã đóng }
+  labels: { type: list, label: Nhãn }
+  source: { type: string, label: Nguồn }
+  url: { type: string, label: URL }
+  plan: { type: ref, label: Plan, entity: plan }
+  phase: { type: string, label: Phase }
