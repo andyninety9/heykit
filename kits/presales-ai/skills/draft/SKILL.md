@@ -6,6 +6,9 @@ args: "<customer>/<opportunity> [proposal|sow] [--name <doc-name>]"
 modes: [proposal, sow]
 follows: [solution, estimate]
 precedes: [consistency]
+next:
+  - skill: consistency
+    label: Kiểm tra nhất quán
 ---
 
 # Draft

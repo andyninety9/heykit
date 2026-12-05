@@ -5,6 +5,11 @@ when_to_use: When a customer document arrives and its requirements must be extra
 args: "<customer>/<opportunity> [document path]"
 modes: [default]
 precedes: [solution, estimate]
+next:
+  - skill: solution
+    label: Thiết kế giải pháp
+  - skill: estimate
+    label: Ước lượng
 ---
 
 # Intake

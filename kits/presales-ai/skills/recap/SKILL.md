@@ -5,6 +5,9 @@ when_to_use: After a customer or internal meeting, once raw notes or a transcrip
 args: "<customer>/<opportunity> [notes path | pasted text] [--date YYYY-MM-DD]"
 modes: [default]
 precedes: [intake]
+next:
+  - skill: intake
+    label: Đọc yêu cầu
 ---
 
 # Recap

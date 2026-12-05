@@ -6,6 +6,11 @@ args: "<customer>/<opportunity> [--name <doc-name>]"
 modes: [default]
 follows: [intake]
 precedes: [estimate, draft]
+next:
+  - skill: estimate
+    label: Ước lượng
+  - skill: draft
+    label: Viết hồ sơ
 ---
 
 # Solution
