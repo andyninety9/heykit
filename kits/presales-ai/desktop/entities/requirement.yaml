@@ -1,0 +1,11 @@
+id: requirement
+label: Yêu cầu
+title_field: text
+storage:
+  kind: yaml-file
+  glob: "customers/*/*/requirements.yaml"
+fields:
+  text: { type: text, label: Nội dung, required: true }
+  source: { type: string, label: Nguồn }
+  mandatory: { type: boolean, label: Bắt buộc, default: true }
+  met_in: { type: list, label: Đáp ứng ở }

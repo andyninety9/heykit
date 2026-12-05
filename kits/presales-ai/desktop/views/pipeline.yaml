@@ -1,0 +1,13 @@
+id: pipeline
+type: board
+label: Pipeline
+entity: opportunity
+group_by: stage
+card:
+  title: name
+  badges: [due]
+  meta: [customer, value]
+columns: [lead, discovery, solutioning, proposal, negotiation, won, lost]
+options:
+  collapse: [won, lost]
+  highlight_due_within_days: 7

@@ -1,0 +1,37 @@
+id: artifact
+label: Tài liệu
+title_field: title
+storage:
+  kind: artifact-dir
+  glob: "customers/*/*/artifacts/*/*/meta.yaml"
+fields:
+  title: { type: string, label: Tên, required: true }
+  type:
+    type: enum
+    label: Loại
+    values: [rfp, minutes, architecture, estimate, proposal, sow, deck]
+    value_labels:
+      rfp: RFP
+      minutes: Biên bản họp
+      architecture: Kiến trúc
+      estimate: Ước lượng
+      proposal: Proposal
+      sow: SOW
+      deck: Slide
+  source:
+    type: enum
+    label: Nguồn
+    values: [customer, ours]
+    value_labels: { customer: Khách gửi, ours: Mình làm }
+    default: ours
+  requirements: { type: list, label: Yêu cầu đáp ứng }
+  # Labels of the version statuses (draft, internal-review, sent, signed).
+  versions:
+    type: list
+    label: Phiên bản
+    value_labels:
+      draft: Nháp
+      internal-review: Review nội bộ
+      sent: Đã gửi
+      signed: Đã ký
+  current: { type: string, label: File hiện tại }

@@ -1,0 +1,10 @@
+id: overview
+type: dashboard
+label: Tổng quan cơ hội
+options:
+  widgets:
+    - { kind: count, entity: opportunity, label: "Cơ hội đang mở", filter: { stage: [lead, discovery, solutioning, proposal, negotiation] }, breakdown: stage }
+    - { kind: deadlines, entity: opportunity, field: due, label: "Hạn nộp sắp tới", limit: 5 }
+    - { kind: coverage, entity: requirement, field: met_in, label: "Yêu cầu đã đáp ứng" }
+    - { kind: agent-summary, agent: presales-pm, label: "Tóm tắt của PM" }
+    - { kind: activity, limit: 10 }

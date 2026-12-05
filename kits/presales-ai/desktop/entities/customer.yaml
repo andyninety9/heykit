@@ -1,0 +1,10 @@
+id: customer
+label: Khách hàng
+title_field: name
+storage:
+  kind: yaml-file
+  glob: "customers/*/customer.yaml"
+fields:
+  name: { type: string, label: Tên, required: true }
+  industry: { type: string, label: Ngành }
+  notes: { type: text, label: Ghi chú }

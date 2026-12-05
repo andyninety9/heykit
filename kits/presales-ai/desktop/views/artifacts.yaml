@@ -1,0 +1,12 @@
+id: artifacts
+type: doc-versions
+label: Thư viện tài liệu
+entity: artifact
+group_by: source
+card:
+  title: title
+  badges: [type]
+  meta: [current]
+options:
+  group_labels: { customer: "Khách gửi", ours: "Mình làm" }
+  diff: true

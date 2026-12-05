@@ -1,0 +1,24 @@
+id: presales-ai
+name: Presales Workspace
+version: 0.1.0
+shell: ">=0.1"
+project:
+  detect: ["customers"]
+  paths:
+    customers: customers/
+    data: .heykit/
+entities: [opportunity, customer, artifact, requirement, meeting, task]
+views: [overview, pipeline, artifacts, requirements, meetings]
+agents:
+  - id: presales-pm
+    agent: presales-pm
+    label: Presales PM
+    tools: ["mcp:workspace"]
+    triggers: [on_open, daily, manual]
+actions:
+  - { id: intake-it, label: "Rút yêu cầu", skill: intake, args: "{{item.id}}", on: [opportunity] }
+  - { id: solution-it, label: "Thiết kế giải pháp", skill: solution, args: "{{item.id}}", on: [opportunity] }
+  - { id: estimate-it, label: "Ước lượng", skill: estimate, args: "{{item.id}}", on: [opportunity] }
+  - { id: draft-it, label: "Viết proposal", skill: draft, args: "{{item.id}}", on: [opportunity, artifact] }
+  - { id: consistency-it, label: "Kiểm tra nhất quán", skill: consistency, args: "{{item.id}}", on: [opportunity, artifact] }
+  - { id: recap-it, label: "Tóm tắt cuộc họp", skill: recap, args: "{{item.id}}", on: [meeting] }

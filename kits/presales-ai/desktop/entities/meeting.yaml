@@ -1,0 +1,10 @@
+id: meeting
+label: Cuộc họp
+title_field: title
+storage:
+  kind: markdown-dir
+  glob: "customers/*/*/meetings/*.md"
+fields:
+  title: { type: string, label: Tiêu đề }
+  date: { type: date, label: Ngày, required: true }
+  attendees: { type: list, label: Người tham dự }

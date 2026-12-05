@@ -1,0 +1,26 @@
+id: opportunity
+label: Cơ hội
+title_field: name
+storage:
+  kind: yaml-file
+  glob: "customers/*/*/opportunity.yaml"
+fields:
+  name: { type: string, label: Tên, required: true }
+  customer: { type: ref, label: Khách hàng, entity: customer }
+  stage:
+    type: enum
+    label: Giai đoạn
+    values: [lead, discovery, solutioning, proposal, negotiation, won, lost]
+    value_labels:
+      lead: Tiềm năng
+      discovery: Tìm hiểu nhu cầu
+      solutioning: Thiết kế giải pháp
+      proposal: Proposal
+      negotiation: Đàm phán
+      won: Thắng
+      lost: Thua
+    default: lead
+  value: { type: number, label: Giá trị ước tính }
+  due: { type: date, label: Hạn nộp }
+  contact: { type: string, label: Người liên hệ }
+  ai_allowed: { type: boolean, label: Cho phép AI đọc tài liệu, default: true }

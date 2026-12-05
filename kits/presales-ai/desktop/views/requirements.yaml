@@ -1,0 +1,7 @@
+id: requirements
+type: matrix
+label: Ma trận yêu cầu
+entity: requirement
+columns: [text, source, mandatory, met_in]
+options:
+  highlight_empty: met_in

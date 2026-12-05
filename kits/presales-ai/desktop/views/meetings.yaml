@@ -1,0 +1,10 @@
+id: meetings
+type: timeline
+label: Cuộc họp
+entity: meeting
+card:
+  title: title
+  meta: [date, attendees]
+options:
+  date_field: date
+  order: desc

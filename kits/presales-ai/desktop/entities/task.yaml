@@ -1,0 +1,22 @@
+id: task
+label: Task
+title_field: title
+storage:
+  kind: markdown-dir
+  dir: .heykit/tasks
+fields:
+  title: { type: string, label: Tiêu đề, required: true }
+  status:
+    type: enum
+    label: Trạng thái
+    values: [todo, doing, done]
+    value_labels: { todo: Cần làm, doing: Đang làm, done: Xong }
+    default: todo
+  due: { type: date, label: Hạn }
+  assignee:
+    type: enum
+    label: Người làm
+    values: [me, agent]
+    value_labels: { me: Bạn, agent: Agent }
+    default: me
+  opportunity: { type: ref, label: Cơ hội, entity: opportunity }
