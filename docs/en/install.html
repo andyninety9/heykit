@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Installation · HeyKit</title>
+<meta name="description" content="Install the heykit command line with npm or a one-liner, and download the Desktop app for macOS and Windows.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/install.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html" aria-current="page">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Installation</h1>
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Requirements">#</a></h2>
+<ul>
+<li><strong><a href="https://code.claude.com/docs/en/setup" rel="noopener noreferrer">Claude Code</a></strong>, installed and logged in. HeyKit uses your own Claude Code.</li>
+<li><strong>git</strong>.</li>
+<li>For the npm install: Node.js 18 or newer.</li>
+<li>The command line runs on macOS (Apple silicon and Intel), Linux x64 and Windows x64. The Desktop app is for macOS and Windows 10 and 11 (x64).</li>
+</ul>
+<h2 id="install-the-command-line">Install the command line<a class="anchor" href="#install-the-command-line" aria-label="Install the command line">#</a></h2>
+<h3 id="with-npm">With npm<a class="anchor" href="#with-npm" aria-label="With npm">#</a></h3>
+<pre><code class="language-sh">npm install -g heykit
+</code></pre>
+<p>The package gives you two command names: <code>heykit</code> and the short <code>hk</code>.</p>
+<h3 id="without-npm">Without npm<a class="anchor" href="#without-npm" aria-label="Without npm">#</a></h3>
+<p>macOS and Linux x64:</p>
+<pre><code class="language-sh">curl -fsSL https://andyninety9.github.io/heykit/install.sh | sh
+</code></pre>
+<p>Windows (PowerShell):</p>
+<pre><code class="language-powershell">irm https://andyninety9.github.io/heykit/install.ps1 | iex
+</code></pre>
+<p>The installer copies <code>heykit</code> to <code>~/.heykit/bin</code> (change it with the <code>HEYKIT_BIN_DIR</code> variable). On Windows it adds that folder to your user PATH (open a new terminal); on macOS and Linux it tells you to add it to your <code>PATH</code> if it is not there yet. For a specific version, set <code>HEYKIT_VERSION</code>, for example <code>HEYKIT_VERSION=0.1.0</code>.</p>
+<p>Check it:</p>
+<pre><code class="language-sh">heykit version
+</code></pre>
+<p>Then run <code>heykit onboard</code> to choose your prefix and kits. See the <a href="quickstart.html">Quick start</a>.</p>
+<h2 id="install-the-desktop-app">Install the Desktop app<a class="anchor" href="#install-the-desktop-app" aria-label="Install the Desktop app">#</a></h2>
+<p>Download the build for your machine from the <a href="../../#download">download section of the home page</a>. Each file has a SHA-256 to check against, and every file is also on the <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">releases page</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Machine</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS, Apple silicon</td>
+<td><code>HeyKit-&lt;version&gt;-mac-arm64.dmg</code></td>
+</tr>
+<tr>
+<td>macOS, Intel</td>
+<td><code>HeyKit-&lt;version&gt;-mac-x64.dmg</code></td>
+</tr>
+<tr>
+<td>Windows 10 and 11, x64</td>
+<td><code>HeyKit-&lt;version&gt;-win-x64.exe</code></td>
+</tr>
+</tbody></table>
+<p>Check the SHA-256 with <code>shasum -a 256 &lt;file&gt;</code> on macOS or <code>Get-FileHash &lt;file&gt;</code> in PowerShell.</p>
+<p>The agent features of the app need Claude Code logged in, and the <code>heykit</code> command line with the kits installed (<code>heykit onboard</code>).</p>
+<h3 id="first-start-on-macos">First start on macOS<a class="anchor" href="#first-start-on-macos" aria-label="First start on macOS">#</a></h3>
+<p>This build is not notarized by Apple. Open the <code>.dmg</code> and drag HeyKit to Applications. Open HeyKit once; macOS will block it. Then go to System Settings → Privacy &amp; Security, scroll down and click <strong>Open Anyway</strong>.</p>
+<p>If macOS says the app is damaged, run this once:</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/HeyKit.app
+</code></pre>
+<h3 id="first-start-on-windows">First start on Windows<a class="anchor" href="#first-start-on-windows" aria-label="First start on Windows">#</a></h3>
+<p>This build is not signed. When SmartScreen shows &quot;Windows protected your PC&quot;, click <strong>More info</strong> and then <strong>Run anyway</strong>.</p>
+<h2 id="next">Next<a class="anchor" href="#next" aria-label="Next">#</a></h2>
+<p><a href="quickstart.html">Quick start</a>: run <code>heykit onboard</code> and your first command.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="beginner.html" rel="prev"><span>Previous</span><strong>New here? Set up from scratch</strong></a>
+<a class="next" href="quickstart.html" rel="next"><span>Next</span><strong>Quick start</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#requirements">Requirements</a></li>
+<li class="l2"><a href="#install-the-command-line">Install the command line</a></li>
+<li class="l3"><a href="#with-npm">With npm</a></li>
+<li class="l3"><a href="#without-npm">Without npm</a></li>
+<li class="l2"><a href="#install-the-desktop-app">Install the Desktop app</a></li>
+<li class="l3"><a href="#first-start-on-macos">First start on macOS</a></li>
+<li class="l3"><a href="#first-start-on-windows">First start on Windows</a></li>
+<li class="l2"><a href="#next">Next</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

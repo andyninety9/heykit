@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Troubleshooting and FAQ · HeyKit</title>
+<meta name="description" content="Answers to common questions and fixes for the problems you are most likely to meet when installing and using HeyKit.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/faq.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html" aria-current="page">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Troubleshooting and FAQ</h1>
+<h2 id="faq">FAQ<a class="anchor" href="#faq" aria-label="FAQ">#</a></h2>
+<h3 id="what-does-heykit-need-to-run">What does HeyKit need to run?<a class="anchor" href="#what-does-heykit-need-to-run" aria-label="What does HeyKit need to run?">#</a></h3>
+<p>Claude Code (logged in) and git. See <a href="install.html">Installation</a>.</p>
+<h3 id="does-it-cost-anything">Does it cost anything?<a class="anchor" href="#does-it-cost-anything" aria-label="Does it cost anything?">#</a></h3>
+<p>HeyKit is MIT licensed. Agents run through your own Claude Code, so their usage follows your Claude plan. Agent runs in the app count against it too.</p>
+<h3 id="does-it-work-with-codex-or-cursor">Does it work with Codex or Cursor?<a class="anchor" href="#does-it-work-with-codex-or-cursor" aria-label="Does it work with Codex or Cursor?">#</a></h3>
+<p>Not yet. HeyKit works with Claude Code only.</p>
+<h3 id="is-there-an-english-interface-for-the-app">Is there an English interface for the app?<a class="anchor" href="#is-there-an-english-interface-for-the-app" aria-label="Is there an English interface for the app?">#</a></h3>
+<p>Not yet. The app interface is in Vietnamese. The command line prints English. This documentation exists in both languages.</p>
+<h3 id="is-my-data-sent-anywhere">Is my data sent anywhere?<a class="anchor" href="#is-my-data-sent-anywhere" aria-label="Is my data sent anywhere?">#</a></h3>
+<p>HeyKit has no server and sends no usage data. Details in <a href="safety.html">Safety and privacy</a>.</p>
+<h3 id="is-the-source-code-public">Is the source code public?<a class="anchor" href="#is-the-source-code-public" aria-label="Is the source code public?">#</a></h3>
+<p>No. What is released (the program, the installers, the kits and this website) is under the MIT license and lives at <a href="https://github.com/andyninety9/heykit" rel="noopener noreferrer">github.com/andyninety9/heykit</a>.</p>
+<h3 id="can-i-rename-the-commands">Can I rename the commands?<a class="anchor" href="#can-i-rename-the-commands" aria-label="Can I rename the commands?">#</a></h3>
+<p>Yes: <code>heykit config set prefix x</code> then <code>heykit apply</code>, or change them in the app&#39;s Settings. See the <a href="cli.html">CLI reference</a>.</p>
+<h2 id="when-something-goes-wrong">When something goes wrong<a class="anchor" href="#when-something-goes-wrong" aria-label="When something goes wrong">#</a></h2>
+<p>Start with:</p>
+<pre><code class="language-sh">heykit doctor
+</code></pre>
+<p>It names the missing or edited files, the clashing command names and the hooks that point to the wrong place, with the command to fix each.</p>
+<h3 id="heykit-says-command-not-found"><code>heykit</code> says command not found<a class="anchor" href="#heykit-says-command-not-found" aria-label="heykit says command not found">#</a></h3>
+<ul>
+<li>Installed with <code>install.sh</code>: add <code>~/.heykit/bin</code> to your <code>PATH</code>, as the installer told you (<code>export PATH=&quot;$HOME/.heykit/bin:$PATH&quot;</code> in your shell startup file).</li>
+<li>Installed with <code>install.ps1</code> on Windows: open a new terminal window so the new PATH takes effect.</li>
+<li>Installed with npm: check that npm&#39;s global <code>bin</code> folder is in your <code>PATH</code>.</li>
+</ul>
+<h3 id="i-installed-but-i-do-not-see-the-hey-commands-in-claude-code">I installed, but I do not see the <code>/hey-…</code> commands in Claude Code<a class="anchor" href="#i-installed-but-i-do-not-see-the-hey-commands-in-claude-code" aria-label="I installed, but I do not see the /hey-… commands in Claude Code">#</a></h3>
+<p>Run <code>heykit skills list</code> to see the real command names (the prefix may not be <code>hey</code>) and <code>heykit kit list</code> to confirm the kit is installed. Then start a new Claude Code session.</p>
+<h3 id="exit-code-3-command-name-conflict">Exit code 3: command name conflict<a class="anchor" href="#exit-code-3-command-name-conflict" aria-label="Exit code 3: command name conflict">#</a></h3>
+<p>A command name clashes with another skill, a built-in Claude Code command or another source. The error suggests an alias; or change the prefix with <code>heykit config set prefix &lt;prefix&gt;</code>.</p>
+<h3 id="exit-code-4-a-file-not-managed-by-heykit">Exit code 4: a file not managed by HeyKit<a class="anchor" href="#exit-code-4-a-file-not-managed-by-heykit" aria-label="Exit code 4: a file not managed by HeyKit">#</a></h3>
+<p>The target file exists and HeyKit did not create it, or you edited it by hand (for example a command of the same name in <code>~/.claude/commands/</code>). Look at that file, and if you are sure, run again with <code>--force</code>.</p>
+<h3 id="exit-code-5-the-kit-source-cannot-be-reached">Exit code 5: the kit source cannot be reached<a class="anchor" href="#exit-code-5-the-kit-source-cannot-be-reached" aria-label="Exit code 5: the kit source cannot be reached">#</a></h3>
+<p>Check your network and your git access to the source URL (<code>heykit source list</code>). Kits that were already downloaded work offline.</p>
+<h3 id="exit-code-6-invalid-kit-or-wrong-checksum">Exit code 6: invalid kit or wrong checksum<a class="anchor" href="#exit-code-6-invalid-kit-or-wrong-checksum" aria-label="Exit code 6: invalid kit or wrong checksum">#</a></h3>
+<p>The download is damaged or changed, or the kit refers to a skill that does not exist. Run again to download again; if it still fails, <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">report it</a>.</p>
+<h3 id="heykit-self-update-finds-no-new-version"><code>heykit self-update</code> finds no new version<a class="anchor" href="#heykit-self-update-finds-no-new-version" aria-label="heykit self-update finds no new version">#</a></h3>
+<p>If you are on 0.1.0 that is by design of the old build: install once more as described in <a href="update.html">Update and uninstall</a>. If GitHub refuses because of its request limit, set <code>GITHUB_TOKEN</code> or log in with <code>gh</code>.</p>
+<h3 id="macos-will-not-open-the-app-or-says-it-is-damaged">macOS will not open the app, or says it is damaged<a class="anchor" href="#macos-will-not-open-the-app-or-says-it-is-damaged" aria-label="macOS will not open the app, or says it is damaged">#</a></h3>
+<p>The build is not notarized by Apple. Follow <a href="install.html#first-start-on-macos">First start on macOS</a>. On Windows see <a href="install.html#first-start-on-windows">First start on Windows</a>.</p>
+<h3 id="the-app-cannot-find-claude-code-or-sessions-do-not-run">The app cannot find Claude Code, or sessions do not run<a class="anchor" href="#the-app-cannot-find-claude-code-or-sessions-do-not-run" aria-label="The app cannot find Claude Code, or sessions do not run">#</a></h3>
+<p>Sessions in the app need Claude Code installed and logged in (<code>claude</code> works in a terminal), and the <code>heykit</code> command line with the kits installed. <strong>Cài đặt → Runtime</strong> (Settings, runtime) shows where the app finds <code>claude</code> and which version; after installing or logging in, click <strong>Kiểm tra lại</strong> (check again). The error card in a session gives the reason and a button for the next step. Session logs are in <code>~/.heykit/logs/sessions/</code>.</p>
+<h3 id="a-session-waits-at-a-dang-cho-quyen-ghi-card">A session waits at a &quot;Đang chờ quyền ghi&quot; card<a class="anchor" href="#a-session-waits-at-a-dang-cho-quyen-ghi-card" aria-label="A session waits at a &quot;Đang chờ quyền ghi&quot; card">#</a></h3>
+<p>Only one session per project writes files at a time. The card says which session it waits for: open that session so it finishes its turn, or click <strong>Thôi, từ chối</strong> (deny instead). Reading still runs at once.</p>
+<h3 id="the-rules-i-set-in-project-settings-have-no-effect">The rules I set in project settings have no effect<a class="anchor" href="#the-rules-i-set-in-project-settings-have-no-effect" aria-label="The rules I set in project settings have no effect">#</a></h3>
+<p>The folder may be in safe mode: sessions use only your own settings until you trust the folder in <strong>Cài đặt project → Tin cậy thư mục</strong> (project settings, folder trust). No rule can lift the HeyKit safety rules. See <a href="safety.html">Safety and privacy</a>.</p>
+<h3 id="where-did-my-old-agent-rights-from-0-2-go">Where did my old agent rights from 0.2 go?<a class="anchor" href="#where-did-my-old-agent-rights-from-0-2-go" aria-label="Where did my old agent rights from 0.2 go?">#</a></h3>
+<p>The first time you open each project in 0.3, the app turns them into a mode and allow rules in the project&#39;s <code>.claude/settings.local.json</code>, once. Review them in <strong>Cài đặt project</strong>. The old file is kept as a backup. See <a href="desktop.html#what-changed-from-0-2">What changed from 0.2</a>.</p>
+<h3 id="an-agent-refuses-an-opportunity-and-says-it-is-closed-to-ai">An agent refuses an opportunity and says it is &quot;closed to AI&quot;<a class="anchor" href="#an-agent-refuses-an-opportunity-and-says-it-is-closed-to-ai" aria-label="An agent refuses an opportunity and says it is &quot;closed to AI&quot;">#</a></h3>
+<p>That opportunity has <code>ai_allowed: false</code>. If you want agents to read it, change that key yourself (the <strong>Cho agent đọc tài liệu</strong> switch in the app). See the <a href="presales.html">presales-ai kit</a>.</p>
+<h3 id="a-proposal-says-changed-while-you-were-looking">A proposal says &quot;changed while you were looking&quot;<a class="anchor" href="#a-proposal-says-changed-while-you-were-looking" aria-label="A proposal says &quot;changed while you were looking&quot;">#</a></h3>
+<p>An item or proposal changed between your reading and your approval. The app shows the new version; review it, then approve.</p>
+<h3 id="claude-edited-files-i-did-not-want-changed">Claude edited files I did not want changed<a class="anchor" href="#claude-edited-files-i-did-not-want-changed" aria-label="Claude edited files I did not want changed">#</a></h3>
+<p>Files Claude edits in a session are undone with git (<code>git diff</code>, <code>git restore</code>); the <strong>Phiên này</strong> (this session) panel lists the files it wrote. Changes to HeyKit data, such as approved proposals, can be undone in the activity log. If you chose <strong>Luôn cho phép</strong> (always allow) by mistake, remove that rule in <strong>Cài đặt project</strong>. See <a href="safety.html">Safety and privacy</a>.</p>
+<h2 id="report-a-problem">Report a problem<a class="anchor" href="#report-a-problem" aria-label="Report a problem">#</a></h2>
+<p>Open an issue at <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">github.com/andyninety9/heykit/issues</a>. Include the output of <code>heykit doctor</code>, your operating system and the version (<code>heykit version</code>), and leave out anything secret.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="update.html" rel="prev"><span>Previous</span><strong>Update and uninstall</strong></a>
+<span></span>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#faq">FAQ</a></li>
+<li class="l3"><a href="#what-does-heykit-need-to-run">What does HeyKit need to run?</a></li>
+<li class="l3"><a href="#does-it-cost-anything">Does it cost anything?</a></li>
+<li class="l3"><a href="#does-it-work-with-codex-or-cursor">Does it work with Codex or Cursor?</a></li>
+<li class="l3"><a href="#is-there-an-english-interface-for-the-app">Is there an English interface for the app?</a></li>
+<li class="l3"><a href="#is-my-data-sent-anywhere">Is my data sent anywhere?</a></li>
+<li class="l3"><a href="#is-the-source-code-public">Is the source code public?</a></li>
+<li class="l3"><a href="#can-i-rename-the-commands">Can I rename the commands?</a></li>
+<li class="l2"><a href="#when-something-goes-wrong">When something goes wrong</a></li>
+<li class="l3"><a href="#heykit-says-command-not-found">heykit says command not found</a></li>
+<li class="l3"><a href="#i-installed-but-i-do-not-see-the-hey-commands-in-claude-code">I installed, but I do not see the /hey-… commands in Claude Code</a></li>
+<li class="l3"><a href="#exit-code-3-command-name-conflict">Exit code 3: command name conflict</a></li>
+<li class="l3"><a href="#exit-code-4-a-file-not-managed-by-heykit">Exit code 4: a file not managed by HeyKit</a></li>
+<li class="l3"><a href="#exit-code-5-the-kit-source-cannot-be-reached">Exit code 5: the kit source cannot be reached</a></li>
+<li class="l3"><a href="#exit-code-6-invalid-kit-or-wrong-checksum">Exit code 6: invalid kit or wrong checksum</a></li>
+<li class="l3"><a href="#heykit-self-update-finds-no-new-version">heykit self-update finds no new version</a></li>
+<li class="l3"><a href="#macos-will-not-open-the-app-or-says-it-is-damaged">macOS will not open the app, or says it is damaged</a></li>
+<li class="l3"><a href="#the-app-cannot-find-claude-code-or-sessions-do-not-run">The app cannot find Claude Code, or sessions do not run</a></li>
+<li class="l3"><a href="#a-session-waits-at-a-dang-cho-quyen-ghi-card">A session waits at a &quot;Đang chờ quyền ghi&quot; card</a></li>
+<li class="l3"><a href="#the-rules-i-set-in-project-settings-have-no-effect">The rules I set in project settings have no effect</a></li>
+<li class="l3"><a href="#where-did-my-old-agent-rights-from-0-2-go">Where did my old agent rights from 0.2 go?</a></li>
+<li class="l3"><a href="#an-agent-refuses-an-opportunity-and-says-it-is-closed-to-ai">An agent refuses an opportunity and says it is &quot;closed to AI&quot;</a></li>
+<li class="l3"><a href="#a-proposal-says-changed-while-you-were-looking">A proposal says &quot;changed while you were looking&quot;</a></li>
+<li class="l3"><a href="#claude-edited-files-i-did-not-want-changed">Claude edited files I did not want changed</a></li>
+<li class="l2"><a href="#report-a-problem">Report a problem</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

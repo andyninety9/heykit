@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Xử lý sự cố và hỏi đáp · HeyKit</title>
+<meta name="description" content="Câu trả lời cho các câu hỏi thường gặp và cách xử lý những lỗi hay gặp khi cài và dùng HeyKit.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/faq.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html" aria-current="page">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Xử lý sự cố và hỏi đáp</h1>
+<h2 id="hoi-dap">Hỏi đáp<a class="anchor" href="#hoi-dap" aria-label="Hỏi đáp">#</a></h2>
+<h3 id="heykit-can-gi-de-chay">HeyKit cần gì để chạy?<a class="anchor" href="#heykit-can-gi-de-chay" aria-label="HeyKit cần gì để chạy?">#</a></h3>
+<p>Claude Code (đã đăng nhập) và git. Xem <a href="install.html">Cài đặt</a>.</p>
+<h3 id="co-mat-phi-khong">Có mất phí không?<a class="anchor" href="#co-mat-phi-khong" aria-label="Có mất phí không?">#</a></h3>
+<p>HeyKit theo giấy phép MIT. Agent chạy qua Claude Code của chính bạn, nên mức dùng tính theo gói Claude của bạn. Các lượt chạy agent trong app cũng tính vào đó.</p>
+<h3 id="co-chay-voi-codex-hay-cursor-khong">Có chạy với Codex hay Cursor không?<a class="anchor" href="#co-chay-voi-codex-hay-cursor-khong" aria-label="Có chạy với Codex hay Cursor không?">#</a></h3>
+<p>Chưa. HeyKit hiện chỉ chạy với Claude Code.</p>
+<h3 id="app-co-giao-dien-tieng-anh-khong">App có giao diện tiếng Anh không?<a class="anchor" href="#app-co-giao-dien-tieng-anh-khong" aria-label="App có giao diện tiếng Anh không?">#</a></h3>
+<p>Chưa. Giao diện app bằng tiếng Việt. Dòng lệnh in tiếng Anh. Tài liệu này có cả hai ngôn ngữ.</p>
+<h3 id="du-lieu-cua-toi-co-bi-gui-di-dau-khong">Dữ liệu của tôi có bị gửi đi đâu không?<a class="anchor" href="#du-lieu-cua-toi-co-bi-gui-di-dau-khong" aria-label="Dữ liệu của tôi có bị gửi đi đâu không?">#</a></h3>
+<p>HeyKit không có máy chủ và không gửi dữ liệu sử dụng. Chi tiết ở <a href="safety.html">An toàn và quyền riêng tư</a>.</p>
+<h3 id="ma-nguon-co-cong-khai-khong">Mã nguồn có công khai không?<a class="anchor" href="#ma-nguon-co-cong-khai-khong" aria-label="Mã nguồn có công khai không?">#</a></h3>
+<p>Không. Phần phát hành (chương trình, trình cài, kit và trang web này) theo giấy phép MIT và nằm ở <a href="https://github.com/andyninety9/heykit" rel="noopener noreferrer">github.com/andyninety9/heykit</a>.</p>
+<h3 id="toi-doi-ten-lenh-duoc-khong">Tôi đổi tên lệnh được không?<a class="anchor" href="#toi-doi-ten-lenh-duoc-khong" aria-label="Tôi đổi tên lệnh được không?">#</a></h3>
+<p>Được: <code>heykit config set prefix x</code> rồi <code>heykit apply</code>, hoặc đổi trong Cài đặt của app. Xem <a href="cli.html">Tham chiếu CLI</a>.</p>
+<h2 id="khi-gap-su-co">Khi gặp sự cố<a class="anchor" href="#khi-gap-su-co" aria-label="Khi gặp sự cố">#</a></h2>
+<p>Bắt đầu bằng:</p>
+<pre><code class="language-sh">heykit doctor
+</code></pre>
+<p>Nó nêu rõ file nào thiếu hoặc bị sửa, tên lệnh nào trùng và hook nào trỏ sai chỗ, kèm lệnh để sửa.</p>
+<h3 id="go-heykit-bao-khong-tim-thay-lenh">Gõ <code>heykit</code> báo không tìm thấy lệnh<a class="anchor" href="#go-heykit-bao-khong-tim-thay-lenh" aria-label="Gõ heykit báo không tìm thấy lệnh">#</a></h3>
+<ul>
+<li>Cài bằng <code>install.sh</code>: thêm <code>~/.heykit/bin</code> vào <code>PATH</code>, như trình cài đã nhắc (<code>export PATH=&quot;$HOME/.heykit/bin:$PATH&quot;</code> trong file khởi động shell).</li>
+<li>Cài bằng <code>install.ps1</code> trên Windows: mở một cửa sổ terminal mới để PATH mới có hiệu lực.</li>
+<li>Cài bằng npm: kiểm tra thư mục <code>bin</code> toàn cục của npm có trong <code>PATH</code>.</li>
+</ul>
+<h3 id="cai-xong-nhung-khong-thay-lenh-hey-trong-claude-code">Cài xong nhưng không thấy lệnh <code>/hey-…</code> trong Claude Code<a class="anchor" href="#cai-xong-nhung-khong-thay-lenh-hey-trong-claude-code" aria-label="Cài xong nhưng không thấy lệnh /hey-… trong Claude Code">#</a></h3>
+<p>Chạy <code>heykit skills list</code> để xem tên lệnh thật (prefix có thể khác <code>hey</code>) và <code>heykit kit list</code> để chắc kit đã cài. Rồi mở một phiên Claude Code mới.</p>
+<h3 id="ma-thoat-3-trung-ten-lenh">Mã thoát 3: trùng tên lệnh<a class="anchor" href="#ma-thoat-3-trung-ten-lenh" aria-label="Mã thoát 3: trùng tên lệnh">#</a></h3>
+<p>Một tên lệnh trùng với skill khác, với lệnh có sẵn của Claude Code hoặc với nguồn khác. Thông báo lỗi gợi ý một alias; hoặc đổi prefix bằng <code>heykit config set prefix &lt;prefix&gt;</code>.</p>
+<h3 id="ma-thoat-4-file-khong-do-heykit-quan-ly">Mã thoát 4: file không do HeyKit quản lý<a class="anchor" href="#ma-thoat-4-file-khong-do-heykit-quan-ly" aria-label="Mã thoát 4: file không do HeyKit quản lý">#</a></h3>
+<p>File đích đã có và không phải do HeyKit tạo, hoặc bạn đã sửa tay (ví dụ một lệnh cùng tên trong <code>~/.claude/commands/</code>). Xem file đó, và nếu chắc chắn muốn ghi đè thì chạy lại với <code>--force</code>.</p>
+<h3 id="ma-thoat-5-khong-truy-cap-duoc-nguon-kit">Mã thoát 5: không truy cập được nguồn kit<a class="anchor" href="#ma-thoat-5-khong-truy-cap-duoc-nguon-kit" aria-label="Mã thoát 5: không truy cập được nguồn kit">#</a></h3>
+<p>Kiểm tra kết nối mạng và quyền truy cập git tới URL của nguồn (<code>heykit source list</code>). Kit đã tải về dùng được khi ngoại tuyến.</p>
+<h3 id="ma-thoat-6-kit-khong-hop-le-hoac-sai-checksum">Mã thoát 6: kit không hợp lệ hoặc sai checksum<a class="anchor" href="#ma-thoat-6-kit-khong-hop-le-hoac-sai-checksum" aria-label="Mã thoát 6: kit không hợp lệ hoặc sai checksum">#</a></h3>
+<p>Bản tải về bị hỏng hay bị sửa, hoặc kit tham chiếu tới một skill không tồn tại. Chạy lại để tải lại; nếu vẫn lỗi, <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">báo lỗi</a>.</p>
+<h3 id="heykit-self-update-khong-thay-ban-moi"><code>heykit self-update</code> không thấy bản mới<a class="anchor" href="#heykit-self-update-khong-thay-ban-moi" aria-label="heykit self-update không thấy bản mới">#</a></h3>
+<p>Nếu bạn đang ở bản 0.1.0, đó là chủ ý của bản cũ: cài lại một lần theo <a href="update.html">Cập nhật và gỡ cài đặt</a>. Nếu GitHub từ chối vì hết lượt, đặt <code>GITHUB_TOKEN</code> hoặc đăng nhập <code>gh</code>.</p>
+<h3 id="macos-khong-cho-mo-app-hoac-bao-app-bi-hong">macOS không cho mở app, hoặc báo app bị hỏng<a class="anchor" href="#macos-khong-cho-mo-app-hoac-bao-app-bi-hong" aria-label="macOS không cho mở app, hoặc báo app bị hỏng">#</a></h3>
+<p>Bản này chưa được Apple notarize. Làm theo <a href="install.html#lan-mo-dau-tren-macos">Lần mở đầu trên macOS</a>. Trên Windows, xem <a href="install.html#lan-mo-dau-tren-windows">Lần mở đầu trên Windows</a>.</p>
+<h3 id="app-bao-khong-tim-thay-claude-code-hoac-phien-khong-chay">App báo không tìm thấy Claude Code, hoặc phiên không chạy<a class="anchor" href="#app-bao-khong-tim-thay-claude-code-hoac-phien-khong-chay" aria-label="App báo không tìm thấy Claude Code, hoặc phiên không chạy">#</a></h3>
+<p>Phiên trong app cần Claude Code cài sẵn và đã đăng nhập (<code>claude</code> chạy được trong terminal), và dòng lệnh <code>heykit</code> với kit đã cài. <strong>Cài đặt → Runtime</strong> cho biết app thấy <code>claude</code> ở đâu và phiên bản nào; cài hoặc đăng nhập xong thì bấm <strong>Kiểm tra lại</strong>. Thẻ lỗi trong phiên nói rõ nguyên nhân và có nút cho bước tiếp theo. Nhật ký các phiên nằm ở <code>~/.heykit/logs/sessions/</code>.</p>
+<h3 id="phien-dung-o-the-dang-cho-quyen-ghi">Phiên dừng ở thẻ &quot;Đang chờ quyền ghi&quot;<a class="anchor" href="#phien-dung-o-the-dang-cho-quyen-ghi" aria-label="Phiên dừng ở thẻ &quot;Đang chờ quyền ghi&quot;">#</a></h3>
+<p>Mỗi project chỉ một phiên ghi file một lúc. Thẻ nói đang chờ phiên nào: mở phiên đó để nó xong lượt, hoặc bấm <strong>Thôi, từ chối</strong>. Việc chỉ đọc vẫn chạy ngay.</p>
+<h3 id="luat-toi-dat-o-cai-dat-project-khong-co-tac-dung">Luật tôi đặt ở Cài đặt project không có tác dụng<a class="anchor" href="#luat-toi-dat-o-cai-dat-project-khong-co-tac-dung" aria-label="Luật tôi đặt ở Cài đặt project không có tác dụng">#</a></h3>
+<p>Thư mục có thể đang ở chế độ an toàn: phiên chỉ dùng cài đặt của bạn cho tới khi bạn tin cậy thư mục ở <strong>Cài đặt project → Tin cậy thư mục</strong>. Luật an toàn của HeyKit thì không luật nào gỡ được. Xem <a href="safety.html">An toàn và quyền riêng tư</a>.</p>
+<h3 id="quyen-agent-cu-cua-toi-o-ban-0-2-di-dau">Quyền agent cũ của tôi ở bản 0.2 đi đâu?<a class="anchor" href="#quyen-agent-cu-cua-toi-o-ban-0-2-di-dau" aria-label="Quyền agent cũ của tôi ở bản 0.2 đi đâu?">#</a></h3>
+<p>Lần đầu mở mỗi project ở bản 0.3, app chuyển chúng thành chế độ và luật cho phép trong <code>.claude/settings.local.json</code> của project, một lần. Xem lại ở <strong>Cài đặt project</strong>. File cũ được giữ làm bản sao lưu. Xem <a href="desktop.html#co-gi-moi-o-0-3">Có gì mới ở 0.3</a>.</p>
+<h3 id="agent-tu-choi-mot-co-hoi-noi-la-dong-voi-ai">Agent từ chối một cơ hội, nói là &quot;đóng với AI&quot;<a class="anchor" href="#agent-tu-choi-mot-co-hoi-noi-la-dong-voi-ai" aria-label="Agent từ chối một cơ hội, nói là &quot;đóng với AI&quot;">#</a></h3>
+<p>Cơ hội đó có <code>ai_allowed: false</code>. Nếu bạn muốn agent đọc nó, tự đổi khoá này (công tắc <strong>Cho agent đọc tài liệu</strong> trong app). Xem <a href="presales.html">Kit presales-ai</a>.</p>
+<h3 id="de-xuat-bao-da-doi-trong-luc-ban-xem">Đề xuất báo &quot;đã đổi trong lúc bạn xem&quot;<a class="anchor" href="#de-xuat-bao-da-doi-trong-luc-ban-xem" aria-label="Đề xuất báo &quot;đã đổi trong lúc bạn xem&quot;">#</a></h3>
+<p>Một item hoặc đề xuất đổi giữa lúc bạn đọc và lúc bạn duyệt. App hiện bản mới; xem lại rồi duyệt.</p>
+<h3 id="toi-lo-de-claude-sua-file">Tôi lỡ để Claude sửa file<a class="anchor" href="#toi-lo-de-claude-sua-file" aria-label="Tôi lỡ để Claude sửa file">#</a></h3>
+<p>File Claude sửa trong phiên được hoàn tác bằng git (<code>git diff</code>, <code>git restore</code>); khung <strong>Phiên này</strong> liệt kê các file nó đã ghi. Các thay đổi dữ liệu HeyKit, như đề xuất đã duyệt, hoàn tác được ở nhật ký hoạt động. Nếu đã lỡ chọn <strong>Luôn cho phép</strong>, gỡ luật đó ở <strong>Cài đặt project</strong>. Xem <a href="safety.html">An toàn và quyền riêng tư</a>.</p>
+<h2 id="bao-loi">Báo lỗi<a class="anchor" href="#bao-loi" aria-label="Báo lỗi">#</a></h2>
+<p>Mở một issue tại <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">github.com/andyninety9/heykit/issues</a>. Kèm kết quả <code>heykit doctor</code>, hệ điều hành và phiên bản (<code>heykit version</code>), và tránh dán nội dung bí mật.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="update.html" rel="prev"><span>Trước</span><strong>Cập nhật và gỡ cài đặt</strong></a>
+<span></span>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#hoi-dap">Hỏi đáp</a></li>
+<li class="l3"><a href="#heykit-can-gi-de-chay">HeyKit cần gì để chạy?</a></li>
+<li class="l3"><a href="#co-mat-phi-khong">Có mất phí không?</a></li>
+<li class="l3"><a href="#co-chay-voi-codex-hay-cursor-khong">Có chạy với Codex hay Cursor không?</a></li>
+<li class="l3"><a href="#app-co-giao-dien-tieng-anh-khong">App có giao diện tiếng Anh không?</a></li>
+<li class="l3"><a href="#du-lieu-cua-toi-co-bi-gui-di-dau-khong">Dữ liệu của tôi có bị gửi đi đâu không?</a></li>
+<li class="l3"><a href="#ma-nguon-co-cong-khai-khong">Mã nguồn có công khai không?</a></li>
+<li class="l3"><a href="#toi-doi-ten-lenh-duoc-khong">Tôi đổi tên lệnh được không?</a></li>
+<li class="l2"><a href="#khi-gap-su-co">Khi gặp sự cố</a></li>
+<li class="l3"><a href="#go-heykit-bao-khong-tim-thay-lenh">Gõ heykit báo không tìm thấy lệnh</a></li>
+<li class="l3"><a href="#cai-xong-nhung-khong-thay-lenh-hey-trong-claude-code">Cài xong nhưng không thấy lệnh /hey-… trong Claude Code</a></li>
+<li class="l3"><a href="#ma-thoat-3-trung-ten-lenh">Mã thoát 3: trùng tên lệnh</a></li>
+<li class="l3"><a href="#ma-thoat-4-file-khong-do-heykit-quan-ly">Mã thoát 4: file không do HeyKit quản lý</a></li>
+<li class="l3"><a href="#ma-thoat-5-khong-truy-cap-duoc-nguon-kit">Mã thoát 5: không truy cập được nguồn kit</a></li>
+<li class="l3"><a href="#ma-thoat-6-kit-khong-hop-le-hoac-sai-checksum">Mã thoát 6: kit không hợp lệ hoặc sai checksum</a></li>
+<li class="l3"><a href="#heykit-self-update-khong-thay-ban-moi">heykit self-update không thấy bản mới</a></li>
+<li class="l3"><a href="#macos-khong-cho-mo-app-hoac-bao-app-bi-hong">macOS không cho mở app, hoặc báo app bị hỏng</a></li>
+<li class="l3"><a href="#app-bao-khong-tim-thay-claude-code-hoac-phien-khong-chay">App báo không tìm thấy Claude Code, hoặc phiên không chạy</a></li>
+<li class="l3"><a href="#phien-dung-o-the-dang-cho-quyen-ghi">Phiên dừng ở thẻ &quot;Đang chờ quyền ghi&quot;</a></li>
+<li class="l3"><a href="#luat-toi-dat-o-cai-dat-project-khong-co-tac-dung">Luật tôi đặt ở Cài đặt project không có tác dụng</a></li>
+<li class="l3"><a href="#quyen-agent-cu-cua-toi-o-ban-0-2-di-dau">Quyền agent cũ của tôi ở bản 0.2 đi đâu?</a></li>
+<li class="l3"><a href="#agent-tu-choi-mot-co-hoi-noi-la-dong-voi-ai">Agent từ chối một cơ hội, nói là &quot;đóng với AI&quot;</a></li>
+<li class="l3"><a href="#de-xuat-bao-da-doi-trong-luc-ban-xem">Đề xuất báo &quot;đã đổi trong lúc bạn xem&quot;</a></li>
+<li class="l3"><a href="#toi-lo-de-claude-sua-file">Tôi lỡ để Claude sửa file</a></li>
+<li class="l2"><a href="#bao-loi">Báo lỗi</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

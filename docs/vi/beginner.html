@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Dành cho người mới: chuẩn bị từ đầu · HeyKit</title>
+<meta name="description" content="Từng bước cho người chưa dùng Claude hay terminal bao giờ, từ tạo tài khoản Claude tới việc đầu tiên với HeyKit.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/beginner.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html" aria-current="page">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Dành cho người mới: chuẩn bị từ đầu</h1>
+<p>Trang này dành cho người làm presales, quản lý dự án hay quản lý chưa từng nghe tới Claude Code và chưa mở terminal bao giờ. Làm lần lượt từ bước 1. Mỗi bước nói bạn sẽ thấy gì và làm gì nếu không như vậy. Ai đã có Claude Code chạy được thì sang thẳng <a href="install.html">Cài đặt</a>.</p>
+<p>Các lệnh và tên gói dưới đây lấy từ tài liệu chính thức của Anthropic, git và Node.js (kiểm tra ngày 5/12/2026). Nếu màn hình của bạn khác, trang chính thức được liên kết ở từng bước là nơi đúng nhất.</p>
+<h2 id="buoc-1-claude-va-claude-code-la-gi">Bước 1: Claude và Claude Code là gì<a class="anchor" href="#buoc-1-claude-va-claude-code-la-gi" aria-label="Bước 1: Claude và Claude Code là gì">#</a></h2>
+<p><strong>Claude</strong> là trợ lý AI của Anthropic; bạn trò chuyện với nó trên web hoặc trong app. <strong>Claude Code</strong> là một chương trình chạy trên máy bạn, đọc và sửa file trong một thư mục, chạy lệnh và làm việc theo yêu cầu bằng lời thường (<a href="https://code.claude.com/docs/en/overview" rel="noopener noreferrer">tổng quan Claude Code</a>).</p>
+<p>HeyKit không có AI riêng. Nó cài thêm lệnh, agent và quy tắc vào chính Claude Code của bạn, và app Desktop gọi Claude Code để chạy các agent đó. Vì vậy bạn cần Claude Code cài sẵn và đã đăng nhập.</p>
+<blockquote>
+<p>HeyKit hiện chỉ chạy với Claude Code. OpenAI Codex, Cursor và các công cụ khác chưa được hỗ trợ, nên tài khoản của chúng không dùng được cho HeyKit.</p>
+</blockquote>
+<h2 id="buoc-2-tao-tai-khoan-claude-va-chon-goi">Bước 2: Tạo tài khoản Claude và chọn gói<a class="anchor" href="#buoc-2-tao-tai-khoan-claude-va-chon-goi" aria-label="Bước 2: Tạo tài khoản Claude và chọn gói">#</a></h2>
+<ol>
+<li>Vào <a href="https://claude.ai" rel="noopener noreferrer">claude.ai</a> và đăng ký bằng email công việc (hoặc cách đăng nhập mà công ty bạn dùng).</li>
+<li>Chọn gói có Claude Code. Theo <a href="https://code.claude.com/docs/en/setup#authenticate" rel="noopener noreferrer">tài liệu cài đặt</a>, Claude Code cần một tài khoản <strong>Pro, Max, Ultra, Team, Enterprise</strong> hoặc <strong>Console</strong>. <strong>Gói Free không có Claude Code.</strong></li>
+<li>Giá và hạn mức từng gói xem ở <a href="https://claude.com/pricing" rel="noopener noreferrer">trang bảng giá chính thức</a>. Trang này không ghi giá vì giá có thể đổi.</li>
+</ol>
+<p>Gợi ý chọn gói:</p>
+<ul>
+<li>Dùng một mình để thử: gói cá nhân thấp nhất có Claude Code (Pro) là đủ để bắt đầu.</li>
+<li>Công ty đã có Claude Team hoặc Enterprise: nhờ quản trị viên mời bạn vào tổ chức và cấp quyền dùng Claude Code, rồi đăng nhập bằng tài khoản đó.</li>
+</ul>
+<p><strong>Nếu không như vậy:</strong> không thấy nút nâng cấp hay báo khu vực không hỗ trợ thì xem <a href="https://www.anthropic.com/supported-countries" rel="noopener noreferrer">danh sách quốc gia được hỗ trợ</a>.</p>
+<h2 id="buoc-3-mo-terminal">Bước 3: Mở terminal<a class="anchor" href="#buoc-3-mo-terminal" aria-label="Bước 3: Mở terminal">#</a></h2>
+<p>Terminal là cửa sổ để gõ lệnh. Bạn chỉ cần dán vài lệnh có sẵn ở trang này.</p>
+<h3 id="tren-macos">Trên macOS<a class="anchor" href="#tren-macos" aria-label="Trên macOS">#</a></h3>
+<ol>
+<li>Nhấn <kbd>Cmd</kbd> + <kbd>Space</kbd> để mở Spotlight.</li>
+<li>Gõ <code>Terminal</code> rồi nhấn <kbd>Enter</kbd>.</li>
+<li>Một cửa sổ có con trỏ nhấp nháy hiện ra. Đó là terminal.</li>
+</ol>
+<h3 id="tren-windows">Trên Windows<a class="anchor" href="#tren-windows" aria-label="Trên Windows">#</a></h3>
+<ol>
+<li>Nhấn <kbd>Win</kbd> + <kbd>X</kbd> và chọn <strong>Windows PowerShell</strong> (hoặc <strong>Terminal</strong>).</li>
+<li>Kiểm tra đầu dòng có chữ <code>PS</code>, ví dụ <code>PS C:\Users\TenBan&gt;</code>. Có <code>PS</code> là PowerShell, đúng chỗ cần dùng. Không có <code>PS</code> (chỉ <code>C:\Users\TenBan&gt;</code>) là CMD: đóng lại và mở PowerShell.</li>
+<li>Nếu thấy mục có chữ <code>(x86)</code>, đừng chọn mục đó.</li>
+</ol>
+<p>Không cần chạy với quyền Administrator.</p>
+<h3 id="meo-sao-chep-va-dan">Mẹo sao chép và dán<a class="anchor" href="#meo-sao-chep-va-dan" aria-label="Mẹo sao chép và dán">#</a></h3>
+<ul>
+<li>Bấm vào khối lệnh trên trang này, chọn hết dòng lệnh và sao chép.</li>
+<li>Dán vào terminal: <kbd>Cmd</kbd> + <kbd>V</kbd> trên macOS; <kbd>Ctrl</kbd> + <kbd>V</kbd> hoặc bấm chuột phải trong PowerShell.</li>
+<li>Nhấn <kbd>Enter</kbd> để chạy. Mỗi lần chỉ dán một lệnh và chờ nó chạy xong (dấu nhắc hiện lại) rồi mới dán lệnh tiếp.</li>
+<li>Trong terminal không bấm chuột vào chữ được; dùng phím mũi tên.</li>
+<li>Sau khi cài một chương trình, nếu lệnh của nó chưa chạy, hãy <strong>đóng terminal và mở cửa sổ mới</strong>. Phần lớn lỗi &quot;không tìm thấy lệnh&quot; hết sau bước này.</li>
+</ul>
+<h2 id="buoc-4-cai-nhung-thu-can-truoc">Bước 4: Cài những thứ cần trước<a class="anchor" href="#buoc-4-cai-nhung-thu-can-truoc" aria-label="Bước 4: Cài những thứ cần trước">#</a></h2>
+<h3 id="claude-code">Claude Code<a class="anchor" href="#claude-code" aria-label="Claude Code">#</a></h3>
+<p>Dán lệnh cho máy của bạn (<a href="https://code.claude.com/docs/en/setup#install-claude-code" rel="noopener noreferrer">nguồn</a>):</p>
+<p>macOS:</p>
+<pre><code class="language-sh">curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p>Windows (PowerShell):</p>
+<pre><code class="language-powershell">irm https://claude.ai/install.ps1 | iex
+</code></pre>
+<p>Lệnh không hiện tiến độ trong lúc tải, nên để yên cửa sổ và chờ. Khi xong bạn sẽ thấy <code>Claude Code successfully installed!</code>. Mở một terminal mới và kiểm tra:</p>
+<pre><code class="language-sh">claude --version
+</code></pre>
+<p>Kết quả là một số phiên bản kèm chữ <code>(Claude Code)</code>.</p>
+<p>Anthropic cũng có app Claude cho máy tính có sẵn Claude Code bên trong. HeyKit cần lệnh <code>claude</code> chạy được trong terminal, nên vẫn cài theo lệnh ở trên.</p>
+<h3 id="git">git<a class="anchor" href="#git" aria-label="git">#</a></h3>
+<p>HeyKit dùng git để tải kit.</p>
+<ul>
+<li><p><strong>macOS:</strong> cài Xcode Command Line Tools, gói mà Apple dùng để cung cấp git (<a href="https://git-scm.com/install/mac" rel="noopener noreferrer">nguồn</a>):</p>
+<pre><code class="language-sh">xcode-select --install
+</code></pre>
+<p>Một cửa sổ của macOS hiện ra; bấm cài đặt và chờ xong. Kiểm tra bằng <code>git --version</code>.</p>
+</li>
+<li><p><strong>Windows:</strong> tải trình cài <strong>Git for Windows</strong> ở <a href="https://git-scm.com/downloads/win" rel="noopener noreferrer">git-scm.com/downloads/win</a> và chạy. Bấm <strong>Next</strong> ở mọi màn để giữ mặc định; ở màn &quot;Adjusting your PATH environment&quot; giữ lựa chọn được khuyên dùng. Claude Code cũng dùng Git Bash có trong gói này (<a href="https://code.claude.com/docs/en/terminal-guide#windows" rel="noopener noreferrer">nguồn</a>). Mở PowerShell mới và kiểm tra bằng <code>git --version</code>.</p>
+</li>
+</ul>
+<h3 id="node-js-thuong-khong-can">Node.js: thường không cần<a class="anchor" href="#node-js-thuong-khong-can" aria-label="Node.js: thường không cần">#</a></h3>
+<p>Cách cài khuyên dùng ở bước 6 không cần Node.js. Chỉ khi bạn chọn cài HeyKit bằng <code>npm</code> mới cần Node.js 18 trở lên; tải bản LTS ở <a href="https://nodejs.org/en/download" rel="noopener noreferrer">nodejs.org</a>. Nếu bạn chọn cài Claude Code bằng npm thay cho lệnh trên, gói đó cần Node.js 22 trở lên (<a href="https://code.claude.com/docs/en/setup#install-with-npm" rel="noopener noreferrer">nguồn</a>).</p>
+<h2 id="buoc-5-dang-nhap-claude-code-lan-dau">Bước 5: Đăng nhập Claude Code lần đầu<a class="anchor" href="#buoc-5-dang-nhap-claude-code-lan-dau" aria-label="Bước 5: Đăng nhập Claude Code lần đầu">#</a></h2>
+<ol>
+<li>Trong terminal, gõ <code>claude</code> rồi nhấn <kbd>Enter</kbd>.</li>
+<li>Claude Code mời bạn đăng nhập và mở trình duyệt. Đăng nhập bằng tài khoản ở bước 2 và cho phép truy cập.</li>
+<li>Nếu trình duyệt đòi dán một mã vào terminal, sao chép <strong>cả</strong> mã (kể cả dấu <code>#</code> ở giữa) và dán vào.</li>
+<li>Quay lại terminal. Khi thấy màn chào và dấu nhắc của Claude Code là xong. Gõ <code>/help</code> để xem lệnh; gõ <code>/exit</code> để thoát.</li>
+</ol>
+<p>Claude Code nhớ lần đăng nhập, lần sau không phải đăng nhập lại. Đổi tài khoản thì gõ <code>/login</code> trong Claude Code (<a href="https://code.claude.com/docs/en/quickstart#step-2-start-your-first-session" rel="noopener noreferrer">nguồn</a>).</p>
+<p>Kiểm tra mọi thứ ổn (chạy ngoài Claude Code, trong terminal thường):</p>
+<pre><code class="language-sh">claude doctor
+</code></pre>
+<p>Lệnh in tình trạng cài đặt và cảnh báo nếu có, kèm gợi ý sửa.</p>
+<p><strong>Nếu trình duyệt không tự mở:</strong> nhấn phím <code>c</code> trong terminal để chép đường dẫn đăng nhập, rồi dán vào trình duyệt.</p>
+<h2 id="buoc-6-cai-heykit-va-app-desktop">Bước 6: Cài HeyKit và app Desktop<a class="anchor" href="#buoc-6-cai-heykit-va-app-desktop" aria-label="Bước 6: Cài HeyKit và app Desktop">#</a></h2>
+<ol>
+<li>Cài dòng lệnh <code>heykit</code> theo <a href="install.html#khong-dung-npm">Cài đặt → Không dùng npm</a> (một lệnh cho macOS, một lệnh cho Windows, không cần Node.js).</li>
+<li>Mở terminal mới, chạy <code>heykit version</code> để kiểm tra.</li>
+<li>Chạy <code>heykit onboard</code>. Nó hỏi vài câu; với người dùng presales, khi được hỏi kit thì gõ <code>presales-ai</code> (hoặc <code>engineer,presales-ai</code> nếu nhóm bạn dùng cả hai). Nó cho xem trước mọi file sẽ ghi và chỉ ghi khi bạn đồng ý. Chi tiết ở <a href="quickstart.html#1-chay-onboard">Bắt đầu nhanh</a>.</li>
+<li>Tải app Desktop ở <a href="../../#download">mục Tải về trên trang chủ</a> và cài. Lần mở đầu cần thêm một bước vì app chưa được ký: xem <a href="install.html#lan-mo-dau-tren-macos">macOS</a> hoặc <a href="install.html#lan-mo-dau-tren-windows">Windows</a>.</li>
+</ol>
+<h2 id="buoc-7-viec-dau-tien">Bước 7: Việc đầu tiên<a class="anchor" href="#buoc-7-viec-dau-tien" aria-label="Bước 7: Việc đầu tiên">#</a></h2>
+<p>Ví dụ cho người làm presales với kit presales-ai:</p>
+<ol>
+<li>Tạo một thư mục cho công việc proposal, ví dụ <code>Proposals</code> trong Documents. Nếu nhóm đã có sẵn thư mục chứa <code>customers/</code>, dùng thư mục đó.</li>
+<li>Mở app HeyKit, bấm <strong>Mở project…</strong> và chọn thư mục. App hỏi bạn có tin cậy thư mục không; với thư mục bạn vừa tạo, chọn <strong>Tin cậy</strong>. Nếu thư mục chưa có <code>customers/</code>, app mở <strong>Cài đặt project</strong>: bật pack presales-ai ở mục <strong>Pack</strong>. Lựa chọn được nhớ trên máy bạn.</li>
+<li>Bấm <strong>Phiên mới</strong> ở thanh bên để trò chuyện với Claude ngay trong thư mục project. Gõ <code>/</code> để xem các lệnh. (Nếu thích terminal: mở terminal trong app bằng <kbd>Control</kbd> + phím dấu huyền, <kbd>⌃<code>&lt;/kbd&gt;, rồi gõ </code>claude`.)</li>
+<li>Mỗi cơ hội nằm trong <code>customers/&lt;khách&gt;/&lt;cơ-hội&gt;/</code>. Khi đã có cơ hội và tài liệu của khách, chạy ví dụ <code>/hey-intake acme/portal-moi rfp/acme-rfp.pdf</code> để rút danh sách yêu cầu có nguồn.</li>
+</ol>
+<p>Đọc tiếp <a href="presales.html">Kit presales-ai</a> cho cấu trúc thư mục và các lệnh, và <a href="desktop.html">Hướng dẫn app Desktop</a> cho các màn của app. Người quản lý dự án làm phần mềm xem <a href="engineer.html">Kit Engineer</a>.</p>
+<p>Claude Code hỏi trước khi sửa file hay chạy lệnh. Đọc câu hỏi; trong app, đồng ý thì bấm <strong>Một lần</strong>, không chắc thì bấm <strong>Từ chối</strong> và nói rõ bạn muốn gì. Trong terminal, chọn <strong>Yes</strong> (nhấn <kbd>Enter</kbd>) hoặc chọn không. Nhấn <kbd>Esc</kbd> để ngắt Claude khi nó đang chạy.</p>
+<h2 id="buoc-8-khi-gap-su-co">Bước 8: Khi gặp sự cố<a class="anchor" href="#buoc-8-khi-gap-su-co" aria-label="Bước 8: Khi gặp sự cố">#</a></h2>
+<h3 id="command-not-found-hoac-is-not-recognized">&quot;command not found&quot; hoặc &quot;is not recognized&quot;<a class="anchor" href="#command-not-found-hoac-is-not-recognized" aria-label="&quot;command not found&quot; hoặc &quot;is not recognized&quot;">#</a></h3>
+<p>Lệnh vừa cài chưa nằm trong PATH (danh sách thư mục mà terminal tìm lệnh).</p>
+<ul>
+<li><p>Đầu tiên: đóng terminal, mở cửa sổ mới, thử lại.</p>
+</li>
+<li><p><code>claude</code> trên macOS: chạy hai lệnh sau rồi mở terminal mới (<a href="https://code.claude.com/docs/en/terminal-guide#macos-and-linux-troubleshooting" rel="noopener noreferrer">nguồn</a>):</p>
+<pre><code class="language-sh">echo &#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39; &gt;&gt; ~/.zshrc
+source ~/.zshrc
+</code></pre>
+</li>
+<li><p><code>claude</code> trên Windows: chạy trong PowerShell rồi mở cửa sổ mới (<a href="https://code.claude.com/docs/en/terminal-guide#windows-troubleshooting" rel="noopener noreferrer">nguồn</a>):</p>
+<pre><code class="language-powershell">$currentPath = [Environment]::GetEnvironmentVariable(&#39;PATH&#39;, &#39;User&#39;)
+[Environment]::SetEnvironmentVariable(&#39;PATH&#39;, &quot;$currentPath;$env:USERPROFILE\.local\bin&quot;, &#39;User&#39;)
+</code></pre>
+</li>
+<li><p><code>heykit</code>: xem <a href="faq.html#go-heykit-bao-khong-tim-thay-lenh">Gõ heykit báo không tìm thấy lệnh</a>.</p>
+</li>
+<li><p><code>irm is not recognized</code>: bạn đang ở CMD, không phải PowerShell. Mở PowerShell như ở bước 3.</p>
+</li>
+</ul>
+<h3 id="dang-nhap-lap-lai-hoac-bao-loi">Đăng nhập lặp lại hoặc báo lỗi<a class="anchor" href="#dang-nhap-lap-lai-hoac-bao-loi" aria-label="Đăng nhập lặp lại hoặc báo lỗi">#</a></h3>
+<ul>
+<li>Đăng nhập lại từ đầu: trong Claude Code gõ <code>/logout</code>, thoát, chạy <code>claude</code> và đăng nhập lại.</li>
+<li><code>That doesn&#39;t look like the full code</code> hay <code>Invalid code</code>: mã bị cắt hoặc hết hạn. Đăng nhập lại và dán đủ cả mã ngay.</li>
+<li><code>403</code> sau khi đăng nhập: kiểm tra gói còn hiệu lực ở <a href="https://claude.ai/settings" rel="noopener noreferrer">claude.ai/settings</a>; tài khoản Free không dùng được Claude Code.</li>
+<li>Bị đòi đăng nhập lại liên tục, hoặc gói không được nhận: liên hệ hỗ trợ Anthropic từ claude.ai, theo <a href="https://code.claude.com/docs/en/troubleshoot-install#still-stuck" rel="noopener noreferrer">hướng dẫn chính thức</a>.</li>
+</ul>
+<h3 id="mang-cong-ty-proxy-tuong-lua">Mạng công ty, proxy, tường lửa<a class="anchor" href="#mang-cong-ty-proxy-tuong-lua" aria-label="Mạng công ty, proxy, tường lửa">#</a></h3>
+<p>Mạng công ty có thể chặn việc tải Claude Code, việc đăng nhập hoặc việc tải kit.</p>
+<ul>
+<li>Hỏi bộ phận IT địa chỉ proxy. Trước khi cài, đặt <code>HTTPS_PROXY</code> và <code>HTTP_PROXY</code> trong cùng terminal, như trong <a href="https://code.claude.com/docs/en/troubleshoot-install#check-network-connectivity" rel="noopener noreferrer">hướng dẫn chính thức</a>.</li>
+<li>Lỗi chứng chỉ như <code>unable to get local issuer certificate</code>: proxy của công ty kiểm tra TLS; IT cần cung cấp chứng chỉ gốc. Xem <a href="https://code.claude.com/docs/en/troubleshoot-install#tls-or-ssl-connection-errors" rel="noopener noreferrer">lỗi TLS hoặc SSL</a>.</li>
+<li>Nhờ IT cho phép các địa chỉ trong <a href="https://code.claude.com/docs/en/network-config#network-access-requirements" rel="noopener noreferrer">yêu cầu truy cập mạng của Claude Code</a>, và GitHub cho HeyKit (HeyKit tải kit và bản cập nhật từ GitHub).</li>
+<li>HeyKit báo mã thoát 5: xem <a href="faq.html#ma-thoat-5-khong-truy-cap-duoc-nguon-kit">không truy cập được nguồn kit</a>.</li>
+</ul>
+<h3 id="claude-hoi-quyen-lien-tuc">Claude hỏi quyền liên tục<a class="anchor" href="#claude-hoi-quyen-lien-tuc" aria-label="Claude hỏi quyền liên tục">#</a></h3>
+<p>Đó là chủ ý: Claude Code hỏi trước khi sửa file hay chạy lệnh, và hook của HeyKit hỏi hoặc chặn trước khi đọc file bí mật như <code>.env</code>. Đọc từng câu hỏi trước khi đồng ý. Trong app, câu hỏi hiện thành thẻ quyền trong phiên: <strong>Một lần</strong>, <strong>Luôn cho phép</strong> hoặc <strong>Từ chối</strong>. Chọn <strong>Luôn cho phép</strong> cho việc bạn tin, như chạy test, thì Claude không hỏi lại việc đó trong project này, kể cả khi bạn chạy <code>claude</code> trong terminal. Xem và gỡ các luật đã lưu ở <strong>Cài đặt project</strong>; xem thêm <a href="safety.html">An toàn và quyền riêng tư</a>.</p>
+<h3 id="windows-running-scripts-is-disabled-on-this-system">Windows: &quot;running scripts is disabled on this system&quot;<a class="anchor" href="#windows-running-scripts-is-disabled-on-this-system" aria-label="Windows: &quot;running scripts is disabled on this system&quot;">#</a></h3>
+<p>Chính sách thực thi (execution policy) của PowerShell chặn các file <code>.ps1</code> mà npm tạo ra, nên lỗi này thường gặp khi cài bằng npm. Cách sửa (<a href="https://code.claude.com/docs/en/troubleshoot-install#running-scripts-is-disabled-on-this-system" rel="noopener noreferrer">nguồn</a>):</p>
+<ul>
+<li><p>Dùng các lệnh cài không qua npm ở bước 4 và bước 6; chúng không bị chính sách này chặn.</p>
+</li>
+<li><p>Hoặc cho phép script cho riêng tài khoản của bạn (nếu công ty cho phép; máy do công ty quản lý thì hỏi IT trước):</p>
+<pre><code class="language-powershell">Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+</code></pre>
+</li>
+</ul>
+<h3 id="van-chua-duoc">Vẫn chưa được<a class="anchor" href="#van-chua-duoc" aria-label="Vẫn chưa được">#</a></h3>
+<p>Xem <a href="faq.html">Xử lý sự cố và hỏi đáp</a> của HeyKit và <a href="https://code.claude.com/docs/en/troubleshoot-install" rel="noopener noreferrer">trang xử lý sự cố cài đặt</a> của Claude Code. Khi báo lỗi, gửi kèm hệ điều hành, lệnh đã chạy và nguyên văn thông báo lỗi.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="index.html" rel="prev"><span>Trước</span><strong>Giới thiệu</strong></a>
+<a class="next" href="install.html" rel="next"><span>Tiếp</span><strong>Cài đặt</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#buoc-1-claude-va-claude-code-la-gi">Bước 1: Claude và Claude Code là gì</a></li>
+<li class="l2"><a href="#buoc-2-tao-tai-khoan-claude-va-chon-goi">Bước 2: Tạo tài khoản Claude và chọn gói</a></li>
+<li class="l2"><a href="#buoc-3-mo-terminal">Bước 3: Mở terminal</a></li>
+<li class="l3"><a href="#tren-macos">Trên macOS</a></li>
+<li class="l3"><a href="#tren-windows">Trên Windows</a></li>
+<li class="l3"><a href="#meo-sao-chep-va-dan">Mẹo sao chép và dán</a></li>
+<li class="l2"><a href="#buoc-4-cai-nhung-thu-can-truoc">Bước 4: Cài những thứ cần trước</a></li>
+<li class="l3"><a href="#claude-code">Claude Code</a></li>
+<li class="l3"><a href="#git">git</a></li>
+<li class="l3"><a href="#node-js-thuong-khong-can">Node.js: thường không cần</a></li>
+<li class="l2"><a href="#buoc-5-dang-nhap-claude-code-lan-dau">Bước 5: Đăng nhập Claude Code lần đầu</a></li>
+<li class="l2"><a href="#buoc-6-cai-heykit-va-app-desktop">Bước 6: Cài HeyKit và app Desktop</a></li>
+<li class="l2"><a href="#buoc-7-viec-dau-tien">Bước 7: Việc đầu tiên</a></li>
+<li class="l2"><a href="#buoc-8-khi-gap-su-co">Bước 8: Khi gặp sự cố</a></li>
+<li class="l3"><a href="#command-not-found-hoac-is-not-recognized">&quot;command not found&quot; hoặc &quot;is not recognized&quot;</a></li>
+<li class="l3"><a href="#dang-nhap-lap-lai-hoac-bao-loi">Đăng nhập lặp lại hoặc báo lỗi</a></li>
+<li class="l3"><a href="#mang-cong-ty-proxy-tuong-lua">Mạng công ty, proxy, tường lửa</a></li>
+<li class="l3"><a href="#claude-hoi-quyen-lien-tuc">Claude hỏi quyền liên tục</a></li>
+<li class="l3"><a href="#windows-running-scripts-is-disabled-on-this-system">Windows: &quot;running scripts is disabled on this system&quot;</a></li>
+<li class="l3"><a href="#van-chua-duoc">Vẫn chưa được</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

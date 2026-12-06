@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>HeyKit: a working process for Claude Code</title>
+<meta name="description" content="Skills, agents and hooks for Claude Code that you install with one command, and a desktop app to work with the claude you already have, in sessions per project.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/site.js"></script>
+</head>
+<body class="landing">
+<a class="skip" href="#main">Skip to content / Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="#top"><img src="icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<nav class="top-links" aria-label="HeyKit">
+<a data-l="en" class="hide-s" href="#kits">Kits</a>
+<a data-l="vi" class="hide-s" href="#kits">Các kit</a>
+<a data-l="en" class="hide-s" href="#features">Features</a>
+<a data-l="vi" class="hide-s" href="#features">Tính năng</a>
+<a data-l="en" class="hide-s" href="#safety">Safety</a>
+<a data-l="vi" class="hide-s" href="#safety">An toàn</a>
+<a data-l="en" class="hide-s" href="#download">Download</a>
+<a data-l="vi" class="hide-s" href="#download">Tải về</a>
+<a data-l="en" href="docs/">Docs</a>
+<a data-l="vi" href="docs/">Tài liệu</a>
+<div class="lang" role="group" aria-label="Language / Ngôn ngữ"><button type="button" data-set="vi" aria-label="Tiếng Việt">VI</button><button type="button" data-set="en" aria-label="English">EN</button></div>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+<div class="hero-copy">
+<p data-l="en" class="eyebrow">For Claude Code</p>
+<p data-l="vi" class="eyebrow">Dành cho Claude Code</p>
+<h1 data-l="en">Give Claude Code a <em>process</em>. Keep the final say.</h1>
+<h1 data-l="vi">Cho Claude Code một <em>quy trình</em>. Bạn giữ quyền quyết định.</h1>
+<p data-l="en" class="lead">HeyKit installs skills, agents and hooks into Claude Code with one command. The desktop app is a chat over the <code>claude</code> you already have: your projects on the left, each with its sessions, and a card whenever Claude needs your answer.</p>
+<p data-l="vi" class="lead">HeyKit cài skill, agent và hook vào Claude Code bằng một lệnh. App desktop là khung chat trên chính <code>claude</code> bạn đã cài: project nằm bên trái, mỗi project có các phiên của nó, và một thẻ hiện ra mỗi khi Claude cần bạn trả lời.</p>
+<div class="cta">
+<span data-dl="other"><a data-l="en" class="btn btn-primary" href="#download">Download the app</a>
+<a data-l="vi" class="btn btn-primary" href="#download">Tải app</a></span>
+<span data-dl="mac"><a data-l="en" class="btn btn-primary" href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-mac-arm64.dmg">Download for macOS</a>
+<a data-l="vi" class="btn btn-primary" href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-mac-arm64.dmg">Tải cho macOS</a></span>
+<span data-dl="win"><a data-l="en" class="btn btn-primary" href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-win-x64.exe">Download for Windows</a>
+<a data-l="vi" class="btn btn-primary" href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-win-x64.exe">Tải cho Windows</a></span>
+<p class="hero-note" data-dl="mac"><span data-l="en">Version 0.5.1, Apple silicon. Intel Mac? <a href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-mac-x64.dmg">Get the Intel build</a>.</span>
+<span data-l="vi">Phiên bản 0.5.1, chip Apple. Mac Intel? <a href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-mac-x64.dmg">Tải bản Intel</a>.</span></p>
+<p class="hero-note" data-dl="win"><span data-l="en">Version 0.5.1, Windows 10 and 11, x64.</span>
+<span data-l="vi">Phiên bản 0.5.1, Windows 10 và 11, x64.</span></p>
+<p class="hero-note" data-dl="other"><span data-l="en">The app is for macOS and Windows. The command line also runs on Linux x64.</span>
+<span data-l="vi">App có cho macOS và Windows. Dòng lệnh chạy được cả trên Linux x64.</span></p>
+<div class="cta-2">
+<a data-l="en" class="btn" href="#install">Install the CLI</a>
+<a data-l="vi" class="btn" href="#install">Cài dòng lệnh</a>
+<a data-l="en" class="btn" href="docs/">Read the docs</a>
+<a data-l="vi" class="btn" href="docs/">Đọc tài liệu</a>
+</div>
+</div>
+</div>
+<div class="hero-shot"><div class="frame"><img data-l="en" src="images/session.webp" alt="A /hey-cook session of the project acme-platform: a failed test, the fix as a diff, the result and the next steps, with the sessions of each project on the left" width="1440" height="900" fetchpriority="high">
+<img data-l="vi" src="images/session.webp" alt="Một phiên /hey-cook của project acme-platform: test lỗi, lần sửa dạng diff, kết quả và các bước tiếp theo, bên trái là các phiên của từng project" width="1440" height="900" fetchpriority="high"></div></div>
+</section>
+
+<section id="problem" class="band">
+<h2 data-l="en">Agents are fast. Working with them is messy.</h2>
+<h2 data-l="vi">Agent làm nhanh. Làm việc cùng agent thì lộn xộn.</h2>
+<div class="cards">
+<div class="card"><h3 data-l="en">Vague requests, wrong results</h3>
+<h3 data-l="vi">Yêu cầu mơ hồ, kết quả lệch</h3>
+<p data-l="en">"Add rate limiting" can mean ten things. Without a contract the agent guesses, and you find out in review.</p>
+<p data-l="vi">"Thêm giới hạn tần suất" có thể hiểu theo mười cách. Không có hợp đồng rõ, agent tự đoán và bạn chỉ biết ở khâu review.</p></div>
+<div class="card"><h3 data-l="en">No steps, no evidence</h3>
+<h3 data-l="vi">Không có quy trình, không có bằng chứng</h3>
+<p data-l="en">Work jumps from idea to code to "done" with nothing to check. HeyKit commands ask for plans, tests and fresh output before they say finished.</p>
+<p data-l="vi">Việc nhảy từ ý tưởng sang code rồi "xong" mà không có gì để kiểm. Lệnh của HeyKit đòi plan, test và kết quả chạy mới trước khi báo xong.</p></div>
+<div class="card"><h3 data-l="en">Hard to see and hard to undo</h3>
+<h3 data-l="vi">Khó theo dõi, khó hoàn tác</h3>
+<p data-l="en">Which files did the agent touch, and why? In the app every edit shows as a diff, a command no rule allows waits for your answer on a card, and every install is snapshotted.</p>
+<p data-l="vi">Agent đã đụng vào file nào, vì sao? Trong app mỗi lần sửa hiện thành diff, lệnh chưa có luật cho phép thì chờ bạn trả lời trên thẻ, và mỗi lần cài đều có snapshot.</p></div>
+</div>
+</section>
+
+<section id="how">
+<h2 data-l="en">How it works</h2>
+<h2 data-l="vi">Cách hoạt động</h2>
+<ol class="steps">
+<li>
+<h3 data-l="en">Install the kit</h3>
+<h3 data-l="vi">Cài kit</h3>
+<p data-l="en">One command installs the commands, agents, rules and hooks into Claude Code. It previews every file first.</p>
+<p data-l="vi">Một lệnh cài các lệnh, agent, rule và hook vào Claude Code. Mọi file đều được xem trước.</p>
+<pre><code>npm install -g heykit
+heykit onboard</code></pre>
+</li>
+<li>
+<h3 data-l="en">Ask in Claude Code</h3>
+<h3 data-l="vi">Hỏi trong Claude Code</h3>
+<p data-l="en">Use the slash commands in your own project. Each one has rules about evidence, scope and when to stop and ask.</p>
+<p data-l="vi">Dùng các lệnh slash ngay trong project của bạn. Mỗi lệnh có quy tắc về bằng chứng, phạm vi và lúc nào phải dừng lại hỏi.</p>
+<pre><code>/hey-plan add rate limiting to the public API</code></pre>
+</li>
+<li>
+<h3 data-l="en">Skills lead the work</h3>
+<h3 data-l="vi">Skill dẫn dắt công việc</h3>
+<p data-l="en">A skill asks its questions, writes a plan and stops where your decision matters. In the desktop app the same skills run in a session of the project.</p>
+<p data-l="vi">Skill hỏi những câu cần hỏi, viết plan và dừng ở chỗ cần bạn quyết. Trong app desktop, cùng các skill đó chạy trong một phiên của project.</p>
+</li>
+<li>
+<h3 data-l="en">You answer on cards</h3>
+<h3 data-l="vi">Bạn trả lời trên thẻ</h3>
+<p data-l="en">Allow a command once or always, answer a question, approve the plan. When a skill is done, the app offers the next step; nothing runs until you send it.</p>
+<p data-l="vi">Cho phép một lệnh một lần hoặc luôn luôn, trả lời câu hỏi, duyệt plan. Khi skill xong, app gợi ý bước tiếp theo; không gì chạy cho tới khi bạn bấm gửi.</p>
+</li>
+</ol>
+</section>
+
+<section id="kits" class="band">
+<h2 data-l="en">What each kit does</h2>
+<h2 data-l="vi">Mỗi kit làm được gì</h2>
+<p data-l="en">A kit adds commands, agents and rules to Claude Code for one kind of work. You type a command such as <code>/hey-plan</code> in Claude Code or in a session of the desktop app, where the views of each kit sit in the <strong>Bảng</strong> tab of the project. Install the kits you need; one project can use several, for example Engineer and presales-ai together.</p>
+<p data-l="vi">Mỗi kit thêm lệnh, agent và rule vào Claude Code cho một loại công việc. Bạn gõ lệnh như <code>/hey-plan</code> trong Claude Code hoặc trong một phiên của app desktop; các view của kit nằm ở tab <strong>Bảng</strong> của project. Cài những kit bạn cần; một project dùng được nhiều kit, ví dụ Engineer cùng presales-ai.</p>
+<p data-l="en" class="muted">Commands use the default prefix <code>hey</code>; <code>heykit skills list</code> prints yours.</p>
+<p data-l="vi" class="muted">Tên lệnh dùng prefix mặc định <code>hey</code>; <code>heykit skills list</code> in tên lệnh thật của bạn.</p>
+<article class="card kit-detail" id="kit-engineer">
+<header class="kit-head">
+<h3 data-l="en">Engineer kit</h3>
+<h3 data-l="vi">Kit Engineer</h3>
+<p data-l="en" class="kit-summary">Takes a piece of work from a vague request to a ready pull request, with evidence at every step.</p>
+<p data-l="vi" class="kit-summary">Đưa một việc từ yêu cầu còn mơ hồ tới pull request sẵn sàng, có bằng chứng ở từng bước.</p>
+<p data-l="en"><strong>For:</strong> Developers and tech leads who build software with Claude Code and want plans, tests and reviews instead of "trust me, it works".</p>
+<p data-l="vi"><strong>Dành cho:</strong> Lập trình viên và tech lead làm phần mềm với Claude Code, muốn có plan, test và review thay vì câu "tin tôi đi, chạy được rồi".</p>
+</header>
+<div class="kit-body">
+<div class="kit-col">
+<h4 data-l="en" class="kit-label">What it can do</h4>
+<h4 data-l="vi" class="kit-label">Làm được gì</h4>
+<div class="kit-stage">
+<h4 data-l="en">Understand and plan</h4>
+<h4 data-l="vi">Hiểu việc và lập kế hoạch</h4>
+<ul class="kit-commands">
+<li><code>/hey-brainstorm</code><span data-l="en">Turns a vague request into outcome, constraints, non-goals and acceptance criteria; compares up to three options.</span>
+<span data-l="vi">Biến yêu cầu mơ hồ thành kết quả, ràng buộc, phần không làm và tiêu chí nghiệm thu; so sánh tối đa ba phương án.</span></li>
+<li><code>/hey-scout</code><span data-l="en">Finds where things live in the code and what each file does. Changes nothing.</span>
+<span data-l="vi">Tìm thứ bạn cần nằm ở đâu trong code và mỗi file làm gì. Không sửa gì.</span></li>
+<li><code>/hey-plan</code><span data-l="en">Writes a phased plan with acceptance criteria, verify commands and rollback, then waits for your approval.</span>
+<span data-l="vi">Viết plan theo phase, có tiêu chí nghiệm thu, lệnh kiểm tra và cách rollback, rồi chờ bạn duyệt.</span></li>
+</ul>
+</div>
+<div class="kit-stage">
+<h4 data-l="en">Build and check</h4>
+<h4 data-l="vi">Làm và kiểm tra</h4>
+<ul class="kit-commands">
+<li><code>/hey-cook</code><span data-l="en">Carries out the approved plan phase by phase and finishes only with fresh passing checks.</span>
+<span data-l="vi">Làm theo plan đã duyệt từng phase, chỉ báo xong khi các kiểm tra vừa chạy đều qua.</span></li>
+<li><code>/hey-test</code><span data-l="en">Runs, writes or audits tests and reports what ran, what passed and the coverage.</span>
+<span data-l="vi">Chạy, viết hoặc rà test và báo lệnh đã chạy, kết quả và độ bao phủ.</span></li>
+<li><code>/hey-review</code><span data-l="en">Reviews changes in a clean context and lists findings by severity, with evidence.</span>
+<span data-l="vi">Review thay đổi với ngữ cảnh sạch và liệt kê vấn đề theo mức độ, kèm bằng chứng.</span></li>
+<li><code>/hey-security</code><span data-l="en">Looks for leaked secrets, vulnerable dependencies and dangerous code; can build a threat model.</span>
+<span data-l="vi">Tìm secret bị lộ, thư viện có lỗ hổng và code nguy hiểm; dựng được threat model.</span></li>
+</ul>
+</div>
+<div class="kit-stage">
+<h4 data-l="en">Fix bugs</h4>
+<h4 data-l="vi">Sửa lỗi</h4>
+<ul class="kit-commands">
+<li><code>/hey-debug</code><span data-l="en">Finds the proven root cause of a bug, failing test or slow path, with file and line. Changes no code.</span>
+<span data-l="vi">Tìm nguyên nhân gốc đã chứng minh của lỗi, test hỏng hay chỗ chạy chậm, chỉ rõ file và dòng. Không sửa code.</span></li>
+<li><code>/hey-fix</code><span data-l="en">Fixes at the root cause, adds a regression test and shows the failing command now passing.</span>
+<span data-l="vi">Sửa đúng nguyên nhân gốc, thêm test chống tái phát và cho thấy lệnh từng lỗi nay đã qua.</span></li>
+</ul>
+</div>
+<div class="kit-stage">
+<h4 data-l="en">Ship and record</h4>
+<h4 data-l="vi">Phát hành và ghi lại</h4>
+<ul class="kit-commands">
+<li><code>/hey-ship</code><span data-l="en">Tests, reviews, bumps the version, writes the changelog, commits and opens the pull request.</span>
+<span data-l="vi">Chạy test, review, nâng version, viết changelog, commit và mở pull request.</span></li>
+<li><code>/hey-git</code><span data-l="en">Clean conventional commits split by type, a secret scan first, no AI mention in messages.</span>
+<span data-l="vi">Commit gọn theo chuẩn conventional, quét secret trước, không nhắc AI trong message.</span></li>
+<li><code>/hey-journal</code><span data-l="en">A short dated note of what happened and what was decided; lasting decisions become ADRs.</span>
+<span data-l="vi">Ghi chú ngắn có ngày: chuyện gì đã xảy ra, đã quyết gì; quyết định lâu dài thành ADR.</span></li>
+</ul>
+</div>
+</div>
+<div class="kit-col">
+<h4 data-l="en" class="kit-label">Example: add a feature</h4>
+<h4 data-l="vi" class="kit-label">Ví dụ: thêm một tính năng</h4>
+<ol class="kit-steps">
+<li><code class="kit-cmd">/hey-brainstorm let customers change their plan themselves</code><span data-l="en">You get the outcome, what is out of scope and how "done" will be checked.</span>
+<span data-l="vi">Bạn nhận được kết quả mong muốn, phần không làm và cách kiểm tra thế nào là xong.</span></li>
+<li><code class="kit-cmd">/hey-plan</code><span data-l="en">A plan appears in <code>plans/</code>. Read it, change it if needed, and approve it.</span>
+<span data-l="vi">Plan xuất hiện trong <code>plans/</code>. Bạn đọc, sửa nếu cần rồi duyệt.</span></li>
+<li><code class="kit-cmd">/hey-cook</code><span data-l="en">The agent builds it phase by phase; the board in the app moves as it goes.</span>
+<span data-l="vi">Agent làm từng phase; board trong app cập nhật theo tiến độ.</span></li>
+<li><code class="kit-cmd">/hey-ship</code><span data-l="en">Tests and a review run once more, then you get a pull request with a changelog.</span>
+<span data-l="vi">Test và review chạy lại lần nữa, rồi bạn nhận được pull request kèm changelog.</span></li>
+</ol>
+<h4 data-l="en" class="kit-label">Get started</h4>
+<h4 data-l="vi" class="kit-label">Bắt đầu</h4>
+<pre><code>heykit kit init engineer</code></pre>
+<p data-l="en">Or pick it in <code>heykit onboard</code>. Then open Claude Code in your project and type the first command.</p>
+<p data-l="vi">Hoặc chọn nó trong <code>heykit onboard</code>. Sau đó mở Claude Code trong project và gõ lệnh đầu tiên.</p>
+<p data-l="en">In the app: the commands run in a session, with questions and plan approval on cards; the Bảng tab has a board built from the plan checklists, issues, a roadmap and the journal.</p>
+<p data-l="vi">Trong app: các lệnh chạy trong một phiên, câu hỏi và duyệt plan hiện thành thẻ; tab Bảng có board lấy từ checklist của plan, danh sách issue, roadmap và journal.</p>
+<p data-l="en">8 agents work behind the commands: planner, implementer, tester, reviewer, debugger, explorer, counsel and a project manager.</p>
+<p data-l="vi">8 agent làm việc phía sau các lệnh: planner, implementer, tester, reviewer, debugger, explorer, counsel và một agent quản lý dự án.</p>
+<p data-l="en"><a href="docs/en/engineer.html">Every command, option and example of this kit →</a></p>
+<p data-l="vi"><a href="docs/vi/engineer.html">Mọi lệnh, tuỳ chọn và ví dụ của kit này →</a></p>
+</div>
+</div>
+</article>
+<article class="card kit-detail" id="kit-presales-ai">
+<header class="kit-head">
+<h3 data-l="en">presales-ai kit</h3>
+<h3 data-l="vi">Kit presales-ai</h3>
+<p data-l="en" class="kit-summary">From the customer’s RFP to a consistent, versioned proposal, where every requirement has a source and every number has an assumption.</p>
+<p data-l="vi" class="kit-summary">Từ RFP của khách tới một proposal nhất quán và có version, trong đó yêu cầu nào cũng có nguồn và con số nào cũng có giả định.</p>
+<p data-l="en"><strong>For:</strong> Presales consultants, solution architects and bid teams who turn RFPs into proposals, estimates and SOWs.</p>
+<p data-l="vi"><strong>Dành cho:</strong> Presales, solution architect và nhóm làm hồ sơ thầu, những người biến RFP thành proposal, ước lượng và SOW.</p>
+</header>
+<div class="kit-body">
+<div class="kit-col">
+<h4 data-l="en" class="kit-label">What it can do</h4>
+<h4 data-l="vi" class="kit-label">Làm được gì</h4>
+<div class="kit-stage">
+<h4 data-l="en">Collect what the customer wants</h4>
+<h4 data-l="vi">Thu thập điều khách cần</h4>
+<ul class="kit-commands">
+<li><code>/hey-recap</code><span data-l="en">Turns meeting notes or a transcript into decisions, new requirements, open questions and owned actions.</span>
+<span data-l="vi">Biến ghi chú họp hoặc transcript thành quyết định, yêu cầu mới, câu hỏi mở và việc cần làm có người phụ trách.</span></li>
+<li><code>/hey-intake</code><span data-l="en">Reads an RFP or brief and lists numbered requirements, each with its source, plus open questions.</span>
+<span data-l="vi">Đọc RFP hoặc brief, liệt kê yêu cầu có đánh số, mỗi yêu cầu kèm nguồn, cùng các câu hỏi mở.</span></li>
+</ul>
+</div>
+<div class="kit-stage">
+<h4 data-l="en">Design and price</h4>
+<h4 data-l="vi">Thiết kế và định giá</h4>
+<ul class="kit-commands">
+<li><code>/hey-solution</code><span data-l="en">Designs the solution: components, key decisions, assumptions and risks, as an editable architecture document.</span>
+<span data-l="vi">Thiết kế giải pháp: thành phần, quyết định chính, giả định và rủi ro, thành tài liệu kiến trúc sửa được.</span></li>
+<li><code>/hey-estimate</code><span data-l="en">A work breakdown with effort ranges, assumptions and exclusions, ready for the proposal.</span>
+<span data-l="vi">Bảng chia việc với khoảng công, giả định và phần loại trừ, sẵn để đưa vào proposal.</span></li>
+</ul>
+</div>
+<div class="kit-stage">
+<h4 data-l="en">Write and check</h4>
+<h4 data-l="vi">Viết và kiểm tra</h4>
+<ul class="kit-commands">
+<li><code>/hey-draft</code><span data-l="en">Drafts the proposal or SOW and records where each requirement is answered. Never freezes or sends.</span>
+<span data-l="vi">Viết proposal hoặc SOW và ghi lại yêu cầu nào được đáp ứng ở đâu. Không bao giờ tự chốt hay gửi.</span></li>
+<li><code>/hey-consistency</code><span data-l="en">Checks that scope, prices, dates and names agree across proposal, estimate, architecture and SOW.</span>
+<span data-l="vi">Kiểm tra phạm vi, giá, ngày và tên có khớp nhau giữa proposal, ước lượng, kiến trúc và SOW.</span></li>
+</ul>
+</div>
+</div>
+<div class="kit-col">
+<h4 data-l="en" class="kit-label">Example: answer an RFP</h4>
+<h4 data-l="vi" class="kit-label">Ví dụ: trả lời một RFP</h4>
+<ol class="kit-steps">
+<li><span data-l="en">Put the RFP in <code>customers/acme/new-portal/</code> and set <code>ai_allowed: true</code> in its <code>opportunity.yaml</code>.</span>
+<span data-l="vi">Đặt RFP vào <code>customers/acme/new-portal/</code> và đặt <code>ai_allowed: true</code> trong <code>opportunity.yaml</code>.</span></li>
+<li><code class="kit-cmd">/hey-intake acme/new-portal rfp/acme-rfp.pdf</code><span data-l="en">Requirements R-01, R-02… with page references, and the questions to ask the customer.</span>
+<span data-l="vi">Danh sách yêu cầu R-01, R-02… kèm số trang nguồn, và các câu cần hỏi lại khách.</span></li>
+<li><code class="kit-cmd">/hey-solution acme/new-portal</code><span data-l="en">Then <code>/hey-estimate</code>: the architecture and the effort, each with its assumptions.</span>
+<span data-l="vi">Rồi <code>/hey-estimate</code>: kiến trúc và khối lượng công việc, mỗi thứ kèm giả định.</span></li>
+<li><code class="kit-cmd">/hey-draft acme/new-portal</code><span data-l="en">Then <code>/hey-consistency</code>. Review in the app, freeze version 1.0 yourself and send it.</span>
+<span data-l="vi">Rồi <code>/hey-consistency</code>. Xem lại trong app, tự chốt version 1.0 rồi gửi đi.</span></li>
+</ol>
+<h4 data-l="en" class="kit-label">Get started</h4>
+<h4 data-l="vi" class="kit-label">Bắt đầu</h4>
+<pre><code>heykit kit init presales-ai</code></pre>
+<p data-l="en">Or pick it in <code>heykit onboard</code>. Then open Claude Code in your project and type the first command.</p>
+<p data-l="vi">Hoặc chọn nó trong <code>heykit onboard</code>. Sau đó mở Claude Code trong project và gõ lệnh đầu tiên.</p>
+<p data-l="en">In the app: opportunities on a board by stage, a meeting timeline, documents with frozen versions and a section-by-section comparison, and a requirements matrix that shows what still has no answer.</p>
+<p data-l="vi">Trong app: board các cơ hội theo giai đoạn, dòng thời gian các cuộc họp, tài liệu có version đã chốt và so sánh từng đoạn, và ma trận yêu cầu cho thấy yêu cầu nào chưa có chỗ đáp ứng.</p>
+<p data-l="en">A presales PM agent watches deadlines, unfrozen documents and unmet requirements, and proposes follow-ups. Documents of an opportunity with <code>ai_allowed: false</code> stay closed to every agent.</p>
+<p data-l="vi">Agent presales PM theo dõi hạn nộp, tài liệu chưa chốt và yêu cầu chưa đáp ứng, rồi đề xuất việc tiếp theo. Tài liệu của cơ hội có <code>ai_allowed: false</code> luôn đóng với mọi agent.</p>
+<p data-l="en"><a href="docs/en/presales.html">Every command, option and example of this kit →</a></p>
+<p data-l="vi"><a href="docs/vi/presales.html">Mọi lệnh, tuỳ chọn và ví dụ của kit này →</a></p>
+</div>
+</div>
+</article>
+<article class="card kit-detail" id="kit-import">
+<header class="kit-head">
+<h3 data-l="en">Import kit</h3>
+<h3 data-l="vi">Kit Import</h3>
+<p data-l="en" class="kit-summary">Reads a folder that is not yet in HeyKit’s shape, talks it through with you and proposes one reorganisation you approve first and can undo in one step.</p>
+<p data-l="vi" class="kit-summary">Đọc một thư mục chưa theo cách sắp xếp của HeyKit, trao đổi với bạn rồi đề xuất một lần sắp xếp lại; bạn duyệt trước và hoàn tác được trong một bước.</p>
+<p data-l="en"><strong>For:</strong> Anyone with a project that already lives somewhere else: exports from Jira, Azure DevOps, Trello, Notion or Confluence, a WBS spreadsheet, a folder of Office files, or another AI tool’s setup.</p>
+<p data-l="vi"><strong>Dành cho:</strong> Bất kỳ ai có dự án đang nằm ở chỗ khác: bản xuất từ Jira, Azure DevOps, Trello, Notion hay Confluence, một file WBS, một thư mục file Office, hoặc thiết lập của một công cụ AI khác.</p>
+</header>
+<div class="kit-body">
+<div class="kit-col">
+<h4 data-l="en" class="kit-label">What it can do</h4>
+<h4 data-l="vi" class="kit-label">Làm được gì</h4>
+<div class="kit-stage">
+<h4 data-l="en">Bring a project in</h4>
+<h4 data-l="vi">Đưa một dự án vào</h4>
+<ul class="kit-commands">
+<li><code>/hey-import</code><span data-l="en">Scans the folder, asks one question at a time with its recommendation, then sends one proposal: new folders, moved or copied files, and records that cite the file they came from.</span>
+<span data-l="vi">Quét thư mục, hỏi từng câu kèm đề xuất của nó, rồi gửi một đề xuất duy nhất: thư mục mới, file được chuyển hoặc chép, và hồ sơ ghi rõ lấy từ file nào.</span></li>
+</ul>
+</div>
+</div>
+<div class="kit-col">
+<h4 data-l="en" class="kit-label">Example: a bid folder from another tool</h4>
+<h4 data-l="vi" class="kit-label">Ví dụ: một thư mục hồ sơ thầu từ công cụ khác</h4>
+<ol class="kit-steps">
+<li><span data-l="en">Open the folder in the app and turn on the kits it needs, for example presales-ai. A banner offers “Chuyển dự án này sang HeyKit”.</span>
+<span data-l="vi">Mở thư mục trong app và bật các kit nó cần, ví dụ presales-ai. Một banner hiện nút “Chuyển dự án này sang HeyKit”.</span></li>
+<li><span data-l="en">In the settings of the project, allow Claude to read the documents (secret files and records closed to AI stay closed), then start. The import opens as a session: Claude tells you what it found and asks its questions there.</span>
+<span data-l="vi">Trong cài đặt project, cho phép Claude đọc tài liệu (file bí mật và hồ sơ khoá với AI vẫn đóng), rồi bắt đầu. Việc chuyển mở thành một phiên: Claude kể lại thấy gì và hỏi bạn ngay trong phiên đó.</span></li>
+<li><span data-l="en">Review the proposal in the “Chờ duyệt” tab of the project, with the files before and after. Approve it, or undo the whole move later in one step.</span>
+<span data-l="vi">Xem đề xuất ở tab “Chờ duyệt” của project, có cây file trước và sau. Duyệt, hoặc sau này hoàn tác cả lần chuyển trong một bước.</span></li>
+<li><code class="kit-cmd">/hey-import</code><span data-l="en">Or run the same import from Claude Code, optionally for one folder of the project.</span>
+<span data-l="vi">Hoặc chạy cùng việc đó trong Claude Code, có thể chỉ cho một thư mục của project.</span></li>
+</ol>
+<h4 data-l="en" class="kit-label">Get started</h4>
+<h4 data-l="vi" class="kit-label">Bắt đầu</h4>
+<pre><code>heykit kit init import</code></pre>
+<p data-l="en">Or pick it in <code>heykit onboard</code>. Then open Claude Code in your project and type the first command.</p>
+<p data-l="vi">Hoặc chọn nó trong <code>heykit onboard</code>. Sau đó mở Claude Code trong project và gõ lệnh đầu tiên.</p>
+<p data-l="en">In the app: the import banner and the settings of the project start it; it runs as a session; “Chờ duyệt” shows the files before and after; the settings of the project undo the last move.</p>
+<p data-l="vi">Trong app: banner và cài đặt project để bắt đầu; việc chuyển chạy trong một phiên; “Chờ duyệt” hiện cây file trước và sau; cài đặt project để hoàn tác lần chuyển gần nhất.</p>
+<p data-l="en">The migrator agent only reads and proposes: it never writes or runs commands. Code folders are read for context and never moved, nothing is overwritten or deleted, and in synced folders (OneDrive, SharePoint, Dropbox) files are copied instead of moved.</p>
+<p data-l="vi">Agent migrator chỉ đọc và đề xuất: không ghi, không chạy lệnh. Thư mục code chỉ được đọc để hiểu dự án và không bị di chuyển, không file nào bị ghi đè hay xoá, và trong thư mục đồng bộ (OneDrive, SharePoint, Dropbox) file được chép thay vì chuyển.</p>
+<p data-l="en"><a href="docs/en/import.html">Every command, option and example of this kit →</a></p>
+<p data-l="vi"><a href="docs/vi/import.html">Mọi lệnh, tuỳ chọn và ví dụ của kit này →</a></p>
+</div>
+</div>
+</article>
+</section>
+
+<section id="features" class="band">
+<h2 data-l="en">A chat over the claude you already have</h2>
+<h2 data-l="vi">Khung chat trên chính claude bạn đã cài</h2>
+<p data-l="en">The desktop app starts the <code>claude</code> you installed and signed in to, one process per session. Your projects are in the sidebar, each with its own sessions.</p>
+<p data-l="vi">App desktop chạy chính <code>claude</code> bạn đã cài và đăng nhập, mỗi phiên một tiến trình. Project nằm ở thanh bên, mỗi project có các phiên riêng.</p>
+<div class="features">
+<div class="feature" id="f-session">
+<div class="feature-text">
+<h3 data-l="en">A session, with a card for each event</h3>
+<h3 data-l="vi">Một phiên, mỗi sự kiện một thẻ</h3>
+<p data-l="en">Claude’s reply streams in and each event gets its own card: a tool call with its result, a diff for each edit, a permission prompt (<strong>Một lần</strong>, <strong>Luôn cho phép</strong>, <strong>Từ chối</strong>), a question from a skill, plan approval, subagents, and errors that say what to do next. Keys 1, 2 and 3 answer the card in focus.</p>
+<p data-l="vi">Lời của Claude hiện dần, mỗi sự kiện có một thẻ riêng: lần gọi tool kèm kết quả, diff cho mỗi lần sửa, hộp hỏi quyền (<strong>Một lần</strong>, <strong>Luôn cho phép</strong>, <strong>Từ chối</strong>), câu hỏi của skill, duyệt plan, subagent, và lỗi kèm việc nên làm tiếp. Phím 1, 2, 3 trả lời thẻ đang chọn.</p>
+</div>
+<div class="frame"><img data-l="en" src="images/permission.webp" alt="A permission card asking to create a plan file, with its content and the answers Một lần, Luôn cho phép and Từ chối" width="716" height="384" loading="lazy">
+<img data-l="vi" src="images/permission.webp" alt="Thẻ hỏi quyền tạo file plan, kèm nội dung file và các nút Một lần, Luôn cho phép và Từ chối" width="716" height="384" loading="lazy"></div>
+</div>
+<div class="feature flip" id="f-skills">
+<div class="feature-text">
+<h3 data-l="en">Skills lead, the next step is offered</h3>
+<h3 data-l="vi">Skill dẫn việc, bước tiếp theo có sẵn</h3>
+<p data-l="en">Type <code>/</code> to list every skill Claude Code reports for the session. When a skill is done, the app offers the next step its kit declares, never a guess from the reply. After <code>/hey-plan</code>, <strong>Duyệt và cook</strong> fills the composer with <code>/hey-cook</code> and the plan; you send it.</p>
+<p data-l="vi">Gõ <code>/</code> để thấy mọi skill mà Claude Code báo cho phiên. Khi skill xong, app gợi ý bước tiếp theo do kit khai báo, không đoán từ câu trả lời. Sau <code>/hey-plan</code>, nút <strong>Duyệt và cook</strong> điền <code>/hey-cook</code> cùng plan vào ô soạn; bạn tự bấm gửi.</p>
+</div>
+<div class="frame panel"><pre data-l="en">/hey-brainstorm  if still vague
+/hey-plan        phases, checklists
+
+Next step
+  [Duyệt và cook]  [Sửa plan]
+  fills in /hey-cook &lt;plan&gt;
+
+/hey-cook        phase by phase
+/hey-test -&gt; /hey-review
+  -&gt; /hey-ship</pre>
+<pre data-l="vi">/hey-brainstorm  khi ý còn mơ hồ
+/hey-plan        phase, checklist
+
+Bước tiếp theo
+  [Duyệt và cook]  [Sửa plan]
+  điền /hey-cook &lt;plan&gt;
+
+/hey-cook        làm từng phase
+/hey-test -&gt; /hey-review
+  -&gt; /hey-ship</pre></div>
+</div>
+<div class="feature" id="f-permissions">
+<div class="feature-text">
+<h3 data-l="en">Permissions per project, shared with the terminal</h3>
+<h3 data-l="vi">Quyền theo từng project, dùng chung với terminal</h3>
+<p data-l="en">The permission mode and the allow and deny rules are Claude Code’s own, kept in <code>.claude/settings.local.json</code> of the project. A rule you save with <strong>Luôn cho phép</strong> or on the settings page of the project also holds when you run <code>claude</code> in a terminal in that folder.</p>
+<p data-l="vi">Chế độ quyền, luật cho phép và luật chặn là của chính Claude Code, lưu trong <code>.claude/settings.local.json</code> của project. Luật bạn lưu bằng <strong>Luôn cho phép</strong> hoặc ở trang cài đặt project cũng có hiệu lực khi bạn chạy <code>claude</code> trong terminal ở thư mục đó.</p>
+</div>
+<div class="frame"><img data-l="en" src="images/project-settings.webp" alt="The settings of a project: the permission mode and the allow and deny rules from .claude/settings.local.json" width="1440" height="900" loading="lazy">
+<img data-l="vi" src="images/project-settings.webp" alt="Cài đặt của một project: chế độ quyền, luật cho phép và luật chặn lấy từ .claude/settings.local.json" width="1440" height="900" loading="lazy"></div>
+</div>
+<div class="feature flip" id="f-board">
+<div class="feature-text">
+<h3 data-l="en">Boards and documents in the Bảng tab</h3>
+<h3 data-l="vi">Board và tài liệu ở tab Bảng</h3>
+<p data-l="en">Next to the chat, each project has a <strong>Bảng</strong> tab with the views of its kits. Engineer builds the board from the checklists in <code>plans/*/phase-*.md</code>: drag a card and the file changes. presales-ai shows opportunities, meetings and documents whose frozen versions are never overwritten.</p>
+<p data-l="vi">Cạnh khung chat, mỗi project có tab <strong>Bảng</strong> với các view của kit. Engineer dựng board từ checklist trong <code>plans/*/phase-*.md</code>: kéo thẻ thì file đổi theo. presales-ai hiện cơ hội, cuộc họp và tài liệu có version đã chốt không bao giờ bị ghi đè.</p>
+</div>
+<div class="frame"><img data-l="en" src="images/board.webp" alt="The Bảng tab of a project: the task board built from the plan checklists" width="1440" height="900" loading="lazy">
+<img data-l="vi" src="images/board.webp" alt="Tab Bảng của một project: board task lấy từ checklist của plan" width="1440" height="900" loading="lazy"></div>
+</div>
+<div class="feature" id="f-safety">
+<div class="feature-text">
+<h3 data-l="en">Safety denies and folder trust</h3>
+<h3 data-l="vi">Luật chặn an toàn và tin cậy thư mục</h3>
+<p data-l="en">HeyKit adds a few deny rules that no mode or project rule can lift. The first time you open a folder, the app shows the settings, hooks and MCP servers the project would load; until you trust it, sessions use only your own settings. Only one session per project writes at a time; the others can still read.</p>
+<p data-l="vi">HeyKit thêm vài luật chặn mà không chế độ hay luật project nào gỡ được. Lần đầu mở một thư mục, app cho xem settings, hook và MCP server mà project sẽ nạp; chưa tin cậy thì phiên chỉ dùng cài đặt của bạn. Mỗi project chỉ một phiên được ghi tại một thời điểm; các phiên khác vẫn đọc được.</p>
+</div>
+<div class="frame panel"><pre data-l="en">Always denied, in every mode:
+  documents with ai_allowed: false
+  .heykit/
+  frozen versions/
+  ~/.heykit
+
+First open of a project:
+  Tin cậy
+    loads its settings, hooks, MCP
+  Mở ở chế độ an toàn
+    only your own settings</pre>
+<pre data-l="vi">Luôn bị chặn, ở mọi chế độ:
+  tài liệu có ai_allowed: false
+  .heykit/
+  versions/ đã chốt
+  ~/.heykit
+
+Lần đầu mở project:
+  Tin cậy
+    nạp settings, hook, MCP
+  Mở ở chế độ an toàn
+    chỉ dùng cài đặt của bạn</pre></div>
+</div>
+</div>
+
+<div class="cards two">
+<div class="card"><h3 data-l="en">A shell next to the session</h3>
+<h3 data-l="vi">Shell ngay cạnh phiên</h3>
+<p data-l="en">Start a session from the sidebar, stop a turn with <kbd>Esc</kbd>, and come back to it later with its history. A real shell in the project folder is one key away (Control and the backtick).</p>
+<p data-l="vi">Mở phiên mới từ thanh bên, dừng một lượt bằng <kbd>Esc</kbd>, và quay lại phiên sau đó với đủ lịch sử. Shell thật trong thư mục project chỉ cách một phím (Control và dấu huyền).</p></div>
+<div class="card"><h3 data-l="en">Opens the project you already have</h3>
+<h3 data-l="vi">Mở project bạn đang có</h3>
+<p data-l="en">Open any folder and turn on the kits it needs; one project can use several. A folder from another tool (Jira, Trello, Notion, a WBS spreadsheet, loose Office files) can be brought into shape with the Import kit, through one proposal you approve in <strong>Chờ duyệt</strong> and can undo. Everything stays in plain files in that folder.</p>
+<p data-l="vi">Mở thư mục bất kỳ và bật các kit nó cần; một project dùng được nhiều kit. Thư mục từ công cụ khác (Jira, Trello, Notion, file WBS, file Office rời) được sắp xếp lại bằng kit Import, qua một đề xuất bạn duyệt trong <strong>Chờ duyệt</strong> và hoàn tác được. Mọi thứ vẫn là file thường trong thư mục đó.</p></div>
+</div>
+</section>
+
+<section id="safety">
+<h2 data-l="en">Safety and control</h2>
+<h2 data-l="vi">An toàn và quyền kiểm soát</h2>
+<div class="cards three">
+<div class="card"><h3 data-l="en">Preview, then write</h3>
+<h3 data-l="vi">Xem trước rồi mới ghi</h3>
+<p data-l="en">Every install shows the files it will write and asks first. Use <code>--dry-run</code> to look without changing anything.</p>
+<p data-l="vi">Mọi lần cài đều cho xem các file sẽ ghi và hỏi trước. Thêm <code>--dry-run</code> để chỉ xem, không đổi gì.</p></div>
+<div class="card"><h3 data-l="en">Undo</h3>
+<h3 data-l="vi">Hoàn tác</h3>
+<p data-l="en">Installs are snapshotted, so <code>heykit rollback</code> restores the previous files. Approved proposals in the app can be undone.</p>
+<p data-l="vi">Mỗi lần cài có snapshot, nên <code>heykit rollback</code> trả file về như trước. Đề xuất đã duyệt trong app cũng hoàn tác được.</p></div>
+<div class="card"><h3 data-l="en">Claude Code decides what needs a yes</h3>
+<h3 data-l="vi">Claude Code quyết việc nào cần bạn đồng ý</h3>
+<p data-l="en">In the default mode Claude reads freely and asks before each edit or command that no rule allows. The mode and the rules live in the project, so the app and the terminal follow the same ones.</p>
+<p data-l="vi">Ở chế độ mặc định, Claude đọc tự do và hỏi trước mỗi lần sửa hay chạy lệnh chưa có luật cho phép. Chế độ và luật nằm trong project, nên app và terminal theo cùng một bộ.</p></div>
+<div class="card"><h3 data-l="en">Secrets stay out of reach</h3>
+<h3 data-l="vi">Bí mật nằm ngoài tầm với</h3>
+<p data-l="en">A hook asks or blocks before an agent reads or writes secret files such as <code>.env</code>. Documents closed to AI, frozen versions and HeyKit’s own folders are denied in every mode.</p>
+<p data-l="vi">Một hook hỏi hoặc chặn trước khi agent đọc hay ghi file bí mật như <code>.env</code>. Tài liệu khoá với AI, version đã chốt và thư mục riêng của HeyKit bị chặn ở mọi chế độ.</p></div>
+<div class="card"><h3 data-l="en">Local files, no extra account</h3>
+<h3 data-l="vi">File tại máy, không thêm tài khoản</h3>
+<p data-l="en">Plans, tasks and documents stay Markdown and YAML in your project. HeyKit has no server and uses the Claude Code you already have, with no extra account or API key.</p>
+<p data-l="vi">Plan, task và tài liệu vẫn là Markdown và YAML trong project. HeyKit không có máy chủ và dùng chính Claude Code bạn đang có, không cần thêm tài khoản hay API key.</p></div>
+<div class="card"><h3 data-l="en">Honest limits</h3>
+<h3 data-l="vi">Giới hạn nói thẳng</h3>
+<p data-l="en">Skill runs such as Cook edit your files directly once you allow it, so use git to review them. The hooks, rules and safety denies are guard rails, not a sandbox.</p>
+<p data-l="vi">Lượt chạy skill như Cook sửa thẳng file của bạn khi bạn cho phép, nên hãy dùng git để xem lại. Hook, luật và luật chặn an toàn là lan can, không phải môi trường cách ly.</p></div>
+</div>
+</section>
+
+<section id="audience" class="band">
+<h2 data-l="en">Who it is for</h2>
+<h2 data-l="vi">Dành cho ai</h2>
+<div class="cards">
+<div class="card"><h3 data-l="en">Developers on Claude Code</h3>
+<h3 data-l="vi">Lập trình viên dùng Claude Code</h3>
+<p data-l="en">You want a repeatable path from idea to pull request, with tests and review built in.</p>
+<p data-l="vi">Bạn muốn một lối đi lặp lại được từ ý tưởng tới pull request, có sẵn test và review.</p></div>
+<div class="card"><h3 data-l="en">Tech leads and small teams</h3>
+<h3 data-l="vi">Tech lead và nhóm nhỏ</h3>
+<p data-l="en">You want agents to help, but you want to see and approve what they change.</p>
+<p data-l="vi">Bạn muốn agent giúp sức, nhưng muốn thấy và duyệt những gì chúng thay đổi.</p></div>
+<div class="card"><h3 data-l="en">Presales and bid teams</h3>
+<h3 data-l="vi">Presales và nhóm làm hồ sơ thầu</h3>
+<p data-l="en">You write proposals from RFPs and need sourced requirements, frozen versions and numbers that agree.</p>
+<p data-l="vi">Bạn viết proposal từ RFP và cần yêu cầu có nguồn, version đã chốt và số liệu khớp nhau.</p></div>
+</div>
+</section>
+
+<section id="faq">
+<h2 data-l="en">Questions</h2>
+<h2 data-l="vi">Câu hỏi thường gặp</h2>
+<div class="faq">
+<details>
+<summary><span data-l="en">I've never used Claude or a terminal. Where do I start?</span>
+<span data-l="vi">Tôi chưa dùng Claude hay terminal bao giờ. Bắt đầu từ đâu?</span></summary>
+<p data-l="en">Follow <a href="docs/en/beginner.html">New here? Set up from scratch</a>: a Claude account with a plan that includes Claude Code, opening a terminal, installing Claude Code, git and HeyKit, and a first task, step by step.</p>
+<p data-l="vi">Làm theo trang <a href="docs/vi/beginner.html">Dành cho người mới: chuẩn bị từ đầu</a>: tài khoản Claude với gói có Claude Code, mở terminal, cài Claude Code, git và HeyKit, rồi việc đầu tiên, từng bước một.</p>
+</details>
+<details>
+<summary><span data-l="en">What do I need?</span>
+<span data-l="vi">Tôi cần gì?</span></summary>
+<p data-l="en">Claude Code and git. The app is for macOS and Windows; the command line also runs on Linux x64.</p>
+<p data-l="vi">Claude Code và git. App có cho macOS và Windows; dòng lệnh chạy được cả trên Linux x64.</p>
+</details>
+<details>
+<summary><span data-l="en">Does it cost anything?</span>
+<span data-l="vi">Có mất phí không?</span></summary>
+<p data-l="en">HeyKit is MIT licensed. Agents run through your own Claude Code, so their usage follows your Claude plan.</p>
+<p data-l="vi">HeyKit theo giấy phép MIT. Agent chạy qua Claude Code của chính bạn, nên mức dùng tính theo gói Claude của bạn.</p>
+</details>
+<details>
+<summary><span data-l="en">Is my data sent anywhere?</span>
+<span data-l="vi">Dữ liệu của tôi có bị gửi đi đâu không?</span></summary>
+<p data-l="en">HeyKit has no server and sends no usage data. Agents talk to Anthropic through your Claude Code. The command line contacts GitHub, or the kit source you choose, to fetch kits and updates.</p>
+<p data-l="vi">HeyKit không có máy chủ và không gửi dữ liệu sử dụng. Agent trao đổi với Anthropic qua Claude Code của bạn. CLI liên hệ GitHub, hoặc nguồn kit bạn chọn, để lấy kit và bản cập nhật.</p>
+</details>
+<details>
+<summary><span data-l="en">Why does my system warn about the app?</span>
+<span data-l="vi">Vì sao hệ điều hành cảnh báo về app?</span></summary>
+<p data-l="en">The builds are not signed with a developer certificate yet. The download section shows the one extra step for macOS and Windows.</p>
+<p data-l="vi">Các bản này chưa ký bằng chứng chỉ nhà phát triển. Phần tải về có chỉ bước thêm cho macOS và Windows.</p>
+</details>
+<details>
+<summary><span data-l="en">Does it work with Codex or Cursor?</span>
+<span data-l="vi">Có chạy với Codex hay Cursor không?</span></summary>
+<p data-l="en">Not yet. HeyKit works with Claude Code only.</p>
+<p data-l="vi">Chưa. Hiện HeyKit chỉ chạy với Claude Code.</p>
+</details>
+<details>
+<summary><span data-l="en">Can I rename the commands?</span>
+<span data-l="vi">Tôi đổi tên lệnh được không?</span></summary>
+<p data-l="en">Yes. <code>heykit config set prefix x</code> turns <code>/hey-plan</code> into <code>/x-plan</code>; every command, agent and cross-reference follows after <code>heykit apply</code>.</p>
+<p data-l="vi">Được. <code>heykit config set prefix x</code> đổi <code>/hey-plan</code> thành <code>/x-plan</code>; mọi lệnh, agent và chỗ nhắc chéo đổi theo sau <code>heykit apply</code>.</p>
+</details>
+</div>
+<p data-l="en">More answers in the <a href="docs/en/faq.html">troubleshooting and FAQ page</a>.</p>
+<p data-l="vi">Thêm câu trả lời ở trang <a href="docs/vi/faq.html">xử lý sự cố và hỏi đáp</a>.</p>
+</section>
+
+<section id="download" class="band">
+<h2 data-l="en">Download</h2>
+<h2 data-l="vi">Tải về</h2>
+<p data-l="en">Version 0.5.1. Check the download against its SHA-256 (<code>shasum -a 256 &lt;file&gt;</code> on macOS, <code>Get-FileHash</code> in PowerShell). All files and notes are on the <a href="https://github.com/andyninety9/heykit/releases/tag/desktop-v0.5.1">release page</a>.</p>
+<p data-l="vi">Phiên bản 0.5.1. Đối chiếu file tải về với SHA-256 (<code>shasum -a 256 &lt;file&gt;</code> trên macOS, <code>Get-FileHash</code> trong PowerShell). Mọi file và ghi chú nằm ở <a href="https://github.com/andyninety9/heykit/releases/tag/desktop-v0.5.1">trang phát hành</a>.</p>
+<div class="table-wrap"><table>
+<thead><tr><th scope="col"><span data-l="en">Platform</span>
+<span data-l="vi">Máy</span></th><th scope="col"><span data-l="en">Download</span>
+<span data-l="vi">Tải về</span></th><th scope="col">SHA-256</th></tr></thead>
+<tbody>
+<tr><td><span data-l="en">macOS, Apple silicon</span>
+<span data-l="vi">macOS, chip Apple</span></td><td><a href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-mac-arm64.dmg">HeyKit-0.5.1-mac-arm64.dmg</a></td><td class="sha"><code>e8d80ef86aa8dca141448e8ed9a16cff678b257469fb27cd606534778edbf03f</code></td></tr>
+<tr><td><span data-l="en">macOS, Intel</span>
+<span data-l="vi">macOS, chip Intel</span></td><td><a href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-mac-x64.dmg">HeyKit-0.5.1-mac-x64.dmg</a></td><td class="sha"><code>838c3f7e52cf472c5b7baf60059a77c2569600b461009853835a245a047bd93f</code></td></tr>
+<tr><td><span data-l="en">Windows 10 and 11, x64</span>
+<span data-l="vi">Windows 10 và 11, x64</span></td><td><a href="https://github.com/andyninety9/heykit/releases/download/desktop-v0.5.1/HeyKit-0.5.1-win-x64.exe">HeyKit-0.5.1-win-x64.exe</a></td><td class="sha"><code>b248965e848b5a019f3887452e03a487bdd6e5e58bf60d36481c8be1a007e517</code></td></tr>
+</tbody>
+</table></div>
+<p data-l="en">The builds are not signed with a developer certificate yet, so the first start needs one extra step.</p>
+<p data-l="vi">Các bản này chưa ký bằng chứng chỉ nhà phát triển, nên lần mở đầu cần thêm một bước.</p>
+<div class="notes">
+<div data-l="en" class="note"><h3>First launch on macOS</h3>
+<p>This build is not notarized by Apple. Open the <code>.dmg</code> and drag HeyKit to Applications. Open HeyKit once; macOS blocks it. Then go to System Settings → Privacy &amp; Security, scroll down and click <strong>Open Anyway</strong>. If macOS says the app is damaged, run <code>xattr -dr com.apple.quarantine /Applications/HeyKit.app</code> once.</p></div>
+<div data-l="vi" class="note"><h3>Lần mở đầu trên macOS</h3>
+<p>Bản này chưa được Apple notarize. Mở file <code>.dmg</code> và kéo HeyKit vào Applications. Mở HeyKit một lần; macOS sẽ chặn. Sau đó vào System Settings → Privacy &amp; Security, cuộn xuống và bấm <strong>Open Anyway</strong>. Nếu macOS báo app bị hỏng, chạy một lần <code>xattr -dr com.apple.quarantine /Applications/HeyKit.app</code>.</p></div>
+<div data-l="en" class="note"><h3>First launch on Windows</h3>
+<p>This build is not signed. When SmartScreen shows &quot;Windows protected your PC&quot;, click &quot;More info&quot; → &quot;Run anyway&quot;.</p></div>
+<div data-l="vi" class="note"><h3>Lần mở đầu trên Windows</h3>
+<p>Bản này chưa được ký. Khi SmartScreen hiện &quot;Windows protected your PC&quot;, bấm &quot;More info&quot; → &quot;Run anyway&quot;.</p></div>
+</div>
+</section>
+
+<section id="install">
+<h2 data-l="en">Install the command line</h2>
+<h2 data-l="vi">Cài dòng lệnh</h2>
+<p data-l="en">You need <a href="https://code.claude.com/docs/en/setup">Claude Code</a> and <code>git</code>. With npm (macOS Apple silicon and Intel, Linux x64, Windows x64):</p>
+<p data-l="vi">Bạn cần <a href="https://code.claude.com/docs/en/setup">Claude Code</a> và <code>git</code>. Với npm (macOS chip Apple và Intel, Linux x64, Windows x64):</p>
+<pre><code>npm install -g heykit</code></pre>
+<p data-l="en">Or without npm. macOS and Linux x64:</p>
+<p data-l="vi">Hoặc không dùng npm. macOS và Linux x64:</p>
+<pre><code>curl -fsSL https://andyninety9.github.io/heykit/install.sh | sh</code></pre>
+<p data-l="en">Windows (PowerShell):</p>
+<p data-l="vi">Windows (PowerShell):</p>
+<pre><code>irm https://andyninety9.github.io/heykit/install.ps1 | iex</code></pre>
+<p data-l="en">Then choose your prefix and kits. It shows every file it will write and asks before it changes anything:</p>
+<p data-l="vi">Sau đó chọn prefix và kit. Lệnh này cho xem mọi file sẽ ghi và hỏi trước khi thay đổi:</p>
+<pre><code>heykit onboard</code></pre>
+<p data-l="en">Update with <code>npm install -g heykit@latest</code>, or <code>heykit self-update</code> for the other installs.</p>
+<p data-l="vi">Cập nhật bằng <code>npm install -g heykit@latest</code>, hoặc <code>heykit self-update</code> với cách cài còn lại.</p>
+<p data-l="en">Latest CLI release: <a href="https://github.com/andyninety9/heykit/releases/tag/cli-v0.2.2">0.2.2</a>.</p>
+<p data-l="vi">Bản CLI mới nhất: <a href="https://github.com/andyninety9/heykit/releases/tag/cli-v0.2.2">0.2.2</a>.</p>
+</section>
+</main>
+
+<footer class="foot">
+<div>
+<strong>HeyKit</strong>
+<p data-l="en">Released under the <a href="LICENSE">MIT license</a>. The source code is not public.</p>
+<p data-l="vi">Phát hành theo <a href="LICENSE">giấy phép MIT</a>. Mã nguồn không công khai.</p>
+</div>
+<nav aria-label="Links">
+<a data-l="en" href="docs/">Documentation</a>
+<a data-l="vi" href="docs/">Tài liệu</a>
+<a data-l="en" href="https://github.com/andyninety9/heykit/releases">Releases</a>
+<a data-l="vi" href="https://github.com/andyninety9/heykit/releases">Bản phát hành</a>
+<a data-l="en" href="https://github.com/andyninety9/heykit/issues">Report a problem</a>
+<a data-l="vi" href="https://github.com/andyninety9/heykit/issues">Báo lỗi</a>
+</nav>
+</footer>
+</body>
+</html>

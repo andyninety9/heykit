@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Bắt đầu nhanh · HeyKit</title>
+<meta name="description" content="Chạy heykit onboard, thử lệnh slash đầu tiên trong Claude Code và mở app Desktop.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/quickstart.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html" aria-current="page">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Bắt đầu nhanh</h1>
+<p>Sau khi đã <a href="install.html">cài đặt</a>, mất khoảng vài phút để có lệnh đầu tiên chạy.</p>
+<h2 id="1-chay-onboard">1. Chạy onboard<a class="anchor" href="#1-chay-onboard" aria-label="1. Chạy onboard">#</a></h2>
+<pre><code class="language-sh">heykit onboard
+</code></pre>
+<p>Lệnh hỏi lần lượt:</p>
+<ol>
+<li><strong>Prefix của lệnh.</strong> Mặc định là <code>hey</code>, nên skill <code>plan</code> thành <code>/hey-plan</code>. Gõ <code>none</code> nếu không muốn prefix.</li>
+<li><strong>Nguồn kit.</strong> Nếu chưa có nguồn nào, lệnh gợi ý <code>https://github.com/andyninety9/heykit.git</code>, nơi các kit được phát hành. Bạn cũng có thể nhập một thư mục trên máy.</li>
+<li><strong>Kit cần cài.</strong> Gợi ý là <code>engineer</code>. Nhập nhiều kit cách nhau bằng dấu phẩy, ví dụ <code>engineer,presales-ai</code>.</li>
+<li><strong>Xem trước.</strong> Lệnh liệt kê mọi file sẽ ghi và chỉ ghi sau khi bạn đồng ý. Trước khi ghi nó tạo một snapshot để quay lại được.</li>
+</ol>
+<p>Chạy trong script hoặc CI thì không có hỏi đáp: truyền đủ tham số và <code>--yes</code>.</p>
+<pre><code class="language-sh">heykit onboard --prefix hey --source https://github.com/andyninety9/heykit.git --kit engineer --yes
+</code></pre>
+<p>Muốn chỉ xem, thêm <code>--dry-run</code>.</p>
+<h2 id="2-thu-lenh-dau-tien">2. Thử lệnh đầu tiên<a class="anchor" href="#2-thu-lenh-dau-tien" aria-label="2. Thử lệnh đầu tiên">#</a></h2>
+<p>Mở Claude Code trong một project của bạn và gõ:</p>
+<pre><code class="language-text">/hey-plan thêm giới hạn tần suất cho API công khai
+</code></pre>
+<p>Lệnh <code>plan</code> viết một plan nhiều phase có tiêu chí nghiệm thu và cách kiểm tra, rồi dừng lại để bạn duyệt. Nó không viết code. Khi plan đã ổn, <code>/hey-cook</code> làm theo plan từng phase.</p>
+<p>Nếu yêu cầu còn mơ hồ, bắt đầu bằng <code>/hey-brainstorm</code>. Xem danh sách đầy đủ ở <a href="engineer.html">Kit Engineer</a>.</p>
+<p>Nhớ tên lệnh của mình: <code>heykit skills list</code> in mọi skill đã cài cùng tên lệnh của nó.</p>
+<h2 id="3-mo-app-desktop">3. Mở app Desktop<a class="anchor" href="#3-mo-app-desktop" aria-label="3. Mở app Desktop">#</a></h2>
+<p>Mở HeyKit, bấm <strong>Mở project…</strong> và chọn thư mục project.</p>
+<ol>
+<li>App hỏi bạn có tin cậy thư mục không, và cho xem những gì cài đặt, hook và MCP server của project sẽ bật. Chọn <strong>Mở ở chế độ an toàn</strong> nếu chưa chắc; đổi lại sau ở <strong>Cài đặt project</strong>.</li>
+<li>Nếu thư mục chưa có pack nào, app mở <strong>Cài đặt project</strong> và gợi ý pack (Engineer hoặc presales-ai) để bạn bật.</li>
+<li>Bấm <strong>Phiên mới</strong>, gõ <code>/</code> để chọn skill, ví dụ <code>/hey-plan</code>, rồi gửi. Khi Claude cần sửa file hay chạy lệnh, phiên hiện thẻ quyền: <strong>Một lần</strong>, <strong>Luôn cho phép</strong> hoặc <strong>Từ chối</strong>.</li>
+<li>Khi plan xong, nút <strong>Duyệt và cook</strong> điền <code>/hey-cook</code> vào ô chat; bạn tự gửi.</li>
+</ol>
+<p>Tab <strong>Bảng</strong> hiện board và các màn khác của pack. Xem <a href="desktop.html">Hướng dẫn app Desktop</a>.</p>
+<h2 id="4-kiem-tra-cai-dat">4. Kiểm tra cài đặt<a class="anchor" href="#4-kiem-tra-cai-dat" aria-label="4. Kiểm tra cài đặt">#</a></h2>
+<pre><code class="language-sh">heykit doctor
+</code></pre>
+<p>Lệnh kiểm tra file đã cài còn đủ và khớp, tên lệnh không trùng lệnh có sẵn của Claude Code, và báo khi có bản kit mới.</p>
+<h2 id="doi-y">Đổi ý<a class="anchor" href="#doi-y" aria-label="Đổi ý">#</a></h2>
+<ul>
+<li>Đổi prefix: <code>heykit config set prefix x</code> rồi <code>heykit apply</code> (xem trước, xác nhận, xong).</li>
+<li>Quay lại: <code>heykit rollback</code> trả các file đã cài về như trước.</li>
+<li>Gỡ hết: <code>heykit uninstall --all</code>. Xem <a href="update.html">Cập nhật và gỡ cài đặt</a>.</li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="install.html" rel="prev"><span>Trước</span><strong>Cài đặt</strong></a>
+<a class="next" href="cli.html" rel="next"><span>Tiếp</span><strong>Tham chiếu CLI</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#1-chay-onboard">1. Chạy onboard</a></li>
+<li class="l2"><a href="#2-thu-lenh-dau-tien">2. Thử lệnh đầu tiên</a></li>
+<li class="l2"><a href="#3-mo-app-desktop">3. Mở app Desktop</a></li>
+<li class="l2"><a href="#4-kiem-tra-cai-dat">4. Kiểm tra cài đặt</a></li>
+<li class="l2"><a href="#doi-y">Đổi ý</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

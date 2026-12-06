@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Update and uninstall · HeyKit</title>
+<meta name="description" content="Update the command line, the kits and the Desktop app, go back to an older state and remove HeyKit cleanly.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/update.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html" aria-current="page">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Update and uninstall</h1>
+<h2 id="update">Update<a class="anchor" href="#update" aria-label="Update">#</a></h2>
+<h3 id="the-command-line">The command line<a class="anchor" href="#the-command-line" aria-label="The command line">#</a></h3>
+<ul>
+<li><strong>Installed with npm:</strong> <code>npm install -g heykit@latest</code>.</li>
+<li><strong>Installed with <code>install.sh</code> or <code>install.ps1</code>:</strong> <code>heykit self-update</code>. It downloads the newest release from GitHub, checks its checksum, test-runs the new program and only then replaces the old one. If <code>heykit</code> was installed with npm, <code>self-update</code> does not replace files; it just prints the npm command above.</li>
+</ul>
+<p><code>heykit self-update</code> also points the installed hooks back at the program path in use.</p>
+<blockquote>
+<p><strong>On 0.1.0?</strong> Version 0.1.0 looks for updates in an old repository that no longer publishes releases, so <code>heykit self-update</code> cannot find the new version. Install once more with npm or with the <code>curl</code> / <code>irm</code> command from <a href="install.html">Installation</a>. After that, updating works as usual.</p>
+</blockquote>
+<h3 id="kits">Kits<a class="anchor" href="#kits" aria-label="Kits">#</a></h3>
+<pre><code class="language-sh">heykit update
+</code></pre>
+<p>Installs the newest version of every kit, with a preview and a question first. Add <code>--channel beta</code> to also receive pre-releases. <code>heykit update</code> never downgrades. To only look, use <code>--dry-run</code>. <code>heykit doctor</code> tells you when a newer kit exists.</p>
+<h3 id="the-desktop-app">The Desktop app<a class="anchor" href="#the-desktop-app" aria-label="The Desktop app">#</a></h3>
+<p>From 0.2.1, open <strong>Cài đặt → Cập nhật &amp; Kit</strong> (Settings → Updates &amp; kits) and press <strong>Kiểm tra cập nhật</strong> (check for updates). When a newer build exists, <strong>Tải bản …</strong> downloads the installer for your machine into Downloads, checks its SHA256 and opens it; quit the app and install over the old one. The same section updates the command line and the kits. On 0.2.0 and earlier, download the new build from the <a href="../../#download">home page</a> or the <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">releases page</a> and install it over the old one. Your data lives in your projects and in <code>~/.heykit</code>, so nothing is lost. The new build is unsigned too, so the first start needs the extra step described in <a href="install.html">Installation</a>.</p>
+<h2 id="go-back">Go back<a class="anchor" href="#go-back" aria-label="Go back">#</a></h2>
+<ul>
+<li><code>heykit rollback</code> undoes the last change. Run it again to step back once more.</li>
+<li><code>heykit rollback --to 0.1.0</code> goes back to the most recent state where the kit had that version.</li>
+<li><code>heykit backups list</code> then <code>heykit recover &lt;id&gt;</code> returns to exactly one snapshot.</li>
+</ul>
+<p>Rollback puts the installed files back as they were but does not change the configuration. If you roll back after changing the prefix, set the old prefix again before the next <code>heykit apply</code>; <code>heykit doctor</code> reminds you.</p>
+<h2 id="uninstall">Uninstall<a class="anchor" href="#uninstall" aria-label="Uninstall">#</a></h2>
+<ol>
+<li><p><strong>Remove the kits from Claude Code.</strong></p>
+<pre><code class="language-sh">heykit uninstall --all        # every kit
+heykit uninstall engineer     # or one kit
+</code></pre>
+<p>It previews, asks, and puts every installed file back exactly as before the install. Your own files, and your own text in <code>CLAUDE.md</code> and <code>settings.json</code>, are kept.</p>
+</li>
+<li><p><strong>Remove the <code>heykit</code> program.</strong></p>
+<ul>
+<li>Installed with npm: <code>npm uninstall -g heykit</code>.</li>
+<li>Installed with <code>install.sh</code> or <code>install.ps1</code>: delete the <code>heykit</code> file in <code>~/.heykit/bin</code> (on Windows <code>%USERPROFILE%\.heykit\bin</code>) and remove that folder from your <code>PATH</code> if you added it.</li>
+</ul>
+</li>
+<li><p><strong>Remove the Desktop app.</strong> On macOS drag HeyKit out of Applications. On Windows uninstall HeyKit in Settings → Apps.</p>
+</li>
+<li><p><strong>Delete leftover data (optional).</strong> The <code>~/.heykit</code> folder holds the configuration, snapshots and run logs. Delete it when you are sure you do not need to go back. The <code>.heykit/</code> folder inside your project holds data such as tasks outside plans.</p>
+</li>
+</ol>
+<p>Updating or uninstalling HeyKit does not touch the <code>.claude/settings.local.json</code> in each project. That file belongs to Claude Code, and <code>claude</code> in a terminal keeps using it.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="safety.html" rel="prev"><span>Previous</span><strong>Safety and privacy</strong></a>
+<a class="next" href="faq.html" rel="next"><span>Next</span><strong>Troubleshooting and FAQ</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#update">Update</a></li>
+<li class="l3"><a href="#the-command-line">The command line</a></li>
+<li class="l3"><a href="#kits">Kits</a></li>
+<li class="l3"><a href="#the-desktop-app">The Desktop app</a></li>
+<li class="l2"><a href="#go-back">Go back</a></li>
+<li class="l2"><a href="#uninstall">Uninstall</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

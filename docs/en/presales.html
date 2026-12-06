@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>presales-ai kit · HeyKit</title>
+<meta name="description" content="6 commands for proposals and bids, the customer folder layout, requirements, frozen versions and ai_allowed.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/presales.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html" aria-current="page">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>presales-ai kit</h1>
+<p>The presales-ai kit helps you work on proposals, from an RFP to a consistent, versioned proposal. Install it with <code>heykit kit init presales-ai</code>, or choose it in <code>heykit onboard</code> (it can be installed together with the Engineer kit). The command names below use the default prefix <code>hey</code>, for example <code>/hey-intake</code>; <code>heykit skills list</code> prints your real command names.</p>
+<h2 id="folder-layout">Folder layout<a class="anchor" href="#folder-layout" aria-label="Folder layout">#</a></h2>
+<p>Each sales opportunity is a project folder: <code>customers/&lt;customer&gt;/&lt;opportunity&gt;/</code>.</p>
+<pre><code class="language-text">customers/&lt;customer&gt;/customer.yaml                      # name, industry, notes
+customers/&lt;customer&gt;/&lt;opp&gt;/opportunity.yaml             # name, customer, stage, value, due, contact, ai_allowed
+customers/&lt;customer&gt;/&lt;opp&gt;/requirements.yaml            # id, text, source, mandatory, met_in
+customers/&lt;customer&gt;/&lt;opp&gt;/meetings/&lt;date&gt;-&lt;slug&gt;.md
+customers/&lt;customer&gt;/&lt;opp&gt;/artifacts/&lt;type&gt;/&lt;name&gt;/     # current.&lt;ext&gt;, meta.yaml, versions/vX.Y.&lt;ext&gt;
+</code></pre>
+<p>The <code>stage</code> of an opportunity is one of <code>lead</code>, <code>discovery</code>, <code>solutioning</code>, <code>proposal</code>, <code>negotiation</code>, <code>won</code>, <code>lost</code>. Agents never change the stage and never assume a win or a loss: you set the stage.</p>
+<h2 id="a-typical-flow">A typical flow<a class="anchor" href="#a-typical-flow" aria-label="A typical flow">#</a></h2>
+<pre><code class="language-text">/hey-recap  →  /hey-intake  →  /hey-solution  →  /hey-estimate  →  /hey-draft  →  /hey-consistency
+</code></pre>
+<p>The first argument of every command is <code>&lt;customer&gt;/&lt;opportunity&gt;</code>.</p>
+<h2 id="the-commands">The commands<a class="anchor" href="#the-commands" aria-label="The commands">#</a></h2>
+<h3 id="hey-intake"><code>/hey-intake</code><a class="anchor" href="#hey-intake" aria-label="/hey-intake">#</a></h3>
+<p>Reads an RFP, brief or meeting minutes and produces a numbered, sourced requirements list in <code>requirements.yaml</code>, with open questions for anything unclear.</p>
+<ul>
+<li><strong>Use it when:</strong> a customer document arrives and its requirements must be extracted before designing a solution.</li>
+<li><strong>Syntax:</strong> <code>/hey-intake &lt;customer&gt;/&lt;opportunity&gt; [document path]</code></li>
+<li><strong>Example:</strong> <code>/hey-intake acme/new-portal rfp/acme-rfp.pdf</code></li>
+</ul>
+<h3 id="hey-solution"><code>/hey-solution</code><a class="anchor" href="#hey-solution" aria-label="/hey-solution">#</a></h3>
+<p>Designs a solution architecture from the requirements, with components, key decisions, explicit assumptions and risks, saved as an editable architecture document.</p>
+<ul>
+<li><strong>Use it when:</strong> after <code>intake</code>, when the customer needs a proposed architecture or approach.</li>
+<li><strong>Syntax:</strong> <code>/hey-solution &lt;customer&gt;/&lt;opportunity&gt; [--name &lt;doc-name&gt;]</code></li>
+<li><strong>Example:</strong> <code>/hey-solution acme/new-portal</code></li>
+</ul>
+<h3 id="hey-estimate"><code>/hey-estimate</code><a class="anchor" href="#hey-estimate" aria-label="/hey-estimate">#</a></h3>
+<p>Produces an effort and cost estimate from the requirements and architecture: a work breakdown with ranges, assumptions and exclusions, ready to paste into a proposal.</p>
+<ul>
+<li><strong>Use it when:</strong> after <code>solution</code>, when the proposal needs effort, team size, timeline or price.</li>
+<li><strong>Syntax:</strong> <code>/hey-estimate &lt;customer&gt;/&lt;opportunity&gt; [--name &lt;doc-name&gt;]</code></li>
+<li><strong>Example:</strong> <code>/hey-estimate acme/new-portal</code></li>
+</ul>
+<h3 id="hey-draft"><code>/hey-draft</code><a class="anchor" href="#hey-draft" aria-label="/hey-draft">#</a></h3>
+<p>Drafts or updates a proposal or SOW from the requirements, architecture and estimate, and records in <code>requirements.yaml</code> where each requirement is met (<code>met_in</code>). It never freezes or sends.</p>
+<ul>
+<li><strong>Use it when:</strong> the solution and estimate exist and a customer-facing proposal or SOW is needed.</li>
+<li><strong>Syntax:</strong> <code>/hey-draft &lt;customer&gt;/&lt;opportunity&gt; [proposal|sow] [--name &lt;doc-name&gt;]</code></li>
+<li><strong>Example:</strong> <code>/hey-draft acme/new-portal proposal</code></li>
+</ul>
+<h3 id="hey-consistency"><code>/hey-consistency</code><a class="anchor" href="#hey-consistency" aria-label="/hey-consistency">#</a></h3>
+<p>Compares two versions of a document and checks that every requirement is met and that scope, numbers and dates agree across proposal, estimate, architecture and SOW. It reports only and changes nothing.</p>
+<ul>
+<li><strong>Use it when:</strong> before a version is frozen or sent, and after any substantial edit.</li>
+<li><strong>Syntax:</strong> <code>/hey-consistency &lt;customer&gt;/&lt;opportunity&gt; [&lt;type&gt;/&lt;name&gt;] [--from vX.Y] [--to vX.Y|current]</code></li>
+<li><strong>Example:</strong> <code>/hey-consistency acme/new-portal proposal/main --from v0.1 --to current</code></li>
+</ul>
+<h3 id="hey-recap"><code>/hey-recap</code><a class="anchor" href="#hey-recap" aria-label="/hey-recap">#</a></h3>
+<p>Turns meeting notes or a transcript into a structured meeting record with decisions, new customer requirements, open questions and an owner-assigned action list. It is saved as <code>meetings/&lt;date&gt;-&lt;slug&gt;.md</code>.</p>
+<ul>
+<li><strong>Use it when:</strong> after a customer or internal meeting, once raw notes or a transcript exist.</li>
+<li><strong>Syntax:</strong> <code>/hey-recap &lt;customer&gt;/&lt;opportunity&gt; [notes path | pasted text] [--date YYYY-MM-DD]</code></li>
+<li><strong>Example:</strong> <code>/hey-recap acme/new-portal notes/2026-12-05.txt --date 2026-12-05</code></li>
+</ul>
+<h2 id="requirements">Requirements<a class="anchor" href="#requirements" aria-label="Requirements">#</a></h2>
+<p>Each requirement in <code>requirements.yaml</code> has an <code>id</code> (<code>R-01</code>, <code>R-02</code>…), <code>text</code>, <code>source</code> (document and page or section), <code>mandatory</code> and <code>met_in</code> (the document sections that answer it). The kit&#39;s rules:</p>
+<ul>
+<li>Every requirement cites its source. Unknowns become open questions, not guesses.</li>
+<li>Ids are stable: keep existing ids, append new ones, never renumber.</li>
+<li>Numbers in estimates and proposals trace back to an assumption or a source.</li>
+</ul>
+<p>In the Desktop app, the <strong>Ma trận yêu cầu</strong> (requirement matrix) shows which requirements already have an answer and which do not.</p>
+<h2 id="freezing-versions">Freezing versions<a class="anchor" href="#freezing-versions" aria-label="Freezing versions">#</a></h2>
+<p>Each document lives in <code>artifacts/&lt;type&gt;/&lt;name&gt;/</code>: <code>current.*</code> is the working copy and <code>versions/vX.Y.*</code> are the frozen versions.</p>
+<ul>
+<li><strong>A frozen version is never edited, overwritten or deleted.</strong> Agents work only on <code>current.*</code>.</li>
+<li><strong>Freezing a version, and marking it &quot;sent&quot; or &quot;signed&quot;, is your job</strong> in the Desktop app. Agents do neither and never write &quot;sent&quot; anywhere.</li>
+<li>When you freeze, HeyKit copies <code>current.*</code> to <code>versions/vX.Y.*</code> and stores its SHA-256. Later, if a frozen version is changed or lost, the app raises a warning for the project.</li>
+<li>Version statuses: Draft, Internal review, Sent, Signed.</li>
+</ul>
+<p>Comparing two versions section by section works for text files (Markdown, YAML, JSON, CSV, HTML, txt). A <code>.docx</code> can be frozen but not compared yet.</p>
+<h2 id="ai-allowed-protecting-customer-data">ai_allowed: protecting customer data<a class="anchor" href="#ai-allowed-protecting-customer-data" aria-label="ai_allowed: protecting customer data">#</a></h2>
+<p>Each <code>opportunity.yaml</code> has an <code>ai_allowed</code> key. If it is <code>false</code> (or has a wrong type), the documents of that opportunity are <strong>closed to agents</strong>: an agent will not read, summarise or quote them, and says the opportunity is closed to AI and stops. The Desktop app enforces this too: the agent&#39;s file tools cannot enter that folder, and only you can change <code>ai_allowed</code>. See <a href="safety.html">Safety and privacy</a>.</p>
+<h2 id="the-agent-and-the-rule">The agent and the rule<a class="anchor" href="#the-agent-and-the-rule" aria-label="The agent and the rule">#</a></h2>
+<p>The kit installs the <code>presales-pm</code> agent (tracks submission deadlines, unfrozen documents and unmet requirements, and proposes follow-ups; it never marks a version as sent) and the <code>presales</code> rule with the rules above. Two more: write in the language of the customer&#39;s documents unless asked otherwise, and keep internal-only sections out of any customer-facing file.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="engineer.html" rel="prev"><span>Previous</span><strong>Engineer kit</strong></a>
+<a class="next" href="import.html" rel="next"><span>Next</span><strong>Import kit</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#folder-layout">Folder layout</a></li>
+<li class="l2"><a href="#a-typical-flow">A typical flow</a></li>
+<li class="l2"><a href="#the-commands">The commands</a></li>
+<li class="l3"><a href="#hey-intake">/hey-intake</a></li>
+<li class="l3"><a href="#hey-solution">/hey-solution</a></li>
+<li class="l3"><a href="#hey-estimate">/hey-estimate</a></li>
+<li class="l3"><a href="#hey-draft">/hey-draft</a></li>
+<li class="l3"><a href="#hey-consistency">/hey-consistency</a></li>
+<li class="l3"><a href="#hey-recap">/hey-recap</a></li>
+<li class="l2"><a href="#requirements">Requirements</a></li>
+<li class="l2"><a href="#freezing-versions">Freezing versions</a></li>
+<li class="l2"><a href="#ai-allowed-protecting-customer-data">ai_allowed: protecting customer data</a></li>
+<li class="l2"><a href="#the-agent-and-the-rule">The agent and the rule</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

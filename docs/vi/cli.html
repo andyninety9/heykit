@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Tham chiếu CLI · HeyKit</title>
+<meta name="description" content="Mọi lệnh heykit, các cờ chính, mã thoát và cấu hình.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/cli.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html" aria-current="page">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Tham chiếu CLI</h1>
+<p>Dòng lệnh có hai tên: <code>heykit</code> và bản ngắn <code>hk</code>. Mọi lệnh có <code>--help</code>.</p>
+<h2 id="co-dung-chung">Cờ dùng chung<a class="anchor" href="#co-dung-chung" aria-label="Cờ dùng chung">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cờ</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--json</code></td>
+<td>In kết quả dạng JSON ra stdout. Không bao giờ hỏi.</td>
+</tr>
+<tr>
+<td><code>-y</code>, <code>--yes</code></td>
+<td>Làm luôn không hỏi. Hãy xem trước bằng <code>--dry-run</code>.</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>Cho xem sẽ đổi gì, không ghi gì.</td>
+</tr>
+<tr>
+<td><code>--cwd &lt;path&gt;</code></td>
+<td>Chạy như đang đứng ở thư mục khác.</td>
+</tr>
+<tr>
+<td><code>-v</code>, <code>--verbose</code></td>
+<td>Thêm chi tiết ra stderr.</td>
+</tr>
+<tr>
+<td><code>--no-color</code></td>
+<td>Bỏ màu. Tự bỏ khi đầu ra không phải terminal.</td>
+</tr>
+<tr>
+<td><code>-V</code>, <code>--version</code></td>
+<td>In phiên bản CLI.</td>
+</tr>
+</tbody></table>
+<p>Khi không có terminal (script, CI) hoặc có <code>--json</code>, các lệnh ghi vào Claude Code bắt buộc có <code>--yes</code> hoặc <code>--dry-run</code>, nếu thiếu lệnh thoát với mã 2. Các lệnh đó là <code>onboard</code>, <code>kit init</code>, <code>kit refresh</code>, <code>apply</code>, <code>update</code>, <code>rollback</code>, <code>recover</code>, <code>link</code>, <code>uninstall</code> và <code>self-update</code>.</p>
+<p><code>--force</code> có ở các lệnh ghi (trừ <code>self-update</code>): cho phép ghi đè file đã bị sửa tay hoặc không do HeyKit quản lý. <code>--target &lt;runtime&gt;</code> chọn runtime; hiện chỉ có <code>claude-code</code> (mặc định).</p>
+<h2 id="cai-dat-va-kit">Cài đặt và kit<a class="anchor" href="#cai-dat-va-kit" aria-label="Cài đặt và kit">#</a></h2>
+<h3 id="heykit-onboard"><code>heykit onboard</code><a class="anchor" href="#heykit-onboard" aria-label="heykit onboard">#</a></h3>
+<p>Lần chạy đầu: chọn prefix, nguồn kit và kit, xem trước, rồi cài.</p>
+<table>
+<thead>
+<tr>
+<th>Cờ</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--prefix &lt;prefix&gt;</code></td>
+<td>Prefix của lệnh (<code>&quot;&quot;</code> là không prefix)</td>
+</tr>
+<tr>
+<td><code>--source &lt;git-url|path&gt;</code></td>
+<td>Nguồn kit</td>
+</tr>
+<tr>
+<td><code>--source-name &lt;name&gt;</code></td>
+<td>Tên của nguồn mới</td>
+</tr>
+<tr>
+<td><code>--kit &lt;kits&gt;</code></td>
+<td>Các kit cần cài, cách nhau bằng dấu phẩy</td>
+</tr>
+<tr>
+<td><code>--target &lt;runtime&gt;</code>, <code>--force</code></td>
+<td>Như ở trên</td>
+</tr>
+</tbody></table>
+<p>Không có terminal thì bắt buộc có <code>--source</code> nếu chưa có nguồn nào.</p>
+<h3 id="heykit-kit-init-kit"><code>heykit kit init &lt;kit&gt;</code><a class="anchor" href="#heykit-kit-init-kit" aria-label="heykit kit init &lt;kit&gt;">#</a></h3>
+<p>Cài một kit vào Claude Code.</p>
+<table>
+<thead>
+<tr>
+<th>Cờ</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--source &lt;name&gt;</code></td>
+<td>Nguồn kit cần dùng</td>
+</tr>
+<tr>
+<td><code>--channel stable|beta</code></td>
+<td>Kênh phát hành</td>
+</tr>
+<tr>
+<td><code>--include &lt;names&gt;</code></td>
+<td>Chỉ cài các skill này, hoặc cài thêm các gói này</td>
+</tr>
+<tr>
+<td><code>--exclude &lt;names&gt;</code></td>
+<td>Bỏ các skill hoặc gói này</td>
+</tr>
+</tbody></table>
+<h3 id="heykit-kit-list-va-heykit-kit-refresh-kit"><code>heykit kit list</code> và <code>heykit kit refresh &lt;kit&gt;</code><a class="anchor" href="#heykit-kit-list-va-heykit-kit-refresh-kit" aria-label="heykit kit list và heykit kit refresh &lt;kit&gt;">#</a></h3>
+<p><code>kit list</code> liệt kê kit đã cài. <code>kit refresh</code> cài lại đúng phiên bản hiện tại của một kit (có <code>--target</code>, <code>--force</code>).</p>
+<h3 id="heykit-source-add-git-url-path-va-heykit-source-list"><code>heykit source add &lt;git-url|path&gt;</code> và <code>heykit source list</code><a class="anchor" href="#heykit-source-add-git-url-path-va-heykit-source-list" aria-label="heykit source add &lt;git-url|path&gt; và heykit source list">#</a></h3>
+<p>Khai báo nguồn kit là một repository git hoặc một thư mục. <code>source add</code> nhận <code>--name</code>, <code>--ref &lt;tag&gt;</code> (mặc định <code>latest</code>) và <code>--subdir &lt;path&gt;</code> (thư mục chứa các kit, mặc định <code>kits</code>). Lệnh chỉ sửa file cấu hình nên không hỏi xác nhận.</p>
+<h3 id="heykit-link-path"><code>heykit link &lt;path&gt;</code><a class="anchor" href="#heykit-link-path" aria-label="heykit link &lt;path&gt;">#</a></h3>
+<p>Cài từ một thư mục kit đang phát triển. Sửa kit xong thì chạy <code>heykit apply</code>. Có <code>--include</code>, <code>--exclude</code>, <code>--target</code>, <code>--force</code>. Cờ <code>--watch</code> chưa có.</p>
+<h2 id="ten-lenh-va-cau-hinh">Tên lệnh và cấu hình<a class="anchor" href="#ten-lenh-va-cau-hinh" aria-label="Tên lệnh và cấu hình">#</a></h2>
+<h3 id="heykit-config-get-key-set-key-value-edit"><code>heykit config get &lt;key&gt;</code>, <code>set &lt;key&gt; &lt;value&gt;</code>, <code>edit</code><a class="anchor" href="#heykit-config-get-key-set-key-value-edit" aria-label="heykit config get &lt;key&gt;, set &lt;key&gt; &lt;value&gt;, edit">#</a></h3>
+<p>Đọc, đổi hoặc mở cấu hình trong <code>$EDITOR</code>. Khoá thường dùng là <code>prefix</code> và <code>aliases.&lt;skill&gt;</code>. Thêm <code>--project</code> để dùng <code>&lt;project&gt;/.heykit/heykit.config.yaml</code> thay vì cấu hình chung <code>~/.heykit/heykit.config.yaml</code>. Sau <code>config set</code>, chạy <code>heykit apply</code>.</p>
+<pre><code class="language-sh">heykit config set prefix x          # /hey-plan thành /x-plan
+heykit config set aliases.plan p    # hoặc chỉ còn /p
+heykit apply
+</code></pre>
+<h3 id="heykit-apply"><code>heykit apply</code><a class="anchor" href="#heykit-apply" aria-label="heykit apply">#</a></h3>
+<p>Dựng lại mọi kit đã cài theo cấu hình hiện tại. Cho xem trước và hỏi xác nhận.</p>
+<h3 id="heykit-skills-list"><code>heykit skills list</code><a class="anchor" href="#heykit-skills-list" aria-label="heykit skills list">#</a></h3>
+<p>Mỗi skill, tên lệnh của nó và tên đó đến từ đâu (mặc định, prefix hay alias).</p>
+<h2 id="cap-nhat-va-khoi-phuc">Cập nhật và khôi phục<a class="anchor" href="#cap-nhat-va-khoi-phuc" aria-label="Cập nhật và khôi phục">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Lệnh</th>
+<th>Việc</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>heykit update [--channel stable|beta]</code></td>
+<td>Cài bản mới nhất của mọi kit</td>
+</tr>
+<tr>
+<td><code>heykit rollback [--to &lt;version&gt;|--snapshot &lt;id&gt;]</code></td>
+<td>Hoàn tác lần thay đổi cuối, hoặc quay về một phiên bản kit hay một snapshot</td>
+</tr>
+<tr>
+<td><code>heykit backups list</code></td>
+<td>Các snapshot, mới nhất trước</td>
+</tr>
+<tr>
+<td><code>heykit backups show &lt;id&gt;</code></td>
+<td>Các file trong một snapshot</td>
+</tr>
+<tr>
+<td><code>heykit recover &lt;id&gt;</code></td>
+<td>Khôi phục mọi thứ về đúng lúc chụp snapshot</td>
+</tr>
+<tr>
+<td><code>heykit uninstall [kit] [--all]</code></td>
+<td>Gỡ những gì HeyKit đã cài, giữ lại file của bạn</td>
+</tr>
+<tr>
+<td><code>heykit self-update</code></td>
+<td>Thay chính chương trình <code>heykit</code> bằng bản mới nhất</td>
+</tr>
+</tbody></table>
+<p>Xem <a href="update.html">Cập nhật và gỡ cài đặt</a> cho chi tiết.</p>
+<h2 id="kiem-tra">Kiểm tra<a class="anchor" href="#kiem-tra" aria-label="Kiểm tra">#</a></h2>
+<h3 id="heykit-doctor"><code>heykit doctor</code><a class="anchor" href="#heykit-doctor" aria-label="heykit doctor">#</a></h3>
+<p>Kiểm tra bản cài: cấu hình hợp lệ, file còn đủ và khớp, tên lệnh không trùng, hook còn trỏ đúng chương trình, và báo khi có kit mới. Thêm <code>--exit-on-fail</code> để thoát với mã 10 khi có lỗi.</p>
+<h3 id="heykit-version"><code>heykit version</code><a class="anchor" href="#heykit-version" aria-label="heykit version">#</a></h3>
+<p>Phiên bản của CLI, phần lõi và các định dạng file.</p>
+<h2 id="ma-thoat">Mã thoát<a class="anchor" href="#ma-thoat" aria-label="Mã thoát">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Mã</th>
+<th>Nghĩa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Thành công</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Lỗi chung</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Sai cú pháp hoặc tham số, hoặc cấu hình không hợp lệ</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Trùng tên lệnh</td>
+</tr>
+<tr>
+<td>4</td>
+<td>File đích không do HeyKit quản lý hoặc đã bị sửa tay (dùng <code>--force</code> nếu chắc chắn)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Không truy cập được nguồn kit</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Kit không hợp lệ, hoặc checksum sai</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>doctor --exit-on-fail</code> phát hiện lỗi</td>
+</tr>
+</tbody></table>
+<h2 id="ket-qua-json">Kết quả JSON<a class="anchor" href="#ket-qua-json" aria-label="Kết quả JSON">#</a></h2>
+<p>Với <code>--json</code>, mỗi lệnh in một đối tượng có <code>ok</code>, <code>command</code>, <code>version</code>, <code>data</code>, <code>warnings</code> và <code>error</code>:</p>
+<pre><code class="language-json">{ &quot;ok&quot;: true, &quot;command&quot;: &quot;kit.init&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;data&quot;: {}, &quot;warnings&quot;: [], &quot;error&quot;: null }
+</code></pre>
+<p>Khi lỗi, <code>ok</code> là <code>false</code> và <code>error</code> có <code>code</code> và <code>message</code>.</p>
+<h2 id="cau-hinh">Cấu hình<a class="anchor" href="#cau-hinh" aria-label="Cấu hình">#</a></h2>
+<p>File <code>~/.heykit/heykit.config.yaml</code>:</p>
+<pre><code class="language-yaml">version: 1
+prefix: hey                 # chữ thường và số, tối đa 16 ký tự; &quot;&quot; là không prefix
+separator: &quot;-&quot;              # &quot;-&quot;, &quot;:&quot; hoặc &quot;&quot;
+aliases:                    # skill → tên lệnh, bỏ qua prefix
+  plan: p
+skills:
+  disable: [deploy]
+backups: { keep: 20 }       # số snapshot giữ lại
+</code></pre>
+<p>Thứ tự ưu tiên: mặc định, rồi cấu hình chung, rồi cấu hình của project, rồi cờ dòng lệnh. HeyKit hiện cài vào thư mục người dùng của Claude Code, nên đổi tên lệnh bằng cấu hình project vẫn áp dụng cho mọi project (CLI báo điều này). Phần <code>sources</code> trong cấu hình project luôn bị bỏ qua: một repository vừa clone về không được quyết định kit tải từ đâu.</p>
+<h2 id="chuong-trinh-ngoai">Chương trình ngoài<a class="anchor" href="#chuong-trinh-ngoai" aria-label="Chương trình ngoài">#</a></h2>
+<p>HeyKit gọi <code>git</code>, <code>gh</code> và <code>claude</code> bằng đường dẫn đầy đủ tìm trong <code>PATH</code>, không qua shell.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="quickstart.html" rel="prev"><span>Trước</span><strong>Bắt đầu nhanh</strong></a>
+<a class="next" href="engineer.html" rel="next"><span>Tiếp</span><strong>Kit Engineer</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#co-dung-chung">Cờ dùng chung</a></li>
+<li class="l2"><a href="#cai-dat-va-kit">Cài đặt và kit</a></li>
+<li class="l3"><a href="#heykit-onboard">heykit onboard</a></li>
+<li class="l3"><a href="#heykit-kit-init-kit">heykit kit init &lt;kit&gt;</a></li>
+<li class="l3"><a href="#heykit-kit-list-va-heykit-kit-refresh-kit">heykit kit list và heykit kit refresh &lt;kit&gt;</a></li>
+<li class="l3"><a href="#heykit-source-add-git-url-path-va-heykit-source-list">heykit source add &lt;git-url|path&gt; và heykit source list</a></li>
+<li class="l3"><a href="#heykit-link-path">heykit link &lt;path&gt;</a></li>
+<li class="l2"><a href="#ten-lenh-va-cau-hinh">Tên lệnh và cấu hình</a></li>
+<li class="l3"><a href="#heykit-config-get-key-set-key-value-edit">heykit config get &lt;key&gt;, set &lt;key&gt; &lt;value&gt;, edit</a></li>
+<li class="l3"><a href="#heykit-apply">heykit apply</a></li>
+<li class="l3"><a href="#heykit-skills-list">heykit skills list</a></li>
+<li class="l2"><a href="#cap-nhat-va-khoi-phuc">Cập nhật và khôi phục</a></li>
+<li class="l2"><a href="#kiem-tra">Kiểm tra</a></li>
+<li class="l3"><a href="#heykit-doctor">heykit doctor</a></li>
+<li class="l3"><a href="#heykit-version">heykit version</a></li>
+<li class="l2"><a href="#ma-thoat">Mã thoát</a></li>
+<li class="l2"><a href="#ket-qua-json">Kết quả JSON</a></li>
+<li class="l2"><a href="#cau-hinh">Cấu hình</a></li>
+<li class="l2"><a href="#chuong-trinh-ngoai">Chương trình ngoài</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

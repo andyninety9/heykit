@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>New here? Set up from scratch · HeyKit</title>
+<meta name="description" content="Step by step for people who have never used Claude or a terminal, from a Claude account to a first task with HeyKit.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/beginner.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html" aria-current="page">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>New here? Set up from scratch</h1>
+<p>This page is for presales staff, project managers and managers who have never heard of Claude Code and have never opened a terminal. Work through it from step 1. Each step says what you will see and what to do if it goes differently. If Claude Code already runs on your machine, go straight to <a href="install.html">Install</a>.</p>
+<p>The commands and plan names below come from the official Anthropic, git and Node.js documentation (checked on 5 December 2026). If your screen looks different, the official page linked in each step is the reference.</p>
+<h2 id="step-1-what-claude-and-claude-code-are">Step 1: What Claude and Claude Code are<a class="anchor" href="#step-1-what-claude-and-claude-code-are" aria-label="Step 1: What Claude and Claude Code are">#</a></h2>
+<p><strong>Claude</strong> is Anthropic&#39;s AI assistant; you chat with it on the web or in an app. <strong>Claude Code</strong> is a program on your computer that reads and edits the files in a folder, runs commands and works from requests written in plain words (<a href="https://code.claude.com/docs/en/overview" rel="noopener noreferrer">Claude Code overview</a>).</p>
+<p>HeyKit has no AI of its own. It adds commands, agents and rules to your own Claude Code, and the Desktop app calls Claude Code to run those agents. That is why you need Claude Code installed and signed in.</p>
+<blockquote>
+<p>HeyKit currently works with Claude Code only. OpenAI Codex, Cursor and other tools are not supported yet, so an account for them cannot be used with HeyKit.</p>
+</blockquote>
+<h2 id="step-2-create-a-claude-account-and-choose-a-plan">Step 2: Create a Claude account and choose a plan<a class="anchor" href="#step-2-create-a-claude-account-and-choose-a-plan" aria-label="Step 2: Create a Claude account and choose a plan">#</a></h2>
+<ol>
+<li>Go to <a href="https://claude.ai" rel="noopener noreferrer">claude.ai</a> and sign up with your work email (or the sign-in your company uses).</li>
+<li>Choose a plan that includes Claude Code. According to the <a href="https://code.claude.com/docs/en/setup#authenticate" rel="noopener noreferrer">setup documentation</a>, Claude Code needs a <strong>Pro, Max, Ultra, Team, Enterprise</strong> or <strong>Console</strong> account. <strong>The Free plan does not include Claude Code.</strong></li>
+<li>Prices and usage limits are on the <a href="https://claude.com/pricing" rel="noopener noreferrer">official pricing page</a>. This page does not quote prices because they can change.</li>
+</ol>
+<p>Rough guidance:</p>
+<ul>
+<li>On your own, to try it: the lowest individual plan with Claude Code (Pro) is enough to start.</li>
+<li>Your company already has Claude Team or Enterprise: ask the administrator to invite you to the organisation and give you Claude Code access, then sign in with that account.</li>
+</ul>
+<p><strong>If it goes differently:</strong> if you see no upgrade option or a message that your region is not supported, check the <a href="https://www.anthropic.com/supported-countries" rel="noopener noreferrer">supported countries</a>.</p>
+<h2 id="step-3-open-a-terminal">Step 3: Open a terminal<a class="anchor" href="#step-3-open-a-terminal" aria-label="Step 3: Open a terminal">#</a></h2>
+<p>A terminal is a window where you type commands. You only need to paste a few commands from this page.</p>
+<h3 id="on-macos">On macOS<a class="anchor" href="#on-macos" aria-label="On macOS">#</a></h3>
+<ol>
+<li>Press <kbd>Cmd</kbd> + <kbd>Space</kbd> to open Spotlight.</li>
+<li>Type <code>Terminal</code> and press <kbd>Enter</kbd>.</li>
+<li>A window with a blinking cursor appears. That is the terminal.</li>
+</ol>
+<h3 id="on-windows">On Windows<a class="anchor" href="#on-windows" aria-label="On Windows">#</a></h3>
+<ol>
+<li>Press <kbd>Win</kbd> + <kbd>X</kbd> and choose <strong>Windows PowerShell</strong> (or <strong>Terminal</strong>).</li>
+<li>Check that the line starts with <code>PS</code>, for example <code>PS C:\Users\YourName&gt;</code>. With <code>PS</code> you are in PowerShell, which is what you need. Without <code>PS</code> (just <code>C:\Users\YourName&gt;</code>) you are in CMD: close it and open PowerShell.</li>
+<li>If you see an entry with <code>(x86)</code> in its name, do not choose it.</li>
+</ol>
+<p>You do not need to run as Administrator.</p>
+<h3 id="copy-and-paste-tips">Copy and paste tips<a class="anchor" href="#copy-and-paste-tips" aria-label="Copy and paste tips">#</a></h3>
+<ul>
+<li>Select the whole command in a code block on this page and copy it.</li>
+<li>Paste into the terminal: <kbd>Cmd</kbd> + <kbd>V</kbd> on macOS; <kbd>Ctrl</kbd> + <kbd>V</kbd> or a right-click in PowerShell.</li>
+<li>Press <kbd>Enter</kbd> to run it. Paste one command at a time and wait until it finishes (the prompt comes back) before the next one.</li>
+<li>You cannot click on text in the terminal; use the arrow keys.</li>
+<li>After installing a program, if its command does not work yet, <strong>close the terminal and open a new window</strong>. Most &quot;command not found&quot; errors go away after that.</li>
+</ul>
+<h2 id="step-4-install-the-prerequisites">Step 4: Install the prerequisites<a class="anchor" href="#step-4-install-the-prerequisites" aria-label="Step 4: Install the prerequisites">#</a></h2>
+<h3 id="claude-code">Claude Code<a class="anchor" href="#claude-code" aria-label="Claude Code">#</a></h3>
+<p>Paste the command for your system (<a href="https://code.claude.com/docs/en/setup#install-claude-code" rel="noopener noreferrer">source</a>):</p>
+<p>macOS:</p>
+<pre><code class="language-sh">curl -fsSL https://claude.ai/install.sh | bash
+</code></pre>
+<p>Windows (PowerShell):</p>
+<pre><code class="language-powershell">irm https://claude.ai/install.ps1 | iex
+</code></pre>
+<p>The command shows no progress while it downloads, so leave the window open and wait. When it is done you see <code>Claude Code successfully installed!</code>. Open a new terminal and check:</p>
+<pre><code class="language-sh">claude --version
+</code></pre>
+<p>It prints a version number followed by <code>(Claude Code)</code>.</p>
+<p>Anthropic also has a Claude desktop app with Claude Code built in. HeyKit needs the <code>claude</code> command to work in a terminal, so install it with the command above anyway.</p>
+<h3 id="git">git<a class="anchor" href="#git" aria-label="git">#</a></h3>
+<p>HeyKit uses git to download kits.</p>
+<ul>
+<li><p><strong>macOS:</strong> install the Xcode Command Line Tools, which is how Apple ships git (<a href="https://git-scm.com/install/mac" rel="noopener noreferrer">source</a>):</p>
+<pre><code class="language-sh">xcode-select --install
+</code></pre>
+<p>A macOS window appears; click install and wait until it finishes. Check with <code>git --version</code>.</p>
+</li>
+<li><p><strong>Windows:</strong> download the <strong>Git for Windows</strong> installer from <a href="https://git-scm.com/downloads/win" rel="noopener noreferrer">git-scm.com/downloads/win</a> and run it. Click <strong>Next</strong> on each screen to keep the defaults; on &quot;Adjusting your PATH environment&quot; keep the recommended option. Claude Code also uses the Git Bash it contains (<a href="https://code.claude.com/docs/en/terminal-guide#windows" rel="noopener noreferrer">source</a>). Open a new PowerShell and check with <code>git --version</code>.</p>
+</li>
+</ul>
+<h3 id="node-js-usually-not-needed">Node.js: usually not needed<a class="anchor" href="#node-js-usually-not-needed" aria-label="Node.js: usually not needed">#</a></h3>
+<p>The recommended install in step 6 does not need Node.js. You only need Node.js 18 or later if you choose to install HeyKit with <code>npm</code>; get the LTS version from <a href="https://nodejs.org/en/download" rel="noopener noreferrer">nodejs.org</a>. If you install Claude Code with npm instead of the command above, that package needs Node.js 22 or later (<a href="https://code.claude.com/docs/en/setup#install-with-npm" rel="noopener noreferrer">source</a>).</p>
+<h2 id="step-5-sign-in-to-claude-code-the-first-time">Step 5: Sign in to Claude Code the first time<a class="anchor" href="#step-5-sign-in-to-claude-code-the-first-time" aria-label="Step 5: Sign in to Claude Code the first time">#</a></h2>
+<ol>
+<li>In the terminal, type <code>claude</code> and press <kbd>Enter</kbd>.</li>
+<li>Claude Code asks you to log in and opens your browser. Sign in with the account from step 2 and allow access.</li>
+<li>If the browser asks you to paste a code into the terminal, copy the <strong>whole</strong> code (including the <code>#</code> in the middle) and paste it.</li>
+<li>Go back to the terminal. When you see the welcome screen and the Claude Code prompt, you are done. Type <code>/help</code> to list commands; type <code>/exit</code> to leave.</li>
+</ol>
+<p>Claude Code remembers the login, so you do not sign in again next time. To switch accounts, type <code>/login</code> inside Claude Code (<a href="https://code.claude.com/docs/en/quickstart#step-2-start-your-first-session" rel="noopener noreferrer">source</a>).</p>
+<p>Check that everything is fine (run this in a plain terminal, outside Claude Code):</p>
+<pre><code class="language-sh">claude doctor
+</code></pre>
+<p>It prints the state of the installation and any warnings, with suggested fixes.</p>
+<p><strong>If the browser does not open:</strong> press <code>c</code> in the terminal to copy the login link, then paste it into your browser.</p>
+<h2 id="step-6-install-heykit-and-the-desktop-app">Step 6: Install HeyKit and the Desktop app<a class="anchor" href="#step-6-install-heykit-and-the-desktop-app" aria-label="Step 6: Install HeyKit and the Desktop app">#</a></h2>
+<ol>
+<li>Install the <code>heykit</code> command line as in <a href="install.html#without-npm">Install → Without npm</a> (one command for macOS, one for Windows, no Node.js needed).</li>
+<li>Open a new terminal and run <code>heykit version</code> to check.</li>
+<li>Run <code>heykit onboard</code>. It asks a few questions; for presales work, answer <code>presales-ai</code> when it asks for kits (or <code>engineer,presales-ai</code> if your team uses both). It previews every file it will write and writes only after you agree. Details in <a href="quickstart.html#1-run-onboard">Quickstart</a>.</li>
+<li>Download the Desktop app from the <a href="../../#download">Download section of the home page</a> and install it. The first start needs one extra step because the app is not signed yet: see <a href="install.html#first-start-on-macos">macOS</a> or <a href="install.html#first-start-on-windows">Windows</a>.</li>
+</ol>
+<h2 id="step-7-your-first-task">Step 7: Your first task<a class="anchor" href="#step-7-your-first-task" aria-label="Step 7: Your first task">#</a></h2>
+<p>An example for presales work with the presales-ai kit:</p>
+<ol>
+<li>Create a folder for proposal work, for example <code>Proposals</code> in Documents. If your team already has a folder with <code>customers/</code> in it, use that one.</li>
+<li>Open the HeyKit app, click <strong>Mở project…</strong> (open project) and choose the folder. The app asks whether you trust the folder; for a folder you just made, choose <strong>Tin cậy</strong> (trust). If the folder has no <code>customers/</code> yet, the app opens <strong>Cài đặt project</strong> (project settings): turn on the presales-ai pack under <strong>Pack</strong>. The choice is remembered on your machine.</li>
+<li>Click <strong>Phiên mới</strong> (new session) in the sidebar to talk with Claude right in the project folder. Type <code>/</code> to see the commands. (If you prefer a terminal: open one inside the app with <kbd>Control</kbd> and the backtick key, <kbd>⌃<code>&lt;/kbd&gt;, and type </code>claude`.)</li>
+<li>Each opportunity lives in <code>customers/&lt;customer&gt;/&lt;opportunity&gt;/</code>. Once you have an opportunity and a customer document, run for example <code>/hey-intake acme/new-portal rfp/acme-rfp.pdf</code> to pull out a sourced list of requirements.</li>
+</ol>
+<p>Read on in <a href="presales.html">presales-ai kit</a> for the folder layout and the commands, and in the <a href="desktop.html">Desktop app guide</a> for the screens of the app. Project managers of software work should read <a href="engineer.html">Engineer kit</a>.</p>
+<p>Claude Code asks before it edits a file or runs a command. Read the question; in the app, click <strong>Một lần</strong> (once) if you agree, or <strong>Từ chối</strong> (deny) if you are unsure and say what you want. In a terminal, choose <strong>Yes</strong> (press <kbd>Enter</kbd>) or no. Press <kbd>Esc</kbd> to interrupt Claude while it is working.</p>
+<h2 id="step-8-when-something-goes-wrong">Step 8: When something goes wrong<a class="anchor" href="#step-8-when-something-goes-wrong" aria-label="Step 8: When something goes wrong">#</a></h2>
+<h3 id="command-not-found-or-is-not-recognized">&quot;command not found&quot; or &quot;is not recognized&quot;<a class="anchor" href="#command-not-found-or-is-not-recognized" aria-label="&quot;command not found&quot; or &quot;is not recognized&quot;">#</a></h3>
+<p>The command you just installed is not on the PATH yet (the list of folders where the terminal looks for commands).</p>
+<ul>
+<li><p>First: close the terminal, open a new window and try again.</p>
+</li>
+<li><p><code>claude</code> on macOS: run these two lines, then open a new terminal (<a href="https://code.claude.com/docs/en/terminal-guide#macos-and-linux-troubleshooting" rel="noopener noreferrer">source</a>):</p>
+<pre><code class="language-sh">echo &#39;export PATH=&quot;$HOME/.local/bin:$PATH&quot;&#39; &gt;&gt; ~/.zshrc
+source ~/.zshrc
+</code></pre>
+</li>
+<li><p><code>claude</code> on Windows: run this in PowerShell, then open a new window (<a href="https://code.claude.com/docs/en/terminal-guide#windows-troubleshooting" rel="noopener noreferrer">source</a>):</p>
+<pre><code class="language-powershell">$currentPath = [Environment]::GetEnvironmentVariable(&#39;PATH&#39;, &#39;User&#39;)
+[Environment]::SetEnvironmentVariable(&#39;PATH&#39;, &quot;$currentPath;$env:USERPROFILE\.local\bin&quot;, &#39;User&#39;)
+</code></pre>
+</li>
+<li><p><code>heykit</code>: see <a href="faq.html#heykit-says-command-not-found">heykit says command not found</a>.</p>
+</li>
+<li><p><code>irm is not recognized</code>: you are in CMD, not PowerShell. Open PowerShell as in step 3.</p>
+</li>
+</ul>
+<h3 id="login-keeps-coming-back-or-fails">Login keeps coming back or fails<a class="anchor" href="#login-keeps-coming-back-or-fails" aria-label="Login keeps coming back or fails">#</a></h3>
+<ul>
+<li>Start the login over: in Claude Code type <code>/logout</code>, exit, run <code>claude</code> and sign in again.</li>
+<li><code>That doesn&#39;t look like the full code</code> or <code>Invalid code</code>: the code was cut off or expired. Sign in again and paste the whole code right away.</li>
+<li><code>403</code> after signing in: check that your plan is active at <a href="https://claude.ai/settings" rel="noopener noreferrer">claude.ai/settings</a>; a Free account cannot use Claude Code.</li>
+<li>Asked to sign in again and again, or your plan is not recognised: contact Anthropic support from claude.ai, as in the <a href="https://code.claude.com/docs/en/troubleshoot-install#still-stuck" rel="noopener noreferrer">official guide</a>.</li>
+</ul>
+<h3 id="company-network-proxy-or-firewall">Company network, proxy or firewall<a class="anchor" href="#company-network-proxy-or-firewall" aria-label="Company network, proxy or firewall">#</a></h3>
+<p>A company network can block the Claude Code download, the login or the kit download.</p>
+<ul>
+<li>Ask IT for the proxy address. Before installing, set <code>HTTPS_PROXY</code> and <code>HTTP_PROXY</code> in the same terminal, as in the <a href="https://code.claude.com/docs/en/troubleshoot-install#check-network-connectivity" rel="noopener noreferrer">official guide</a>.</li>
+<li>Certificate errors such as <code>unable to get local issuer certificate</code>: the company proxy inspects TLS, and IT needs to provide its root certificate. See <a href="https://code.claude.com/docs/en/troubleshoot-install#tls-or-ssl-connection-errors" rel="noopener noreferrer">TLS or SSL errors</a>.</li>
+<li>Ask IT to allow the hosts in the <a href="https://code.claude.com/docs/en/network-config#network-access-requirements" rel="noopener noreferrer">Claude Code network access requirements</a>, and GitHub for HeyKit (HeyKit fetches kits and updates from GitHub).</li>
+<li>HeyKit reports exit code 5: see <a href="faq.html#exit-code-5-the-kit-source-cannot-be-reached">the kit source cannot be reached</a>.</li>
+</ul>
+<h3 id="claude-keeps-asking-for-permission">Claude keeps asking for permission<a class="anchor" href="#claude-keeps-asking-for-permission" aria-label="Claude keeps asking for permission">#</a></h3>
+<p>That is on purpose: Claude Code asks before it edits files or runs commands, and HeyKit&#39;s hook asks or blocks before secret files such as <code>.env</code> are read. Read each question before you agree. In the app, the question shows as a permission card in the session: <strong>Một lần</strong> (once), <strong>Luôn cho phép</strong> (always allow) or <strong>Từ chối</strong> (deny). Choose <strong>Luôn cho phép</strong> for something you trust, such as running the tests, and Claude stops asking about it in this project, also when you run <code>claude</code> in a terminal. See and remove the saved rules in <strong>Cài đặt project</strong> (project settings); see also <a href="safety.html">Safety and privacy</a>.</p>
+<h3 id="windows-running-scripts-is-disabled-on-this-system">Windows: &quot;running scripts is disabled on this system&quot;<a class="anchor" href="#windows-running-scripts-is-disabled-on-this-system" aria-label="Windows: &quot;running scripts is disabled on this system&quot;">#</a></h3>
+<p>PowerShell&#39;s execution policy blocks the <code>.ps1</code> files that npm creates, so this error mostly appears after an npm install. Fixes (<a href="https://code.claude.com/docs/en/troubleshoot-install#running-scripts-is-disabled-on-this-system" rel="noopener noreferrer">source</a>):</p>
+<ul>
+<li><p>Use the install commands without npm from steps 4 and 6; this policy does not block them.</p>
+</li>
+<li><p>Or allow scripts for your own user account (if your company permits it; on a company-managed machine ask IT first):</p>
+<pre><code class="language-powershell">Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+</code></pre>
+</li>
+</ul>
+<h3 id="still-stuck">Still stuck<a class="anchor" href="#still-stuck" aria-label="Still stuck">#</a></h3>
+<p>See HeyKit&#39;s <a href="faq.html">Troubleshooting and FAQ</a> and Claude Code&#39;s <a href="https://code.claude.com/docs/en/troubleshoot-install" rel="noopener noreferrer">installation troubleshooting</a>. When you report a problem, include your operating system, the command you ran and the exact error message.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="index.html" rel="prev"><span>Previous</span><strong>Introduction</strong></a>
+<a class="next" href="install.html" rel="next"><span>Next</span><strong>Installation</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#step-1-what-claude-and-claude-code-are">Step 1: What Claude and Claude Code are</a></li>
+<li class="l2"><a href="#step-2-create-a-claude-account-and-choose-a-plan">Step 2: Create a Claude account and choose a plan</a></li>
+<li class="l2"><a href="#step-3-open-a-terminal">Step 3: Open a terminal</a></li>
+<li class="l3"><a href="#on-macos">On macOS</a></li>
+<li class="l3"><a href="#on-windows">On Windows</a></li>
+<li class="l3"><a href="#copy-and-paste-tips">Copy and paste tips</a></li>
+<li class="l2"><a href="#step-4-install-the-prerequisites">Step 4: Install the prerequisites</a></li>
+<li class="l3"><a href="#claude-code">Claude Code</a></li>
+<li class="l3"><a href="#git">git</a></li>
+<li class="l3"><a href="#node-js-usually-not-needed">Node.js: usually not needed</a></li>
+<li class="l2"><a href="#step-5-sign-in-to-claude-code-the-first-time">Step 5: Sign in to Claude Code the first time</a></li>
+<li class="l2"><a href="#step-6-install-heykit-and-the-desktop-app">Step 6: Install HeyKit and the Desktop app</a></li>
+<li class="l2"><a href="#step-7-your-first-task">Step 7: Your first task</a></li>
+<li class="l2"><a href="#step-8-when-something-goes-wrong">Step 8: When something goes wrong</a></li>
+<li class="l3"><a href="#command-not-found-or-is-not-recognized">&quot;command not found&quot; or &quot;is not recognized&quot;</a></li>
+<li class="l3"><a href="#login-keeps-coming-back-or-fails">Login keeps coming back or fails</a></li>
+<li class="l3"><a href="#company-network-proxy-or-firewall">Company network, proxy or firewall</a></li>
+<li class="l3"><a href="#claude-keeps-asking-for-permission">Claude keeps asking for permission</a></li>
+<li class="l3"><a href="#windows-running-scripts-is-disabled-on-this-system">Windows: &quot;running scripts is disabled on this system&quot;</a></li>
+<li class="l3"><a href="#still-stuck">Still stuck</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

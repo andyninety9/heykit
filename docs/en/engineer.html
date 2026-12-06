@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Engineer kit · HeyKit</title>
+<meta name="description" content="12 commands for software work, from a vague request to a pull request, with the agents, rules and hooks that come with them.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/engineer.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html" aria-current="page">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Engineer kit</h1>
+<p>The Engineer kit takes a piece of work from a vague request to a ready pull request. The command names below use the default prefix <code>hey</code>; if you changed the prefix (see the <a href="cli.html">CLI reference</a>) use yours. <code>heykit skills list</code> prints your real command names.</p>
+<p>Install the kit with <code>heykit kit init engineer</code>, or choose it in <code>heykit onboard</code>.</p>
+<h2 id="a-typical-flow">A typical flow<a class="anchor" href="#a-typical-flow" aria-label="A typical flow">#</a></h2>
+<pre><code class="language-text">/hey-brainstorm  →  /hey-plan  →  (you approve the plan)  →  /hey-cook  →  /hey-test  →  /hey-review  →  /hey-ship
+</code></pre>
+<p>For a bug: <code>/hey-debug</code> (cause unknown) → <code>/hey-fix</code> → <code>/hey-test</code> → <code>/hey-review</code> → <code>/hey-ship</code>. To only investigate, use <code>/hey-scout</code>, which changes nothing.</p>
+<p>Every command shares a few rules: nothing is called &quot;done&quot; until a check was run and its fresh output read; no check is weakened to get green; the approved scope is delivered in full and nothing more.</p>
+<h3 id="next-steps-in-the-desktop-app">Next steps in the Desktop app<a class="anchor" href="#next-steps-in-the-desktop-app" aria-label="Next steps in the Desktop app">#</a></h3>
+<p>In a session of the Desktop app, when a command finishes without an error, the session shows the next-step buttons the kit declares. A button only fills the chat box with the command; you send it yourself. The button labels are in Vietnamese.</p>
+<table>
+<thead>
+<tr>
+<th>After</th>
+<th>Buttons</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/hey-brainstorm</code></td>
+<td>Lên plan (plan)</td>
+</tr>
+<tr>
+<td><code>/hey-plan</code></td>
+<td>Duyệt và cook (approve and cook)</td>
+</tr>
+<tr>
+<td><code>/hey-cook</code>, <code>/hey-fix</code></td>
+<td>Chạy test (run tests), Review</td>
+</tr>
+<tr>
+<td><code>/hey-test</code></td>
+<td>Review</td>
+</tr>
+<tr>
+<td><code>/hey-review</code></td>
+<td>Ship, Kiểm tra bảo mật (security check)</td>
+</tr>
+<tr>
+<td><code>/hey-security</code></td>
+<td>Ship</td>
+</tr>
+<tr>
+<td><code>/hey-debug</code></td>
+<td>Sửa lỗi (fix)</td>
+</tr>
+<tr>
+<td><code>/hey-scout</code></td>
+<td>Lên plan (plan), Tìm nguyên nhân (find the cause)</td>
+</tr>
+</tbody></table>
+<p>These buttons need Engineer kit 0.1.4 or later, and that kit needs the <code>heykit</code> command line 0.2.2 or later. See <a href="update.html">Update and uninstall</a>.</p>
+<h2 id="the-commands">The commands<a class="anchor" href="#the-commands" aria-label="The commands">#</a></h2>
+<h3 id="hey-brainstorm"><code>/hey-brainstorm</code><a class="anchor" href="#hey-brainstorm" aria-label="/hey-brainstorm">#</a></h3>
+<p>Turns a vague request into a four-part contract: outcome, constraints, non-goals and acceptance. When a real choice exists it gives at most three options, each with the condition that would make it fail.</p>
+<ul>
+<li><strong>Use it when:</strong> the work has several steps or is unclear; when you say &quot;I want to…&quot; without saying what done looks like.</li>
+<li><strong>Flags:</strong> <code>--ask</code>.</li>
+<li><strong>Example:</strong> <code>/hey-brainstorm let customers change their own plan</code></li>
+</ul>
+<h3 id="hey-plan"><code>/hey-plan</code><a class="anchor" href="#hey-plan" aria-label="/hey-plan">#</a></h3>
+<p>Writes a multi-phase plan with acceptance criteria, verify commands and rollback notes, validates it and stops for your approval. It never carries the plan out.</p>
+<ul>
+<li><strong>Use it when:</strong> the work spans several steps, modules, a schema or a public contract.</li>
+<li><strong>Flags:</strong> <code>--fast</code>, <code>--hard</code>, <code>--parallel</code>, <code>--tdd</code>, <code>--yagni</code>; or <code>validate</code>, <code>red-team</code>, <code>archive</code>.</li>
+<li><strong>Example:</strong> <code>/hey-plan add rate limiting to the public API</code></li>
+</ul>
+<h3 id="hey-cook"><code>/hey-cook</code><a class="anchor" href="#hey-cook" aria-label="/hey-cook">#</a></h3>
+<p>Carries out an approved plan (or a small task) one phase at a time, keeps the status in the plan files current and finishes with fresh passing checks and an evidence-backed report. It commits only when you allowed it.</p>
+<ul>
+<li><strong>Use it when:</strong> the plan is approved, or for a small, clear task; also when a board task asks to be cooked.</li>
+<li><strong>Flags:</strong> <code>--fast</code>, <code>--auto</code> (no pause between phases), <code>--interactive</code> (pause after every major step), <code>--tdd</code>, <code>--no-test</code>, <code>--yagni</code>, <code>--advice</code>.</li>
+<li><strong>Example:</strong> <code>/hey-cook plans/261205-1000-rate-limit/phase-01-middleware.md</code></li>
+</ul>
+<h3 id="hey-test"><code>/hey-test</code><a class="anchor" href="#hey-test" aria-label="/hey-test">#</a></h3>
+<p>Runs, writes, updates or audits tests and returns a compact report: commands run, pass or fail, coverage. Every observed failure is investigated.</p>
+<ul>
+<li><strong>Use it when:</strong> after code changes, before review or ship; or to add or audit tests.</li>
+<li><strong>Flags:</strong> <code>run</code>, <code>create</code>, <code>update</code>, <code>audit</code>, <code>ui</code>; <code>--yagni</code>.</li>
+<li><strong>Example:</strong> <code>/hey-test audit packages/billing</code></li>
+</ul>
+<h3 id="hey-debug"><code>/hey-debug</code><a class="anchor" href="#hey-debug" aria-label="/hey-debug">#</a></h3>
+<p>Finds the confirmed root cause of a bug, failing test, CI failure, slow path or UI defect. Returns a diagnosis with <code>file:line</code>, the hypotheses ruled out and a way to verify. It changes no code.</p>
+<ul>
+<li><strong>Use it when:</strong> something is broken and you do not know why, before any fix.</li>
+<li><strong>Flags:</strong> <code>--trace</code>, <code>--ci</code>, <code>--perf</code>, <code>--ui</code>.</li>
+<li><strong>Example:</strong> <code>/hey-debug orders are taxed twice --trace</code></li>
+</ul>
+<h3 id="hey-fix"><code>/hey-fix</code><a class="anchor" href="#hey-fix" aria-label="/hey-fix">#</a></h3>
+<p>Fixes a bug at its proven root cause, adds a regression test where it makes sense and shows the original failing command now passing. After three failed attempts it stops and asks you.</p>
+<ul>
+<li><strong>Use it when:</strong> a bug or failing check needs a code fix; after a diagnosis from <code>debug</code>.</li>
+<li><strong>Flags:</strong> <code>--quick</code>, <code>--review</code>, <code>--yagni</code>.</li>
+<li><strong>Example:</strong> <code>/hey-fix orders are taxed twice</code></li>
+</ul>
+<h3 id="hey-review"><code>/hey-review</code><a class="anchor" href="#hey-review" aria-label="/hey-review">#</a></h3>
+<p>Reviews pending changes, a pull request, a commit or the whole codebase in a clean context and returns evidence-backed findings by severity. Read-only unless you tell it to fix.</p>
+<ul>
+<li><strong>Use it when:</strong> after cook or fix and before ship; to review a PR or a commit.</li>
+<li><strong>Flags:</strong> <code>--pending</code>, <code>#&lt;PR number&gt;</code>, <code>&lt;commit&gt;</code>, <code>codebase</code>; <code>--fix</code>, <code>--yagni</code>.</li>
+<li><strong>Example:</strong> <code>/hey-review #42</code></li>
+</ul>
+<h3 id="hey-ship"><code>/hey-ship</code><a class="anchor" href="#hey-ship" aria-label="/hey-ship">#</a></h3>
+<p>Takes finished work to a ready pull request: pre-flight, merge of the target branch, tests, a clean-context review, version bump, changelog, journal, commit and push. It never force-pushes.</p>
+<ul>
+<li><strong>Use it when:</strong> the work is complete and verified and should become a PR.</li>
+<li><strong>Flags:</strong> <code>stable</code> or <code>beta</code>; <code>--dry-run</code>, <code>--skip-tests</code>, <code>--yagni</code>.</li>
+<li><strong>Example:</strong> <code>/hey-ship --dry-run</code></li>
+</ul>
+<h3 id="hey-scout"><code>/hey-scout</code><a class="anchor" href="#hey-scout" aria-label="/hey-scout">#</a></h3>
+<p>Finds and verifies where things live in the codebase and returns paths with each file&#39;s role. It reuses a saved map while the revision is unchanged.</p>
+<ul>
+<li><strong>Use it when:</strong> before planning or fixing, or before you would ask the user something the repository can answer.</li>
+<li><strong>Flags:</strong> <code>--parallel</code>.</li>
+<li><strong>Example:</strong> <code>/hey-scout where shipping fees are calculated</code></li>
+</ul>
+<h3 id="hey-security"><code>/hey-security</code><a class="anchor" href="#hey-security" aria-label="/hey-security">#</a></h3>
+<p>Scans for committed secrets, hard-coded credentials, vulnerable dependencies and dangerous code patterns. It reports only findings with a real asset and exploit path. It can build a threat model.</p>
+<ul>
+<li><strong>Use it when:</strong> before shipping risky changes, after touching authentication, input handling or dependencies.</li>
+<li><strong>Flags:</strong> <code>--threat</code>, <code>--fix</code>.</li>
+<li><strong>Example:</strong> <code>/hey-security --threat</code></li>
+</ul>
+<h3 id="hey-git"><code>/hey-git</code><a class="anchor" href="#hey-git" aria-label="/hey-git">#</a></h3>
+<p>Makes clean conventional commits split by type and scope, scanning for secrets first. It can also push, open a PR or merge safely. It never mentions AI in messages and never commits secrets.</p>
+<ul>
+<li><strong>Use it when:</strong> you want to commit, push, open a PR or merge.</li>
+<li><strong>Modes:</strong> <code>cm</code> (commit), <code>cp</code> (commit and push), <code>pr</code>, <code>merge</code>.</li>
+<li><strong>Example:</strong> <code>/hey-git cp</code></li>
+</ul>
+<h3 id="hey-journal"><code>/hey-journal</code><a class="anchor" href="#hey-journal" aria-label="/hey-journal">#</a></h3>
+<p>Writes a short dated journal entry: what happened, the decisions made and the next steps. Long-lived decisions are promoted to ADRs. It runs after plan, cook, fix and ship unless you turn it off.</p>
+<ul>
+<li><strong>Use it when:</strong> after finishing a plan, cook, fix or ship; or to record a decision or an incident.</li>
+<li><strong>Flags:</strong> <code>--skip-journal</code> (on the other commands).</li>
+<li><strong>Example:</strong> <code>/hey-journal chose Postgres over DynamoDB</code></li>
+</ul>
+<h2 id="the-agents">The agents<a class="anchor" href="#the-agents" aria-label="The agents">#</a></h2>
+<p>The kit installs 8 agents that the commands call when needed: <code>planner</code> (writes plans), <code>implementer</code> (does one phase), <code>tester</code>, <code>reviewer</code> (reviews in a clean context), <code>debugger</code>, <code>explorer</code> (scans quickly and cheaply), <code>counsel</code> (one round of advice on a hard call, writes no code) and <code>pm</code> (project manager in the Desktop app: splits plans into tasks, triages issues, writes the daily summary; it only proposes and never edits code).</p>
+<h2 id="rules-and-hooks">Rules and hooks<a class="anchor" href="#rules-and-hooks" aria-label="Rules and hooks">#</a></h2>
+<p>Four rules (<code>workflow</code>, <code>development</code>, <code>decisions</code>, <code>delegation</code>) are installed into Claude Code so the habits above are not forgotten in a long session.</p>
+<p>Six hooks run on their own:</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>privacy-block</code></td>
+<td>Asks or blocks before the agent reads or writes secret files such as <code>.env</code>. If nobody can answer, the call is refused.</td>
+</tr>
+<tr>
+<td><code>scout-block</code></td>
+<td>Blocks browsing generated folders such as <code>node_modules/</code> and <code>dist/</code>. Add a <code>.heykitignore</code> to adjust.</td>
+</tr>
+<tr>
+<td><code>session-init</code></td>
+<td>Once per session: tells the agent the project, branch, current plan and installed commands.</td>
+</tr>
+<tr>
+<td><code>rules-reminder</code></td>
+<td>Repeats the rules that get forgotten in long sessions, with the plan being worked on.</td>
+</tr>
+<tr>
+<td><code>frontmatter-check</code></td>
+<td>After the agent writes a Markdown file: if the frontmatter at its top cannot be read, the agent is told the line and fixes it at once, so the plan does not vanish from the board.</td>
+</tr>
+<tr>
+<td><code>plan-next-step</code></td>
+<td>After a plan is written: its path and what you can do next.</td>
+</tr>
+</tbody></table>
+<p>The hooks are guard rails, not a sandbox.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="cli.html" rel="prev"><span>Previous</span><strong>CLI reference</strong></a>
+<a class="next" href="presales.html" rel="next"><span>Next</span><strong>presales-ai kit</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#a-typical-flow">A typical flow</a></li>
+<li class="l3"><a href="#next-steps-in-the-desktop-app">Next steps in the Desktop app</a></li>
+<li class="l2"><a href="#the-commands">The commands</a></li>
+<li class="l3"><a href="#hey-brainstorm">/hey-brainstorm</a></li>
+<li class="l3"><a href="#hey-plan">/hey-plan</a></li>
+<li class="l3"><a href="#hey-cook">/hey-cook</a></li>
+<li class="l3"><a href="#hey-test">/hey-test</a></li>
+<li class="l3"><a href="#hey-debug">/hey-debug</a></li>
+<li class="l3"><a href="#hey-fix">/hey-fix</a></li>
+<li class="l3"><a href="#hey-review">/hey-review</a></li>
+<li class="l3"><a href="#hey-ship">/hey-ship</a></li>
+<li class="l3"><a href="#hey-scout">/hey-scout</a></li>
+<li class="l3"><a href="#hey-security">/hey-security</a></li>
+<li class="l3"><a href="#hey-git">/hey-git</a></li>
+<li class="l3"><a href="#hey-journal">/hey-journal</a></li>
+<li class="l2"><a href="#the-agents">The agents</a></li>
+<li class="l2"><a href="#rules-and-hooks">Rules and hooks</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

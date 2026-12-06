@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Kit Engineer · HeyKit</title>
+<meta name="description" content="12 lệnh cho việc làm phần mềm, từ yêu cầu mơ hồ tới pull request, cùng agent, rule và hook đi kèm.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/engineer.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html" aria-current="page">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Kit Engineer</h1>
+<p>Kit Engineer đưa một việc từ yêu cầu còn mơ hồ tới pull request sẵn sàng. Tên lệnh dưới đây dùng prefix mặc định <code>hey</code>; nếu bạn đã đổi prefix (xem <a href="cli.html">Tham chiếu CLI</a>) thì đổi theo. <code>heykit skills list</code> in tên lệnh thật của bạn.</p>
+<p>Cài kit: <code>heykit kit init engineer</code>, hoặc chọn nó trong <code>heykit onboard</code>.</p>
+<h2 id="luong-lam-viec-thuong-gap">Luồng làm việc thường gặp<a class="anchor" href="#luong-lam-viec-thuong-gap" aria-label="Luồng làm việc thường gặp">#</a></h2>
+<pre><code class="language-text">/hey-brainstorm  →  /hey-plan  →  (bạn duyệt plan)  →  /hey-cook  →  /hey-test  →  /hey-review  →  /hey-ship
+</code></pre>
+<p>Sửa lỗi: <code>/hey-debug</code> (chưa biết nguyên nhân) → <code>/hey-fix</code> → <code>/hey-test</code> → <code>/hey-review</code> → <code>/hey-ship</code>. Chỉ tìm hiểu: <code>/hey-scout</code>, không đổi gì.</p>
+<p>Mỗi lệnh có chung vài quy tắc: không nói &quot;xong&quot; khi chưa chạy lệnh kiểm tra và đọc kết quả mới; không làm yếu một kiểm tra để cho qua; làm đủ phạm vi đã duyệt và không thêm gì ngoài đó.</p>
+<h3 id="buoc-tiep-theo-trong-app-desktop">Bước tiếp theo trong app Desktop<a class="anchor" href="#buoc-tiep-theo-trong-app-desktop" aria-label="Bước tiếp theo trong app Desktop">#</a></h3>
+<p>Trong một phiên của app Desktop, khi một lệnh chạy xong không lỗi, phiên hiện các nút bước tiếp theo mà kit khai báo. Bấm nút chỉ điền lệnh vào ô chat; bạn tự gửi.</p>
+<table>
+<thead>
+<tr>
+<th>Sau</th>
+<th>Nút</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>/hey-brainstorm</code></td>
+<td>Lên plan</td>
+</tr>
+<tr>
+<td><code>/hey-plan</code></td>
+<td>Duyệt và cook</td>
+</tr>
+<tr>
+<td><code>/hey-cook</code>, <code>/hey-fix</code></td>
+<td>Chạy test, Review</td>
+</tr>
+<tr>
+<td><code>/hey-test</code></td>
+<td>Review</td>
+</tr>
+<tr>
+<td><code>/hey-review</code></td>
+<td>Ship, Kiểm tra bảo mật</td>
+</tr>
+<tr>
+<td><code>/hey-security</code></td>
+<td>Ship</td>
+</tr>
+<tr>
+<td><code>/hey-debug</code></td>
+<td>Sửa lỗi</td>
+</tr>
+<tr>
+<td><code>/hey-scout</code></td>
+<td>Lên plan, Tìm nguyên nhân</td>
+</tr>
+</tbody></table>
+<p>Các nút này cần kit Engineer 0.1.4 trở lên, và kit đó cần dòng lệnh <code>heykit</code> 0.2.2 trở lên. Xem <a href="update.html">Cập nhật và gỡ cài đặt</a>.</p>
+<h2 id="cac-lenh">Các lệnh<a class="anchor" href="#cac-lenh" aria-label="Các lệnh">#</a></h2>
+<h3 id="hey-brainstorm"><code>/hey-brainstorm</code><a class="anchor" href="#hey-brainstorm" aria-label="/hey-brainstorm">#</a></h3>
+<p>Biến một yêu cầu mơ hồ thành hợp đồng bốn phần: kết quả, ràng buộc, phần không làm và tiêu chí nghiệm thu. Khi có lựa chọn thật sự, đưa ra tối đa ba phương án kèm điều kiện làm nó thất bại.</p>
+<ul>
+<li><strong>Dùng khi:</strong> việc nhiều bước hoặc còn mơ hồ; khi bạn nói &quot;tôi muốn…&quot; mà chưa nói xong là thế nào.</li>
+<li><strong>Cờ:</strong> <code>--ask</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-brainstorm cho khách tự đổi gói cước</code></li>
+</ul>
+<h3 id="hey-plan"><code>/hey-plan</code><a class="anchor" href="#hey-plan" aria-label="/hey-plan">#</a></h3>
+<p>Viết plan nhiều phase có tiêu chí nghiệm thu, lệnh kiểm tra và ghi chú rollback, rồi kiểm tra plan và dừng lại để bạn duyệt. Không bao giờ tự làm theo plan.</p>
+<ul>
+<li><strong>Dùng khi:</strong> việc trải qua nhiều bước, nhiều module, một schema hay một hợp đồng công khai.</li>
+<li><strong>Cờ:</strong> <code>--fast</code>, <code>--hard</code>, <code>--parallel</code>, <code>--tdd</code>, <code>--yagni</code>; hoặc <code>validate</code>, <code>red-team</code>, <code>archive</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-plan thêm giới hạn tần suất cho API công khai</code></li>
+</ul>
+<h3 id="hey-cook"><code>/hey-cook</code><a class="anchor" href="#hey-cook" aria-label="/hey-cook">#</a></h3>
+<p>Làm theo plan đã duyệt (hoặc một việc nhỏ) từng phase một, cập nhật trạng thái trong file plan và kết thúc bằng kiểm tra mới chạy cùng báo cáo có bằng chứng. Chỉ commit khi bạn đã cho phép.</p>
+<ul>
+<li><strong>Dùng khi:</strong> plan đã được duyệt, hoặc một việc nhỏ rõ ràng; cũng được gọi khi một task trên board bấm &quot;Cook task&quot;.</li>
+<li><strong>Cờ:</strong> <code>--fast</code>, <code>--auto</code> (không dừng giữa các phase), <code>--interactive</code> (dừng sau mỗi bước lớn), <code>--tdd</code>, <code>--no-test</code>, <code>--yagni</code>, <code>--advice</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-cook plans/261205-1000-rate-limit/phase-01-middleware.md</code></li>
+</ul>
+<h3 id="hey-test"><code>/hey-test</code><a class="anchor" href="#hey-test" aria-label="/hey-test">#</a></h3>
+<p>Chạy, viết, cập nhật hoặc rà soát test và trả về báo cáo gọn: lệnh đã chạy, đạt hay không, độ phủ. Mọi lỗi quan sát được đều được điều tra.</p>
+<ul>
+<li><strong>Dùng khi:</strong> sau khi đổi code, trước review hoặc ship; hoặc khi muốn thêm hay rà soát test.</li>
+<li><strong>Cờ:</strong> <code>run</code>, <code>create</code>, <code>update</code>, <code>audit</code>, <code>ui</code>; <code>--yagni</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-test audit packages/billing</code></li>
+</ul>
+<h3 id="hey-debug"><code>/hey-debug</code><a class="anchor" href="#hey-debug" aria-label="/hey-debug">#</a></h3>
+<p>Tìm nguyên nhân gốc đã xác nhận của một lỗi, test hỏng, lỗi CI, đường chạy chậm hoặc lỗi giao diện. Trả về chẩn đoán có <code>file:dòng</code>, các giả thuyết đã loại và cách kiểm lại. Không sửa code.</p>
+<ul>
+<li><strong>Dùng khi:</strong> có thứ hỏng mà chưa biết vì sao, trước khi sửa.</li>
+<li><strong>Cờ:</strong> <code>--trace</code>, <code>--ci</code>, <code>--perf</code>, <code>--ui</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-debug đơn hàng bị tính thuế hai lần --trace</code></li>
+</ul>
+<h3 id="hey-fix"><code>/hey-fix</code><a class="anchor" href="#hey-fix" aria-label="/hey-fix">#</a></h3>
+<p>Sửa lỗi ở nguyên nhân gốc đã chứng minh, thêm test chống tái phát khi hợp lý và cho thấy lệnh từng lỗi nay đã qua. Sau ba lần sửa thất bại thì dừng và hỏi bạn.</p>
+<ul>
+<li><strong>Dùng khi:</strong> có lỗi hoặc kiểm tra hỏng cần sửa code; sau chẩn đoán của <code>debug</code>.</li>
+<li><strong>Cờ:</strong> <code>--quick</code>, <code>--review</code>, <code>--yagni</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-fix đơn hàng bị tính thuế hai lần</code></li>
+</ul>
+<h3 id="hey-review"><code>/hey-review</code><a class="anchor" href="#hey-review" aria-label="/hey-review">#</a></h3>
+<p>Review thay đổi đang chờ, một pull request, một commit hay cả codebase trong ngữ cảnh sạch, trả về phát hiện có bằng chứng theo mức độ. Chỉ đọc, trừ khi bạn bảo sửa.</p>
+<ul>
+<li><strong>Dùng khi:</strong> sau cook hoặc fix và trước ship; khi cần review một PR hay commit.</li>
+<li><strong>Cờ:</strong> <code>--pending</code>, <code>#&lt;số PR&gt;</code>, <code>&lt;commit&gt;</code>, <code>codebase</code>; <code>--fix</code>, <code>--yagni</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-review #42</code></li>
+</ul>
+<h3 id="hey-ship"><code>/hey-ship</code><a class="anchor" href="#hey-ship" aria-label="/hey-ship">#</a></h3>
+<p>Đưa việc đã xong tới pull request sẵn sàng: kiểm tra trước, gộp nhánh đích, chạy test, review trong ngữ cảnh sạch, tăng version, changelog, journal, commit và push. Không bao giờ force-push.</p>
+<ul>
+<li><strong>Dùng khi:</strong> việc đã xong và đã kiểm chứng, cần thành PR.</li>
+<li><strong>Cờ:</strong> <code>stable</code> hoặc <code>beta</code>; <code>--dry-run</code>, <code>--skip-tests</code>, <code>--yagni</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-ship --dry-run</code></li>
+</ul>
+<h3 id="hey-scout"><code>/hey-scout</code><a class="anchor" href="#hey-scout" aria-label="/hey-scout">#</a></h3>
+<p>Tìm và kiểm chứng thứ cần tìm nằm ở đâu trong codebase, trả về đường dẫn kèm vai trò của từng file. Dùng lại bản đồ đã lưu khi revision chưa đổi.</p>
+<ul>
+<li><strong>Dùng khi:</strong> trước khi plan hay sửa, hoặc khi định hỏi bạn một câu mà repository trả lời được.</li>
+<li><strong>Cờ:</strong> <code>--parallel</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-scout nơi tính phí vận chuyển</code></li>
+</ul>
+<h3 id="hey-security"><code>/hey-security</code><a class="anchor" href="#hey-security" aria-label="/hey-security">#</a></h3>
+<p>Quét bí mật bị commit, thông tin đăng nhập viết cứng, thư viện có lỗ hổng và đoạn code nguy hiểm. Chỉ báo phát hiện có tài sản và đường khai thác thật. Có thể dựng mô hình đe doạ.</p>
+<ul>
+<li><strong>Dùng khi:</strong> trước khi ship thay đổi rủi ro, sau khi đụng vào xác thực, xử lý đầu vào hay thư viện.</li>
+<li><strong>Cờ:</strong> <code>--threat</code>, <code>--fix</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-security --threat</code></li>
+</ul>
+<h3 id="hey-git"><code>/hey-git</code><a class="anchor" href="#hey-git" aria-label="/hey-git">#</a></h3>
+<p>Tạo commit gọn theo chuẩn, tách theo loại và phạm vi, quét bí mật trước. Có thể push, mở PR hoặc merge an toàn. Không nhắc tới AI trong thông điệp và không commit bí mật.</p>
+<ul>
+<li><strong>Dùng khi:</strong> muốn commit, push, tạo PR hay merge.</li>
+<li><strong>Chế độ:</strong> <code>cm</code> (commit), <code>cp</code> (commit và push), <code>pr</code>, <code>merge</code>.</li>
+<li><strong>Ví dụ:</strong> <code>/hey-git cp</code></li>
+</ul>
+<h3 id="hey-journal"><code>/hey-journal</code><a class="anchor" href="#hey-journal" aria-label="/hey-journal">#</a></h3>
+<p>Ghi một mục nhật ký ngắn có ngày: điều đã xảy ra, quyết định và bước tiếp theo. Quyết định lâu dài được nâng lên thành ADR. Tự chạy sau plan, cook, fix và ship trừ khi bạn tắt.</p>
+<ul>
+<li><strong>Dùng khi:</strong> xong một plan, cook, fix hay ship; hoặc khi muốn ghi lại một quyết định hay sự cố.</li>
+<li><strong>Cờ:</strong> <code>--skip-journal</code> (ở các lệnh khác).</li>
+<li><strong>Ví dụ:</strong> <code>/hey-journal chọn Postgres thay vì DynamoDB</code></li>
+</ul>
+<h2 id="agent-di-kem">Agent đi kèm<a class="anchor" href="#agent-di-kem" aria-label="Agent đi kèm">#</a></h2>
+<p>Kit cài 8 agent mà các lệnh gọi khi cần: <code>planner</code> (viết plan), <code>implementer</code> (làm một phase), <code>tester</code>, <code>reviewer</code> (review trong ngữ cảnh sạch), <code>debugger</code>, <code>explorer</code> (quét nhanh và rẻ), <code>counsel</code> (một lời khuyên cho quyết định khó, không viết code) và <code>pm</code> (quản lý dự án trong app Desktop: tách plan thành task, phân loại issue, tóm tắt hằng ngày; chỉ đề xuất, không sửa code).</p>
+<h2 id="rule-va-hook">Rule và hook<a class="anchor" href="#rule-va-hook" aria-label="Rule và hook">#</a></h2>
+<p>Bốn rule (<code>workflow</code>, <code>development</code>, <code>decisions</code>, <code>delegation</code>) được cài vào Claude Code để các quy tắc trên không bị quên trong phiên dài.</p>
+<p>Sáu hook chạy tự động:</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Việc</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>privacy-block</code></td>
+<td>Hỏi hoặc chặn trước khi agent đọc hay ghi file bí mật như <code>.env</code>. Nếu không ai trả lời được thì từ chối.</td>
+</tr>
+<tr>
+<td><code>scout-block</code></td>
+<td>Chặn việc duyệt các thư mục sinh ra như <code>node_modules/</code>, <code>dist/</code>. Thêm <code>.heykitignore</code> để chỉnh.</td>
+</tr>
+<tr>
+<td><code>session-init</code></td>
+<td>Một lần mỗi phiên: cho agent biết project, nhánh, plan đang làm và các lệnh đã cài.</td>
+</tr>
+<tr>
+<td><code>rules-reminder</code></td>
+<td>Nhắc lại các quy tắc dễ bị quên trong phiên dài, cùng plan đang làm.</td>
+</tr>
+<tr>
+<td><code>frontmatter-check</code></td>
+<td>Sau khi agent ghi một file Markdown: nếu phần frontmatter ở đầu file không đọc được, agent được báo dòng lỗi và sửa ngay, để plan không biến mất khỏi board.</td>
+</tr>
+<tr>
+<td><code>plan-next-step</code></td>
+<td>Sau khi một plan được viết: đường dẫn plan và bạn có thể làm gì tiếp.</td>
+</tr>
+</tbody></table>
+<p>Các hook là lan can an toàn, không phải môi trường cách ly.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="cli.html" rel="prev"><span>Trước</span><strong>Tham chiếu CLI</strong></a>
+<a class="next" href="presales.html" rel="next"><span>Tiếp</span><strong>Kit presales-ai</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#luong-lam-viec-thuong-gap">Luồng làm việc thường gặp</a></li>
+<li class="l3"><a href="#buoc-tiep-theo-trong-app-desktop">Bước tiếp theo trong app Desktop</a></li>
+<li class="l2"><a href="#cac-lenh">Các lệnh</a></li>
+<li class="l3"><a href="#hey-brainstorm">/hey-brainstorm</a></li>
+<li class="l3"><a href="#hey-plan">/hey-plan</a></li>
+<li class="l3"><a href="#hey-cook">/hey-cook</a></li>
+<li class="l3"><a href="#hey-test">/hey-test</a></li>
+<li class="l3"><a href="#hey-debug">/hey-debug</a></li>
+<li class="l3"><a href="#hey-fix">/hey-fix</a></li>
+<li class="l3"><a href="#hey-review">/hey-review</a></li>
+<li class="l3"><a href="#hey-ship">/hey-ship</a></li>
+<li class="l3"><a href="#hey-scout">/hey-scout</a></li>
+<li class="l3"><a href="#hey-security">/hey-security</a></li>
+<li class="l3"><a href="#hey-git">/hey-git</a></li>
+<li class="l3"><a href="#hey-journal">/hey-journal</a></li>
+<li class="l2"><a href="#agent-di-kem">Agent đi kèm</a></li>
+<li class="l2"><a href="#rule-va-hook">Rule và hook</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

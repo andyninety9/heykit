@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Hướng dẫn app Desktop · HeyKit</title>
+<meta name="description" content="Project và phiên chat, các thẻ trong phiên, quyền theo từng project, tab Bảng, terminal và cài đặt của app Desktop.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/desktop.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html" aria-current="page">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Hướng dẫn app Desktop</h1>
+<p>App Desktop là nơi bạn trò chuyện với Claude trong từng project, trả lời những gì nó hỏi và xem công việc trên bảng. App chạy chính <code>claude</code> bạn đã cài và đăng nhập; nó không có AI hay cơ chế quyền riêng. Mọi dữ liệu vẫn là file Markdown và YAML trong project của bạn. <a href="install.html">Cài đặt</a> app trước, rồi chạy <code>heykit onboard</code> để các kit có mặt trong Claude Code. Đã dùng bản 0.2? Xem <a href="#co-gi-moi-o-0-3">Có gì mới ở 0.3</a>.</p>
+<h2 id="project-va-phien">Project và phiên<a class="anchor" href="#project-va-phien" aria-label="Project và phiên">#</a></h2>
+<p>Thanh bên liệt kê các project đang mở, mỗi project kèm các phiên gần đây của nó. Một phiên là một cuộc trò chuyện với Claude trong thư mục project, giống một phiên Claude Code trong terminal. Phiên đang chạy có chấm báo, phiên có thẻ chờ bạn trả lời có nhãn <strong>chờ bạn</strong>.</p>
+<ul>
+<li><strong>Phiên mới</strong> (<kbd>⌘N</kbd>, trên Windows Ctrl N) mở một phiên trống trong project đang xem.</li>
+<li><strong>Mở project…</strong> mở một thư mục bất kỳ. Thư mục chưa có pack nào mở ở <strong>Cài đặt project</strong>, nơi app gợi ý pack hợp với tên file và thư mục.</li>
+<li><strong>Tạo project mới</strong> (trong bảng lệnh ⌘K) tạo thư mục mới với các thư mục mà pack bạn chọn cần, và khởi tạo git nếu bạn muốn.</li>
+<li><strong>Đóng project</strong> ở cuối <strong>Cài đặt project</strong> gỡ project khỏi danh sách và dừng phiên, terminal của nó. Không file nào bị xoá.</li>
+</ul>
+<p>Mỗi project có các tab <strong>Chat</strong>, <strong>Bảng</strong>, <strong>Chờ duyệt</strong> (chỉ hiện khi có đề xuất chờ) và <strong>Cài đặt project</strong>. Danh sách project gần đây được lưu trên máy bạn, không nằm trong thư mục project. Thư mục từ công cụ khác được sắp xếp lại bằng <a href="import.html">kit Import</a>.</p>
+<h3 id="tin-cay-thu-muc">Tin cậy thư mục<a class="anchor" href="#tin-cay-thu-muc" aria-label="Tin cậy thư mục">#</a></h3>
+<p>Lần đầu mở một project, app hỏi <strong>Tin cậy thư mục này?</strong> và cho xem những gì cài đặt, hook và MCP server của chính project sẽ bật: chế độ và luật quyền, lệnh hook chạy khi nào, MCP server nào, các skill và lệnh riêng.</p>
+<ul>
+<li><strong>Tin cậy:</strong> phiên nạp cài đặt của project. Hook và MCP server của project chạy lệnh trên máy bạn mà không hỏi lại.</li>
+<li><strong>Mở ở chế độ an toàn:</strong> phiên chỉ dùng cài đặt của bạn; không nạp hook, MCP server hay luật của project.</li>
+</ul>
+<p>Đổi lại bất cứ lúc nào ở mục <strong>Tin cậy thư mục</strong> trong <strong>Cài đặt project</strong>.</p>
+<h2 id="trong-mot-phien">Trong một phiên<a class="anchor" href="#trong-mot-phien" aria-label="Trong một phiên">#</a></h2>
+<p><figure><img src="../../images/session.webp" alt="Một phiên với thẻ lệnh, thẻ sửa file và các nút bước tiếp theo" width="1800" height="1125" loading="lazy"><figcaption>Một phiên với thẻ lệnh, thẻ sửa file và các nút bước tiếp theo</figcaption></figure></p>
+<p>Gõ điều bạn cần vào ô chat rồi nhấn <kbd>Enter</kbd> (<kbd>⇧Enter</kbd> xuống dòng). Gõ <kbd>/</kbd> để xem mọi skill và lệnh mà Claude Code báo cho phiên này; trước khi phiên bắt đầu, danh sách là các skill đã cài. <kbd>Esc</kbd> dừng lượt đang chạy.</p>
+<p>Claude trả lời bằng chữ, và mỗi việc nó làm hiện thành một thẻ:</p>
+<table>
+<thead>
+<tr>
+<th>Thẻ</th>
+<th>Là gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Lệnh và kết quả</td>
+<td>Một lần đọc, tìm hay chạy lệnh, kèm kết quả. Nhiều lần đọc liền nhau gộp thành một thẻ.</td>
+</tr>
+<tr>
+<td>Sửa, Tạo</td>
+<td>Thay đổi của một file, từng dòng.</td>
+</tr>
+<tr>
+<td>Quyền</td>
+<td>Claude xin làm một việc; xem <a href="#the-quyen">Thẻ quyền</a>.</td>
+</tr>
+<tr>
+<td>Câu hỏi</td>
+<td>Một skill hỏi bạn: chọn một đáp án hoặc gõ câu trả lời khác, rồi <strong>Trả lời</strong>.</td>
+</tr>
+<tr>
+<td>Plan sẵn sàng để duyệt</td>
+<td>Toàn văn plan. <strong>Duyệt</strong> để Claude làm theo, hoặc <strong>Sửa plan</strong> kèm góp ý.</td>
+</tr>
+<tr>
+<td>Subagent</td>
+<td>Một agent con đang làm một phần việc, với các bước của nó.</td>
+</tr>
+<tr>
+<td>Bị chặn</td>
+<td>Một việc bị từ chối: bởi bạn, bởi hook, bởi luật quyền hay luật an toàn. Claude đã được báo.</td>
+</tr>
+<tr>
+<td>Lỗi</td>
+<td>Lượt chạy không xong, nói rõ vì sao, kèm một nút như <strong>Thử lại</strong> hay <strong>Mở Cài đặt project</strong>.</td>
+</tr>
+</tbody></table>
+<p>Nút <strong>Chi tiết phiên</strong> mở khung <strong>Phiên này</strong>: việc cần làm, các file Claude đã ghi trong phiên, trạng thái quyền ghi, chế độ, thời gian, chi phí và mã phiên. File đổi bằng lệnh trong terminal không có ở đây.</p>
+<h3 id="buoc-tiep-theo">Bước tiếp theo<a class="anchor" href="#buoc-tiep-theo" aria-label="Bước tiếp theo">#</a></h3>
+<p>Khi một skill chạy xong không lỗi, phiên hiện các nút <strong>Bước tiếp theo</strong> mà kit khai báo, ví dụ sau <code>/hey-plan</code> là <strong>Duyệt và cook</strong>. Bấm nút chỉ điền lệnh vào ô chat; bạn sửa nếu cần rồi tự gửi. App không tự đoán bước tiếp theo từ câu trả lời của Claude và không bao giờ tự chạy nó.</p>
+<h3 id="che-do-cua-phien">Chế độ của phiên<a class="anchor" href="#che-do-cua-phien" aria-label="Chế độ của phiên">#</a></h3>
+<p>Mỗi phiên chạy ở một chế độ, hiện trên đầu trang:</p>
+<table>
+<thead>
+<tr>
+<th>Chế độ</th>
+<th>Claude làm gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hỏi trước khi sửa</strong></td>
+<td>Đọc tự do; hỏi trước mỗi lần sửa file hay chạy lệnh, trừ khi đã có luật cho phép. Khuyên dùng.</td>
+</tr>
+<tr>
+<td><strong>Tự sửa file</strong></td>
+<td>Tự sửa file trong project; vẫn hỏi trước khi chạy lệnh.</td>
+</tr>
+<tr>
+<td><strong>Chỉ lập plan</strong></td>
+<td>Chỉ đọc và lập plan cho tới khi bạn duyệt.</td>
+</tr>
+</tbody></table>
+<p>Phiên mới bắt đầu ở chế độ mặc định của project. Đổi chế độ cho phiên mới ở ô chat (<kbd>⇧Tab</kbd>) trước khi gửi tin đầu tiên; phiên đã bắt đầu giữ chế độ của nó.</p>
+<h3 id="the-quyen">Thẻ quyền<a class="anchor" href="#the-quyen" aria-label="Thẻ quyền">#</a></h3>
+<p><figure><img src="../../images/permission.webp" alt="Thẻ quyền với ba lựa chọn Một lần, Luôn cho phép và Từ chối" width="1800" height="1125" loading="lazy"><figcaption>Thẻ quyền với ba lựa chọn Một lần, Luôn cho phép và Từ chối</figcaption></figure></p>
+<p>Khi Claude cần làm một việc chưa được cho phép, phiên dừng ở một thẻ quyền: lệnh sẽ chạy, hoặc thay đổi sẽ ghi vào file. Chọn:</p>
+<ul>
+<li><strong>Một lần</strong> (<kbd>1</kbd>): cho phép đúng lần này.</li>
+<li><strong>Luôn cho phép</strong> (<kbd>2</kbd>): lưu một luật vào <code>.claude/settings.local.json</code> của project. Từ đó việc khớp luật chạy ngay, cả trong app lẫn khi bạn chạy <code>claude</code> trong terminal ở thư mục này. Nút chỉ có khi Claude Code gợi ý được một luật.</li>
+<li><strong>Từ chối</strong> (<kbd>3</kbd>): gõ lời nhắn cho Claude nếu muốn (ví dụ &quot;hãy làm trong src/report&quot;) rồi gửi. Claude được báo và tìm cách khác.</li>
+</ul>
+<h3 id="mot-phien-ghi-mot-luc">Một phiên ghi một lúc<a class="anchor" href="#mot-phien-ghi-mot-luc" aria-label="Một phiên ghi một lúc">#</a></h3>
+<p>Mỗi project chỉ một phiên được ghi file một lúc. Nếu phiên khác đang ghi, yêu cầu ghi của phiên này chờ, và thẻ <strong>Đang chờ quyền ghi</strong> nói đang chờ phiên nào, kèm <strong>Mở phiên đó</strong> và <strong>Thôi, từ chối</strong>. Việc chỉ đọc không bao giờ phải chờ.</p>
+<h2 id="cai-dat-project">Cài đặt project<a class="anchor" href="#cai-dat-project" aria-label="Cài đặt project">#</a></h2>
+<p><figure><img src="../../images/project-settings.webp" alt="Trang Cài đặt project với chế độ quyền, luật cho phép và luật chặn" width="1800" height="1125" loading="lazy"><figcaption>Trang Cài đặt project với chế độ quyền, luật cho phép và luật chặn</figcaption></figure></p>
+<p>Quyền là của chính Claude Code, theo từng project, lưu trong <code>&lt;project&gt;/.claude/settings.local.json</code>, đúng file Claude Code đọc. Trang <strong>Cài đặt project</strong> có:</p>
+<ul>
+<li><strong>Hướng dẫn cho agent:</strong> điều bạn muốn mọi agent làm theo trong project, ví dụ &quot;Luôn trả lời bằng tiếng Việt&quot; hay &quot;Chạy <code>bun test</code> trước khi báo xong&quot;. Xem <a href="#huong-dan-cho-agent">Hướng dẫn cho agent</a>.</li>
+<li><strong>Quyền của agent:</strong> điều agent được làm, gộp trong một mục.<ul>
+<li><strong>Chế độ quyền</strong> ở trên cùng: chế độ mặc định cho mọi phiên mới; <code>claude</code> chạy trong terminal ở thư mục này cũng dùng chế độ đó. Chế độ <strong>Không hỏi gì</strong> chỉ được bật ngoài HeyKit.</li>
+<li>Một danh sách luật, mỗi luật có nhãn: <strong>Cho phép</strong> (chạy ngay, không hỏi) và <strong>Chặn</strong> (luôn bị từ chối, ở mọi chế độ) là của bạn, thêm ở ô cuối danh sách hoặc từ <strong>Luôn cho phép</strong> trên thẻ quyền, <strong>Gỡ</strong> để bỏ; <strong>Của nhóm</strong> đến từ <code>.claude/settings.json</code> trong git, app chỉ đọc; <strong>An toàn HeyKit</strong> luôn bật, thu gọn thành một dòng, xem <a href="safety.html#luat-an-toan-cua-heykit">An toàn và quyền riêng tư</a>.</li>
+<li><strong>Thư mục khóa AI</strong> ở cuối mục.</li>
+</ul>
+</li>
+<li><strong>Tin cậy thư mục</strong>, <strong>Pack</strong> (bật, tắt; tắt một pack không xoá file nào), <strong>Tóm tắt hằng ngày</strong> và <strong>Đóng project</strong>.</li>
+</ul>
+<h3 id="huong-dan-cho-agent">Hướng dẫn cho agent<a class="anchor" href="#huong-dan-cho-agent" aria-label="Hướng dẫn cho agent">#</a></h3>
+<p>Hướng dẫn nằm trong <code>&lt;project&gt;/.claude/rules/heykit.md</code>, mỗi gạch đầu dòng là một hướng dẫn. Khi thư mục đã được tin cậy, mọi phiên của project nhận file này đầu tiên, trước prompt của agent hay skill; <code>claude</code> chạy trong terminal ở thư mục này cũng đọc nó. Thư mục ở chế độ an toàn thì chưa: file có thể đến từ repo bạn vừa tải về. Có ba cách thêm:</p>
+<ul>
+<li>Gõ ở mục <strong>Hướng dẫn cho agent</strong>; <strong>Sửa</strong> và <strong>Gỡ</strong> ở từng dòng; <strong>Mở file</strong> mở file trong trình soạn thảo của app.</li>
+<li>Trong phiên, gõ <code>/hey-rules thêm luôn trả lời bằng tiếng Việt</code>, hoặc nói &quot;từ giờ luôn…&quot;. Agent ghi hướng dẫn vào file và cho xem danh sách. <code>/hey-rules</code> để xem, <code>/hey-rules bỏ 2</code> để bỏ hướng dẫn số 2.</li>
+<li>Sửa file trực tiếp. Trang tự cập nhật sau vài giây.</li>
+</ul>
+<p>Hướng dẫn mới có hiệu lực ở phiên mới và phiên mở lại; phiên đang chạy dùng bộ hướng dẫn lúc nó bắt đầu. Hướng dẫn không gỡ được luật an toàn của HeyKit.</p>
+<p>Nếu <code>.claude/settings.local.json</code> chưa có trong <code>.gitignore</code>, trang nhắc bạn và có nút <strong>Thêm vào .gitignore</strong>, để luật của riêng bạn không bị commit lên repo. Khi thư mục ở chế độ an toàn, phiên chưa dùng chế độ và luật ở trang này cho tới khi bạn tin cậy thư mục.</p>
+<h2 id="bang">Bảng<a class="anchor" href="#bang" aria-label="Bảng">#</a></h2>
+<p><figure><img src="../../images/board.webp" alt="Board task cạnh chi tiết của một task" width="1800" height="1125" loading="lazy"><figcaption>Board task cạnh chi tiết của một task</figcaption></figure></p>
+<p>Tab <strong>Bảng</strong> chứa các màn của pack trong project.</p>
+<p>Với kit Engineer:</p>
+<ul>
+<li><strong>Tổng quan:</strong> dây chuyền agent, task và issue đang mở, pull request đang chờ, tóm tắt đầu ngày, hàng việc tiếp theo (<kbd>J</kbd> <kbd>K</kbd> di chuyển, <kbd>↵</kbd> chạy) và nhật ký hoạt động, nơi mỗi thay đổi hoàn tác được.</li>
+<li><strong>Board:</strong> chính là plan. Thẻ lấy từ checklist trong <code>plans/*/phase-*.md</code>; kéo thẻ sang cột khác thì file đổi, sửa file thì thẻ đổi. Các cột là trạng thái: backlog, todo, doing, review, done. Chọn một thẻ để xem phiên gần nhất và hoạt động của nó. Các hành động trên task (<strong>Lên plan</strong>, <strong>Cook task</strong>, <strong>Chạy review</strong>, <strong>Debug</strong>, <strong>Sửa issue</strong>, <strong>Ghi journal</strong>) mở một phiên mới chạy skill tương ứng.</li>
+<li><strong>Issues</strong>, <strong>Roadmap</strong> và <strong>Journal</strong>.</li>
+</ul>
+<p>Với kit presales-ai: <strong>Tổng quan cơ hội</strong>, <strong>Pipeline</strong>, <strong>Thư viện tài liệu</strong>, <strong>Ma trận yêu cầu</strong> và <strong>Cuộc họp</strong>. Trong thư viện, mỗi tài liệu có các version (Nháp, Review nội bộ, Đã gửi, Đã ký); bạn so sánh một version đã chốt với bản đang sửa và chốt version mới. Bản đã chốt không bao giờ bị ghi đè; đánh dấu &quot;Đã gửi khách&quot; là thao tác của bạn. Công tắc <strong>Cho agent đọc tài liệu</strong> đặt <code>ai_allowed</code> của cơ hội. Xem <a href="presales.html">Kit presales-ai</a>.</p>
+<p>Phím <kbd>R</kbd> đọc lại file và pack.</p>
+<h2 id="cho-duyet">Chờ duyệt<a class="anchor" href="#cho-duyet" aria-label="Chờ duyệt">#</a></h2>
+<p>Agent quản lý dự án (như <code>pm</code>) và kit Import gửi đề xuất thay vì ghi thẳng. Đề xuất của một project nằm ở tab <strong>Chờ duyệt</strong> của nó. Chọn một đề xuất để thấy lý do, bằng chứng và đúng từng dòng sẽ ghi. Phím tắt:</p>
+<table>
+<thead>
+<tr>
+<th>Phím</th>
+<th>Việc</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><kbd>J</kbd> <kbd>K</kbd></td>
+<td>Chọn đề xuất kế tiếp hoặc trước đó</td>
+</tr>
+<tr>
+<td><kbd>A</kbd></td>
+<td>Duyệt</td>
+</tr>
+<tr>
+<td><kbd>E</kbd></td>
+<td>Sửa rồi duyệt: bỏ bớt thay đổi hoặc đổi tiêu đề của item mới</td>
+</tr>
+<tr>
+<td><kbd>X</kbd></td>
+<td>Bỏ</td>
+</tr>
+<tr>
+<td><kbd>S</kbd></td>
+<td>Để sau</td>
+</tr>
+</tbody></table>
+<p>Nếu đề xuất đổi trong lúc bạn đang xem, app hiện bản mới và bạn phải xem lại rồi mới duyệt được. Duyệt xong, thay đổi được ghi vào file và hiện trong nhật ký hoạt động, nơi bạn hoàn tác được.</p>
+<h2 id="terminal">Terminal<a class="anchor" href="#terminal" aria-label="Terminal">#</a></h2>
+<p><kbd>⌃<code>&lt;/kbd&gt; (Control và dấu huyền, cả trên macOS) hiện hoặc ẩn terminal; &lt;kbd&gt;⌃⇧</code></kbd> mở một tab mới. Mỗi tab là một shell thật chạy trong thư mục project: shell đăng nhập của bạn trên macOS và Linux, PowerShell trên Windows (PowerShell 7 nếu có). Chạy được mọi chương trình, kể cả chương trình tương tác như <code>claude</code>, <code>vim</code> hay <code>heykit onboard</code>. Có tìm (⌘F, hoặc Ctrl Shift F), sao chép và dán.</p>
+<p>Chỉ bạn điều khiển terminal: agent không có đường nào gõ vào đó. Ẩn khung không dừng shell; tab đóng khi bạn đóng nó, gõ <code>exit</code> hoặc thoát app. Tối đa 16 terminal cùng lúc.</p>
+<h2 id="bang-lenh-va-cua-so">Bảng lệnh và cửa sổ<a class="anchor" href="#bang-lenh-va-cua-so" aria-label="Bảng lệnh và cửa sổ">#</a></h2>
+<p><strong>Tìm hoặc chạy lệnh</strong> (<kbd>⌘K</kbd>, trên Windows Ctrl K) tìm project, phiên, màn và hành động. <kbd>⌘1</kbd>…<kbd>⌘9</kbd> chuyển giữa các phiên. Danh sách đủ phím tắt nằm ở <strong>Cài đặt → Phím tắt</strong>.</p>
+<p>Cửa sổ nhỏ nhất là 800×560. Khi cửa sổ hẹp, thanh bên thu lại thành một dải biểu tượng và mở đè lên trang khi bạn cần.</p>
+<h2 id="cai-dat">Cài đặt<a class="anchor" href="#cai-dat" aria-label="Cài đặt">#</a></h2>
+<ul>
+<li><strong>Tên lệnh:</strong> đổi prefix, dấu phân cách và alias của các skill. App cho xem trước đúng những file sẽ ghi và hỏi xác nhận trước khi áp dụng; sau khi áp dụng có nút <strong>Hoàn tác</strong>. Tương đương <code>heykit config set</code> và <code>heykit apply</code>.</li>
+<li><strong>Cập nhật &amp; Kit:</strong> phiên bản app và dòng lệnh <code>heykit</code>, so với bản mới nhất trên GitHub. <strong>Tải bản …</strong> tải bộ cài Desktop cho máy bạn vào thư mục Downloads, kiểm SHA256 rồi mở nó; app không tự thay chính nó. <strong>Cập nhật CLI</strong> hỏi lại rồi chạy <code>heykit self-update</code>; nếu <code>heykit</code> được cài bằng npm, app chỉ cho bạn lệnh npm cần chạy. Bảng kit liệt kê kit đã cài và kit có trong nguồn: <strong>Cài</strong>, <strong>Cập nhật</strong> hoặc <strong>Cập nhật tất cả</strong> đều cho xem trước (kèm phiên bản cũ → mới), tạo snapshot rồi mới ghi, và có <strong>Hoàn tác</strong>. Mỗi ngày một lần, lúc mở app, HeyKit tự kiểm tra và đặt một chấm cạnh <strong>Cài đặt</strong> khi có bản mới; tắt việc này bằng công tắc ở cuối mục. Kiểm tra không tải gì về.</li>
+<li><strong>Runtime:</strong> đường dẫn và phiên bản của <code>claude</code> mà app chạy. HeyKit không giữ API key.</li>
+<li><strong>Phím tắt.</strong></li>
+<li><strong>Giao diện:</strong> Tối, Sáng hoặc Theo hệ thống.</li>
+</ul>
+<p>Quyền không nằm ở Cài đặt chung: chúng ở <a href="#cai-dat-project">Cài đặt project</a> của từng project.</p>
+<h2 id="thu-muc-va-trinh-soan-thao">Thư mục và trình soạn thảo<a class="anchor" href="#thu-muc-va-trinh-soan-thao" aria-label="Thư mục và trình soạn thảo">#</a></h2>
+<p>Thanh bên có hai tab: <strong>Project</strong> (project và phiên, như trước) và <strong>Folder</strong>. <strong>Folder</strong> hiện cây file của project đang mở, ẩn những gì <code>.gitignore</code> bỏ qua; <strong>Hiện tất cả</strong> để thấy hết. Cây tự cập nhật khi agent hay chương trình khác đổi file.</p>
+<p>Bấm một file để mở trong trình soạn thảo dựng trên phần mã nguồn mở của VS Code: tab, chia đôi, tô màu cú pháp, tìm và thay, nhảy tới dòng, lưu bằng ⌘S (Ctrl+S trên Windows). File Markdown có bản xem trước cạnh mã nguồn. <strong>Mở trong VS Code</strong> mở file trong VS Code khi cần nhiều hơn.</p>
+<ul>
+<li>Nếu agent sửa đúng file bạn đang mở mà bạn chưa lưu, app hỏi giữ bản nào; nếu bạn chưa gõ gì, file tự tải lại.</li>
+<li>Ở trang không thuộc project nào (Cài đặt), bấm một file sẽ mở trang chính của project rồi mở file. Sang project khác hay <strong>Đóng project</strong> khi còn file chưa lưu, app hỏi lưu hay bỏ trước; <strong>Huỷ</strong> giữ nguyên.</li>
+<li>File trong <code>versions/</code> chỉ đọc. File bí mật (<code>.env</code>, khoá…) không mở. File nhị phân hay quá lớn hiện thông báo thay vì nội dung.</li>
+<li><strong>Tiện ích</strong> cài extension từ Open VSX: theme, ngôn ngữ, snippet và các extension chạy trên web. Extension cần Node (ví dụ hỗ trợ Python, GitLens) chưa dùng được và bị từ chối kèm lý do. App hỏi bạn có tin nhà phát hành trước khi cài.</li>
+</ul>
+<h2 id="co-gi-moi-o-0-5">Có gì mới ở 0.5<a class="anchor" href="#co-gi-moi-o-0-5" aria-label="Có gì mới ở 0.5">#</a></h2>
+<ul>
+<li>Tab <strong>Folder</strong> với cây file và trình soạn thảo trong app, xem trước Markdown, cài extension từ Open VSX. Xem <a href="#thu-muc-va-trinh-soan-thao">Thư mục và trình soạn thảo</a>.</li>
+<li>Trang Cài đặt project còn sáu mục; luật và chế độ gộp vào <strong>Quyền của agent</strong>, quy tắc đổi tên thành <strong>Hướng dẫn cho agent</strong>.</li>
+<li>Thanh trên cùng liền một dải: không còn thanh tiêu đề trắng trên macOS; trên Windows, các nút cửa sổ theo màu của app.</li>
+<li>0.5.1: đọc item, tài liệu và đề xuất của HeyKit không còn phải bấm cho phép (ghi vẫn hỏi); dừng phiên khi thẻ quyền đang chờ không còn hiện lỗi đỏ; logo không còn dính nút cửa sổ trên macOS.</li>
+</ul>
+<h2 id="co-gi-moi-o-0-4">Có gì mới ở 0.4<a class="anchor" href="#co-gi-moi-o-0-4" aria-label="Có gì mới ở 0.4">#</a></h2>
+<ul>
+<li><strong>Quy tắc cho agent</strong> ở đầu trang Cài đặt project, và lệnh <code>/hey-rules</code> (đi kèm kit import, được cài cùng mọi kit) để nhờ agent thêm quy tắc.</li>
+<li>Phiên mở từ nút <strong>Tóm tắt đầu ngày</strong>, một action của pack, <strong>Nhờ Claude tư vấn</strong> hay <strong>Chuyển dự án này sang HeyKit</strong> có đủ công cụ như phiên chat (đọc file, chạy lệnh, sửa file qua thẻ quyền) và nạp cài đặt của project như phiên chat. Agent chỉ mang theo prompt của nó.</li>
+</ul>
+<h2 id="co-gi-moi-o-0-3">Có gì mới ở 0.3<a class="anchor" href="#co-gi-moi-o-0-3" aria-label="Có gì mới ở 0.3">#</a></h2>
+<p>App chuyển sang làm việc qua phiên chat, và quyền chuyển sang cơ chế của chính Claude Code.</p>
+<ul>
+<li><strong>Chat là màn chính.</strong> Thanh bên là project và phiên của chúng. Mỗi phiên là một tiến trình <code>claude</code> của bạn, có thẻ cho từng việc và hỏi bạn ngay trong phiên, thay vì từ chối im lặng.</li>
+<li><strong>Quyền theo từng project</strong>, trong <code>.claude/settings.local.json</code>, sửa ở <strong>Cài đặt project</strong> hoặc từ thẻ quyền. Luật bạn lưu cũng có hiệu lực khi chạy <code>claude</code> trong terminal.</li>
+<li><strong>Đã bỏ:</strong> hộp <strong>Cần bạn quyết</strong> chung, màn Agent console, mục <strong>Cài đặt → Quyền agent</strong>, các mức quyền và công tắc hỏi/ghi ngay. Đề xuất giờ nằm ở tab <strong>Chờ duyệt</strong> của từng project; board, pipeline và tài liệu nằm ở tab <strong>Bảng</strong>; khung chat bên phải được thay bằng phiên.</li>
+<li><strong>Mới:</strong> tin cậy thư mục, một phiên ghi một lúc, bước tiếp theo do kit khai báo, giao diện sáng, cửa sổ từ 800×560.</li>
+<li><strong>Kit:</strong> nút bước tiếp theo cần kit có khai báo <code>next</code>, và kit đó cần dòng lệnh <code>heykit</code> 0.2.2 trở lên. Cập nhật dòng lệnh rồi chạy <code>heykit update</code>, theo <a href="update.html">Cập nhật và gỡ cài đặt</a>.</li>
+</ul>
+<p><strong>Chuyển quyền cũ.</strong> Lần đầu mở mỗi project sau khi nâng cấp, app chuyển quyền agent cũ của project đó sang Claude Code, một lần:</p>
+<ul>
+<li>mức chỉ đọc giữ chế độ <strong>Hỏi trước khi sửa</strong>; mức sửa file và mức chạy lệnh phát triển trở thành chế độ <strong>Tự sửa file</strong>;</li>
+<li>mức chạy lệnh phát triển còn thêm các luật cho phép cho lệnh thông dụng như <code>git add</code>, <code>git commit</code>, test, lint, build;</li>
+<li>công tắc &quot;ghi ngay&quot; thêm luật cho phép cho công cụ ghi tương ứng của HeyKit.</li>
+</ul>
+<p>Một chế độ bạn đã tự đặt trong Claude Code không bị thay. App báo một dòng cho biết đã chuyển gì; xem lại trong <strong>Cài đặt project</strong>. File cũ <code>~/.heykit/agent-policies.json</code> không bị sửa và được giữ làm bản sao lưu, nên cài lại bản 0.2 vẫn chạy được. Các lượt chạy cũ có phiên Claude Code vẫn hiện trong danh sách phiên, và gửi tin tiếp tục đúng cuộc trò chuyện đó.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="import.html" rel="prev"><span>Trước</span><strong>Kit Import</strong></a>
+<a class="next" href="safety.html" rel="next"><span>Tiếp</span><strong>An toàn và quyền riêng tư</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#project-va-phien">Project và phiên</a></li>
+<li class="l3"><a href="#tin-cay-thu-muc">Tin cậy thư mục</a></li>
+<li class="l2"><a href="#trong-mot-phien">Trong một phiên</a></li>
+<li class="l3"><a href="#buoc-tiep-theo">Bước tiếp theo</a></li>
+<li class="l3"><a href="#che-do-cua-phien">Chế độ của phiên</a></li>
+<li class="l3"><a href="#the-quyen">Thẻ quyền</a></li>
+<li class="l3"><a href="#mot-phien-ghi-mot-luc">Một phiên ghi một lúc</a></li>
+<li class="l2"><a href="#cai-dat-project">Cài đặt project</a></li>
+<li class="l3"><a href="#huong-dan-cho-agent">Hướng dẫn cho agent</a></li>
+<li class="l2"><a href="#bang">Bảng</a></li>
+<li class="l2"><a href="#cho-duyet">Chờ duyệt</a></li>
+<li class="l2"><a href="#terminal">Terminal</a></li>
+<li class="l2"><a href="#bang-lenh-va-cua-so">Bảng lệnh và cửa sổ</a></li>
+<li class="l2"><a href="#cai-dat">Cài đặt</a></li>
+<li class="l2"><a href="#thu-muc-va-trinh-soan-thao">Thư mục và trình soạn thảo</a></li>
+<li class="l2"><a href="#co-gi-moi-o-0-5">Có gì mới ở 0.5</a></li>
+<li class="l2"><a href="#co-gi-moi-o-0-4">Có gì mới ở 0.4</a></li>
+<li class="l2"><a href="#co-gi-moi-o-0-3">Có gì mới ở 0.3</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

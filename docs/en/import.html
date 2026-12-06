@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Import kit · HeyKit</title>
+<meta name="description" content="Bring a project from another tool into HeyKit with one proposal you approve and can undo.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/import.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html" aria-current="page">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Import kit</h1>
+<p>The Import kit brings an existing project folder into HeyKit&#39;s shape, whatever tool it came from: exports from Jira, Azure DevOps, Trello, Notion or Confluence, a WBS spreadsheet or MS Project file, a folder of Office documents and PDFs, or another AI tool&#39;s setup. Install it with <code>heykit kit init import</code>; <code>heykit onboard</code> adds it for you when it is available. It needs HeyKit 0.2.0 or later. The command name below uses the default prefix <code>hey</code>; <code>heykit skills list</code> prints yours.</p>
+<h2 id="what-it-does">What it does<a class="anchor" href="#what-it-does" aria-label="What it does">#</a></h2>
+<ol>
+<li><strong>Scan.</strong> It lists what the folder holds: the sources it recognises and why, code folders, duplicates and secret files, and the folders each enabled kit expects.</li>
+<li><strong>Ask.</strong> It tells you what it found and asks before reading documents. Then it asks one question at a time, each with its recommended answer, only where your answer changes the result: which customer a folder belongs to, which of two copies is current, whether an old plan is still live.</li>
+<li><strong>Propose.</strong> It sends one proposal with everything: new folders, files moved or copied, new text files, and records (tasks, opportunities, requirements) that cite the file they came from.</li>
+<li><strong>You decide.</strong> Nothing changes before you approve. After approving, the whole move can be undone in one step.</li>
+</ol>
+<h2 id="in-the-desktop-app">In the desktop app<a class="anchor" href="#in-the-desktop-app" aria-label="In the desktop app">#</a></h2>
+<p>Open the folder and turn on the packs it needs in <strong>Cài đặt project</strong> (project settings). When the folder has files but none of the packs&#39; folders yet, the <strong>Bảng</strong> (boards) tab shows a banner with the button <strong>Chuyển dự án này sang HeyKit</strong> (bring this project into HeyKit), which leads to the import section of <strong>Cài đặt project</strong>. There, tick the box that lets Claude read the documents in the folder, then click <strong>Bắt đầu chuyển</strong> (start). A new session opens: Claude scans the folder and asks you one question at a time in the session. The proposal arrives in the project&#39;s <strong>Chờ duyệt</strong> (waiting for approval) tab with the files before and after. <strong>Hoàn tác lần chuyển này</strong> (undo this move) in <strong>Cài đặt project</strong> or in the activity log undoes the last move.</p>
+<h2 id="in-claude-code">In Claude Code<a class="anchor" href="#in-claude-code" aria-label="In Claude Code">#</a></h2>
+<pre><code class="language-text">/hey-import                # the whole project
+/hey-import exports/jira   # one folder of it
+</code></pre>
+<h2 id="guidance-for-agents-hey-rules">Guidance for agents: <code>/hey-rules</code><a class="anchor" href="#guidance-for-agents-hey-rules" aria-label="Guidance for agents: /hey-rules">#</a></h2>
+<p>The import kit also has <code>/hey-rules</code>, to have an agent write down what it must always or never do in the project. Rules live in <code>.claude/rules/heykit.md</code> and show in <strong>Hướng dẫn cho agent</strong> (guidance for agents) on the <a href="desktop.html#guidance-for-agents">project settings</a> page.</p>
+<pre><code class="language-text">/hey-rules                                   # show the list
+/hey-rules thêm run bun test before saying it is done
+/hey-rules sửa 2 always answer in Vietnamese
+/hey-rules bỏ 3                              # asks before removing
+</code></pre>
+<p>The agent writes no rule that lifts HeyKit&#39;s safety rules, and no secret into the file.</p>
+<h2 id="what-it-never-does">What it never does<a class="anchor" href="#what-it-never-does" aria-label="What it never does">#</a></h2>
+<ul>
+<li>It only reads and proposes: <code>/hey-import</code> does not write, move or delete files itself and runs no commands; every change goes through one proposal you approve.</li>
+<li>Code is context only. It reads a repository&#39;s README and manifests to understand the project, and never moves anything inside a code folder or a git repository.</li>
+<li>Nothing is overwritten or deleted. Duplicates stay; it tells you which copy it thinks is current.</li>
+<li>Secret files (keys, credentials, <code>.env</code>) are never read, quoted or moved.</li>
+<li>Records with <code>ai_allowed: false</code> stay closed: their documents are not read and their files stay where they are.</li>
+<li>In a synced folder (OneDrive, SharePoint, Google Drive, Dropbox, iCloud, Box) files are copied instead of moved, so the originals stay.</li>
+<li>Unknown dates, owners, prices or statuses stay empty or become open questions; it does not invent them.</li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="presales.html" rel="prev"><span>Previous</span><strong>presales-ai kit</strong></a>
+<a class="next" href="desktop.html" rel="next"><span>Next</span><strong>Desktop app guide</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#what-it-does">What it does</a></li>
+<li class="l2"><a href="#in-the-desktop-app">In the desktop app</a></li>
+<li class="l2"><a href="#in-claude-code">In Claude Code</a></li>
+<li class="l2"><a href="#guidance-for-agents-hey-rules">Guidance for agents: /hey-rules</a></li>
+<li class="l2"><a href="#what-it-never-does">What it never does</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

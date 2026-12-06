@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>An toàn và quyền riêng tư · HeyKit</title>
+<meta name="description" content="Quyền của Claude theo từng project, luật an toàn của HeyKit, tin cậy thư mục, cách hoàn tác, dữ liệu nằm ở đâu và những gì được gửi đi.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/safety.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html" aria-current="page">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>An toàn và quyền riêng tư</h1>
+<h2 id="nguyen-tac">Nguyên tắc<a class="anchor" href="#nguyen-tac" aria-label="Nguyên tắc">#</a></h2>
+<ul>
+<li>Quyền là của <strong>chính Claude Code</strong>, theo từng project. Bạn quyết từng việc trên thẻ quyền, hoặc đặt luật một lần.</li>
+<li>Agent quản lý dự án <strong>đề xuất</strong>, bạn <strong>duyệt</strong>.</li>
+<li>Mọi thay đổi khi cài đều được <strong>xem trước</strong> và có <strong>snapshot</strong>.</li>
+<li>Dữ liệu là <strong>file thường</strong> trên máy bạn. HeyKit không có máy chủ.</li>
+</ul>
+<h2 id="claude-lam-duoc-gi-trong-app">Claude làm được gì trong app<a class="anchor" href="#claude-lam-duoc-gi-trong-app" aria-label="Claude làm được gì trong app">#</a></h2>
+<p>Mỗi phiên trong app là một tiến trình <code>claude</code> của bạn, chạy trong thư mục project. HeyKit không có cơ chế quyền riêng: việc Claude được đọc, sửa hay chạy gì do chế độ và luật của Claude Code quyết định.</p>
+<ul>
+<li><strong>Chế độ</strong> và <strong>luật cho phép, luật chặn</strong> nằm trong <code>&lt;project&gt;/.claude/settings.local.json</code>. Sửa chúng ở <strong>Cài đặt project</strong>, hoặc bấm <strong>Luôn cho phép</strong> trên thẻ quyền. <code>claude</code> chạy trong terminal ở cùng thư mục theo đúng các luật đó.</li>
+<li>Luật trong <code>.claude/settings.json</code> của project (file chung của nhóm) được áp dụng khi thư mục đã được tin cậy; app chỉ đọc file này.</li>
+<li>Việc chưa được cho phép hiện thành thẻ quyền trong phiên. Không việc nào bị từ chối mà không có thẻ.</li>
+<li>Chế độ mặc định <strong>Hỏi trước khi sửa</strong> cho Claude đọc tự do và hỏi trước mỗi lần sửa file hay chạy lệnh.</li>
+<li>Công cụ tạo, cập nhật và liên kết task, issue, hồ sơ của HeyKit cũng là công cụ của Claude Code: Claude hỏi qua thẻ quyền như mọi việc khác, và thay đổi hiện trong nhật ký hoạt động, nơi bạn hoàn tác được. Agent quản lý dự án và kit Import gửi đề xuất tới tab <strong>Chờ duyệt</strong> thay vì ghi thẳng.</li>
+</ul>
+<p>Chi tiết các thẻ và trang <strong>Cài đặt project</strong> ở <a href="desktop.html">Hướng dẫn app Desktop</a>.</p>
+<p><strong>Hai điều cần nhớ thật rõ.</strong></p>
+<ul>
+<li>Claude sửa thẳng file của project khi bạn cho phép, như khi bạn dùng Claude Code trong terminal. App không có nút hoàn tác cho việc đó: hãy xem lại và hoàn tác bằng git. Khung <strong>Phiên này</strong> liệt kê các file Claude đã ghi trong phiên.</li>
+<li>Luật quyền là lan can an toàn, không phải môi trường cách ly. Một lệnh hay script của project mà bạn cho phép chạy (ví dụ <code>bun run test</code>) vẫn làm được mọi việc mà tài khoản của bạn làm được. Các hook cũng vậy.</li>
+</ul>
+<h3 id="luat-an-toan-cua-heykit">Luật an toàn của HeyKit<a class="anchor" href="#luat-an-toan-cua-heykit" aria-label="Luật an toàn của HeyKit">#</a></h3>
+<p>HeyKit chỉ thêm vài luật chặn của riêng nó vào mỗi phiên. Không chế độ, không luật project và không lựa chọn nào trên thẻ quyền gỡ được chúng:</p>
+<ul>
+<li>tài liệu của cơ hội có <code>ai_allowed: false</code>: không đọc, không sửa;</li>
+<li>thư mục <code>.heykit/</code> của project: không đọc, không sửa;</li>
+<li>các version đã chốt trong thư mục <code>versions/</code>: đọc được, không sửa;</li>
+<li><code>~/.heykit</code> trên máy bạn: không đọc, không sửa.</li>
+</ul>
+<p>Các luật này nằm ở mục <strong>Luật an toàn</strong> của <strong>Cài đặt project</strong>. Khi một việc bị chặn, phiên hiện thẻ <strong>Bị chặn</strong> nói rõ luật nào, và Claude được báo để tìm cách khác.</p>
+<h3 id="tin-cay-thu-muc">Tin cậy thư mục<a class="anchor" href="#tin-cay-thu-muc" aria-label="Tin cậy thư mục">#</a></h3>
+<p>Một thư mục clone về có thể mang theo cài đặt, hook và MCP server của Claude Code, và hook hay MCP server chạy lệnh trên máy bạn. Vì vậy lần đầu mở một project, app cho xem những gì chúng sẽ bật và hỏi bạn có tin cậy thư mục không.</p>
+<ul>
+<li><strong>Chưa tin cậy</strong> (chế độ an toàn): phiên chỉ dùng cài đặt của bạn trong <code>~/.claude</code>; không nạp luật, hook hay MCP server của project.</li>
+<li><strong>Đã tin cậy:</strong> phiên nạp cả cài đặt của project. Hook và MCP server của project chạy mà không hỏi lại.</li>
+</ul>
+<p>Trạng thái tin cậy lưu trên máy bạn, không trong project. Thu hồi bất cứ lúc nào ở <strong>Cài đặt project → Tin cậy thư mục</strong>. Nội dung file trong project vẫn có thể chứa chỉ dẫn độc hại mà Claude đọc phải: hãy đọc kỹ thẻ quyền trước khi cho phép.</p>
+<h3 id="mot-phien-ghi-mot-luc">Một phiên ghi một lúc<a class="anchor" href="#mot-phien-ghi-mot-luc" aria-label="Một phiên ghi một lúc">#</a></h3>
+<p>Trong một project, chỉ một phiên được ghi file một lúc. Yêu cầu ghi của phiên khác chờ cho tới khi phiên kia xong lượt, và thẻ của nó nói đang chờ phiên nào. Việc chỉ đọc không phải chờ.</p>
+<h2 id="file-bi-mat">File bí mật<a class="anchor" href="#file-bi-mat" aria-label="File bí mật">#</a></h2>
+<p>Hook <code>privacy-block</code> của kit Engineer hỏi hoặc chặn trước khi agent đọc hay ghi file thường chứa bí mật như <code>.env</code> hay khoá <code>~/.ssh</code>. Bạn có thể cho phép một lệnh gọi ở hộp thoại xin quyền; khi không có ai trả lời được thì lệnh bị từ chối. Mẫu và khoá công khai không bị chặn.</p>
+<h2 id="du-lieu-khach-ai-allowed">Dữ liệu khách (<code>ai_allowed</code>)<a class="anchor" href="#du-lieu-khach-ai-allowed" aria-label="Dữ liệu khách (ai_allowed)">#</a></h2>
+<p>Với một cơ hội bán hàng có <code>ai_allowed: false</code>, luật an toàn chặn công cụ đọc và sửa file của Claude vào thư mục đó. Khoá này giữ cả khi ghi sai kiểu hay file thiếu hoặc cắt dở. Chỉ bạn đổi được <code>ai_allowed</code>.</p>
+<ul>
+<li>Tin nhắn nhắc tới một thư mục bị khoá bị từ chối trước khi tới Claude.</li>
+<li>Nếu một thư mục bị khoá sau khi phiên bắt đầu, phiên đang chạy dừng lại và tin tiếp theo trong phiên đó bị từ chối; mở phiên mới, vì phiên cũ có thể đã chứa nội dung của thư mục.</li>
+<li>Khi project có hồ sơ bị khoá, agent không được chạy lệnh shell trong phiên (lệnh như <code>cat</code> có thể đọc thư mục bị khoá). Phiên hiện thẻ báo điều này. Không luật hay chế độ nào gỡ được, kể cả <code>Bash(*)</code>. Bật AI lại cho hồ sơ đó rồi mở phiên mới nếu cần chạy lệnh.</li>
+</ul>
+<p>Xem <a href="presales.html">Kit presales-ai</a>.</p>
+<h2 id="hoan-tac">Hoàn tác<a class="anchor" href="#hoan-tac" aria-label="Hoàn tác">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Cách hoàn tác</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cài kit, đổi prefix, <code>apply</code>, <code>update</code></td>
+<td><code>heykit rollback</code>, hoặc <code>heykit recover &lt;id&gt;</code> về một snapshot</td>
+</tr>
+<tr>
+<td>Gỡ cài đặt</td>
+<td><code>heykit uninstall</code> trả file về đúng từng byte như trước khi cài</td>
+</tr>
+<tr>
+<td>Thay đổi dữ liệu HeyKit trong app (đề xuất đã duyệt, task, hồ sơ)</td>
+<td>Nút hoàn tác ở nhật ký hoạt động</td>
+</tr>
+<tr>
+<td>Đổi tên lệnh trong Cài đặt</td>
+<td>Nút <strong>Hoàn tác</strong> sau khi áp dụng</td>
+</tr>
+<tr>
+<td>Claude sửa file trong phiên</td>
+<td>git</td>
+</tr>
+<tr>
+<td>Luật quyền đã lưu</td>
+<td><strong>Gỡ</strong> ở <strong>Cài đặt project</strong></td>
+</tr>
+</tbody></table>
+<p><code>heykit backups list</code> liệt kê snapshot; HeyKit giữ 20 snapshot gần nhất (đổi bằng <code>backups.keep</code>). Nếu một lần cài bị ngắt giữa chừng, lệnh ghi kế tiếp tự khôi phục, và <code>heykit doctor</code> báo lỗi nếu chưa.</p>
+<p>Phần bạn tự viết trong <code>CLAUDE.md</code> và <code>settings.json</code> được giữ nguyên khi cài và khi gỡ.</p>
+<h2 id="du-lieu-nam-o-dau">Dữ liệu nằm ở đâu<a class="anchor" href="#du-lieu-nam-o-dau" aria-label="Dữ liệu nằm ở đâu">#</a></h2>
+<p>Trong <strong>thư mục project của bạn</strong>: plan, task, tài liệu và các file khác dưới dạng Markdown và YAML. HeyKit thêm thư mục <code>.heykit/</code> cho dữ liệu của nó.</p>
+<p>Trong <strong><code>~/.heykit</code></strong> trên máy bạn (trên Windows là <code>%USERPROFILE%\.heykit</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Mục</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>heykit.config.yaml</code></td>
+<td>Cấu hình chung: prefix, alias, nguồn kit</td>
+</tr>
+<tr>
+<td><code>state.json</code></td>
+<td>Những gì HeyKit đã cài</td>
+</tr>
+<tr>
+<td><code>backups/</code></td>
+<td>Snapshot để quay lại</td>
+</tr>
+<tr>
+<td><code>cache/</code></td>
+<td>Các kit đã tải</td>
+</tr>
+<tr>
+<td><code>logs/sessions/</code></td>
+<td>Nhật ký các phiên trong app</td>
+</tr>
+<tr>
+<td><code>logs/runs/</code></td>
+<td>Nhật ký các lượt chạy agent từ bản trước 0.3</td>
+</tr>
+<tr>
+<td><code>agent-policies.json</code></td>
+<td>Pack đã bật theo từng project, và quyền agent cũ từ bản 0.2 giữ làm bản sao lưu</td>
+</tr>
+<tr>
+<td><code>permission-migrations.json</code></td>
+<td>Project nào đã được chuyển quyền cũ sang Claude Code</td>
+</tr>
+<tr>
+<td><code>desktop.json</code></td>
+<td>Project gần đây, tuỳ chọn của app, thư mục đã tin cậy, trạng thái terminal</td>
+</tr>
+<tr>
+<td><code>bin/</code></td>
+<td>Chương trình <code>heykit</code> nếu cài bằng <code>install.sh</code> hoặc <code>install.ps1</code></td>
+</tr>
+</tbody></table>
+<p>Quyền của từng project nằm trong <code>&lt;project&gt;/.claude/settings.local.json</code>. Skill, agent, rule và hook của kit nằm ở thư mục của Claude Code (<code>~/.claude</code>).</p>
+<h2 id="nhung-gi-duoc-gui-di">Những gì được gửi đi<a class="anchor" href="#nhung-gi-duoc-gui-di" aria-label="Những gì được gửi đi">#</a></h2>
+<ul>
+<li>HeyKit không có máy chủ và không gửi dữ liệu sử dụng.</li>
+<li>Claude trao đổi với Anthropic qua chính <code>claude</code> bạn đã cài và đăng nhập, theo điều khoản của Claude. HeyKit không giữ API key.</li>
+<li>Dòng lệnh liên hệ GitHub, hoặc nguồn kit bạn chọn, để lấy kit và bản cập nhật. <code>heykit self-update</code> tải bản mới từ GitHub và kiểm checksum. Chỉ GitHub mới nhận thông tin đăng nhập của bạn nếu có; URL có tên đăng nhập hay mật khẩu bị từ chối và bị che khỏi mọi đầu ra.</li>
+<li>App hỏi GitHub về issue và pull request qua <code>gh</code> của bạn.</li>
+<li>Trang web này không có theo dõi, không dùng CDN hay font ngoài.</li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="desktop.html" rel="prev"><span>Trước</span><strong>Hướng dẫn app Desktop</strong></a>
+<a class="next" href="update.html" rel="next"><span>Tiếp</span><strong>Cập nhật và gỡ cài đặt</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#nguyen-tac">Nguyên tắc</a></li>
+<li class="l2"><a href="#claude-lam-duoc-gi-trong-app">Claude làm được gì trong app</a></li>
+<li class="l3"><a href="#luat-an-toan-cua-heykit">Luật an toàn của HeyKit</a></li>
+<li class="l3"><a href="#tin-cay-thu-muc">Tin cậy thư mục</a></li>
+<li class="l3"><a href="#mot-phien-ghi-mot-luc">Một phiên ghi một lúc</a></li>
+<li class="l2"><a href="#file-bi-mat">File bí mật</a></li>
+<li class="l2"><a href="#du-lieu-khach-ai-allowed">Dữ liệu khách (ai_allowed)</a></li>
+<li class="l2"><a href="#hoan-tac">Hoàn tác</a></li>
+<li class="l2"><a href="#du-lieu-nam-o-dau">Dữ liệu nằm ở đâu</a></li>
+<li class="l2"><a href="#nhung-gi-duoc-gui-di">Những gì được gửi đi</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

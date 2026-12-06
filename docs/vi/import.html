@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Kit Import · HeyKit</title>
+<meta name="description" content="Đưa một dự án từ công cụ khác vào HeyKit bằng một đề xuất bạn duyệt và hoàn tác được.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/import.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html" aria-current="page">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Kit Import</h1>
+<p>Kit Import đưa một thư mục dự án đang có vào cách sắp xếp của HeyKit, dù nó đến từ công cụ nào: bản xuất từ Jira, Azure DevOps, Trello, Notion hay Confluence, file WBS hoặc MS Project, một thư mục tài liệu Office và PDF, hay thiết lập của một công cụ AI khác. Cài bằng <code>heykit kit init import</code>; <code>heykit onboard</code> tự thêm kit này khi có sẵn. Kit cần HeyKit 0.2.0 trở lên. Tên lệnh dưới đây dùng prefix mặc định <code>hey</code>; <code>heykit skills list</code> in tên lệnh thật của bạn.</p>
+<h2 id="kit-lam-gi">Kit làm gì<a class="anchor" href="#kit-lam-gi" aria-label="Kit làm gì">#</a></h2>
+<ol>
+<li><strong>Quét.</strong> Liệt kê thư mục có gì: các nguồn nhận ra được và vì sao, thư mục code, file trùng, file bí mật, và các thư mục mà từng kit đang bật cần có.</li>
+<li><strong>Hỏi.</strong> Kể lại thấy gì và hỏi trước khi đọc tài liệu. Sau đó hỏi từng câu một, mỗi câu kèm đề xuất của nó, chỉ ở chỗ câu trả lời của bạn làm thay đổi kết quả: thư mục này của khách nào, bản nào trong hai bản là bản mới, plan cũ còn dùng không.</li>
+<li><strong>Đề xuất.</strong> Gửi một đề xuất duy nhất gồm tất cả: thư mục mới, file được chuyển hoặc chép, file văn bản mới, và các hồ sơ (task, cơ hội, yêu cầu) ghi rõ lấy từ file nào.</li>
+<li><strong>Bạn quyết.</strong> Chưa có gì thay đổi trước khi bạn duyệt. Duyệt xong vẫn hoàn tác được cả lần chuyển trong một bước.</li>
+</ol>
+<h2 id="trong-app-desktop">Trong app Desktop<a class="anchor" href="#trong-app-desktop" aria-label="Trong app Desktop">#</a></h2>
+<p>Mở thư mục và bật các pack nó cần ở <strong>Cài đặt project</strong>. Khi thư mục có file nhưng chưa có thư mục nào của các pack, tab <strong>Bảng</strong> hiện banner với nút <strong>Chuyển dự án này sang HeyKit</strong>, dẫn tới mục chuyển dự án trong <strong>Cài đặt project</strong>. Ở đó, tick ô cho phép Claude đọc tài liệu trong thư mục rồi bấm <strong>Bắt đầu chuyển</strong>. Một phiên mới mở ra: Claude quét thư mục và hỏi bạn từng câu ngay trong phiên. Đề xuất tới tab <strong>Chờ duyệt</strong> của project, kèm cây file trước và sau. Nút <strong>Hoàn tác lần chuyển này</strong> ở <strong>Cài đặt project</strong> hoặc trong nhật ký hoạt động hoàn tác lần chuyển gần nhất.</p>
+<h2 id="trong-claude-code">Trong Claude Code<a class="anchor" href="#trong-claude-code" aria-label="Trong Claude Code">#</a></h2>
+<pre><code class="language-text">/hey-import                # cả project
+/hey-import exports/jira   # một thư mục trong đó
+</code></pre>
+<h2 id="huong-dan-cho-agent-hey-rules">Hướng dẫn cho agent: <code>/hey-rules</code><a class="anchor" href="#huong-dan-cho-agent-hey-rules" aria-label="Hướng dẫn cho agent: /hey-rules">#</a></h2>
+<p>Kit import còn có <code>/hey-rules</code>, để bạn nhờ agent ghi lại điều nó phải luôn làm hay không được làm trong project. Quy tắc nằm ở <code>.claude/rules/heykit.md</code> và hiện ở mục <strong>Hướng dẫn cho agent</strong> của <a href="desktop.html#huong-dan-cho-agent">Cài đặt project</a>.</p>
+<pre><code class="language-text">/hey-rules                                   # xem danh sách
+/hey-rules thêm chạy bun test trước khi báo xong
+/hey-rules sửa 2 luôn trả lời bằng tiếng Việt
+/hey-rules bỏ 3                              # hỏi lại trước khi bỏ
+</code></pre>
+<p>Agent không ghi quy tắc nào gỡ luật an toàn của HeyKit, và không ghi bí mật vào file.</p>
+<h2 id="nhung-dieu-kit-khong-bao-gio-lam">Những điều kit không bao giờ làm<a class="anchor" href="#nhung-dieu-kit-khong-bao-gio-lam" aria-label="Những điều kit không bao giờ làm">#</a></h2>
+<ul>
+<li>Chỉ đọc và đề xuất: <code>/hey-import</code> không tự ghi, chuyển hay xoá file và không chạy lệnh; mọi thay đổi đi qua một đề xuất bạn duyệt.</li>
+<li>Code chỉ để tham khảo. Agent đọc README và manifest của repo để hiểu dự án, và không bao giờ di chuyển gì bên trong thư mục code hay repo git.</li>
+<li>Không ghi đè, không xoá. File trùng được giữ nguyên; agent nói bản nào nó cho là bản mới.</li>
+<li>File bí mật (khoá, thông tin đăng nhập, <code>.env</code>) không bao giờ bị đọc, trích dẫn hay di chuyển.</li>
+<li>Hồ sơ có <code>ai_allowed: false</code> vẫn đóng: tài liệu của nó không bị đọc và file của nó giữ nguyên chỗ.</li>
+<li>Trong thư mục đồng bộ (OneDrive, SharePoint, Google Drive, Dropbox, iCloud, Box), file được chép thay vì chuyển nên bản gốc vẫn còn.</li>
+<li>Ngày, người phụ trách, giá hay trạng thái chưa rõ thì để trống hoặc thành câu hỏi mở; agent không bịa ra.</li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="presales.html" rel="prev"><span>Trước</span><strong>Kit presales-ai</strong></a>
+<a class="next" href="desktop.html" rel="next"><span>Tiếp</span><strong>Hướng dẫn app Desktop</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#kit-lam-gi">Kit làm gì</a></li>
+<li class="l2"><a href="#trong-app-desktop">Trong app Desktop</a></li>
+<li class="l2"><a href="#trong-claude-code">Trong Claude Code</a></li>
+<li class="l2"><a href="#huong-dan-cho-agent-hey-rules">Hướng dẫn cho agent: /hey-rules</a></li>
+<li class="l2"><a href="#nhung-dieu-kit-khong-bao-gio-lam">Những điều kit không bao giờ làm</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

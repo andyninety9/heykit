@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Introduction · HeyKit</title>
+<meta name="description" content="What HeyKit is, what it consists of and who it is for.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/index.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html" aria-current="page">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Introduction</h1>
+<p>HeyKit is a working process for <a href="https://code.claude.com/docs" rel="noopener noreferrer">Claude Code</a>. It has two parts that you can use together or on their own:</p>
+<ul>
+<li><strong>The <code>heykit</code> command line</strong> installs <em>kits</em> (skills, agents, rules and hooks) into Claude Code. Afterwards you type slash commands such as <code>/hey-plan</code> inside Claude Code.</li>
+<li><strong>The Desktop app</strong> lets you talk with Claude in sessions inside your projects, answer what it asks and see the work on boards.</li>
+</ul>
+<p><figure><img src="../../images/session.webp" alt="A session in the Desktop app with a command card, a file edit card and next-step buttons" width="1800" height="1125" loading="lazy"><figcaption>A session in the Desktop app with a command card, a file edit card and next-step buttons</figcaption></figure></p>
+<h2 id="the-problem-it-solves">The problem it solves<a class="anchor" href="#the-problem-it-solves" aria-label="The problem it solves">#</a></h2>
+<p>Agents are fast, but working with them is often messy: vague requests give off-target results, work jumps from an idea to &quot;done&quot; with no evidence, and it is hard to tell which files an agent touched. HeyKit adds three things:</p>
+<ul>
+<li><strong>A process.</strong> Every command has rules about evidence, scope and when to stop and ask.</li>
+<li><strong>A place to approve.</strong> The project manager agent sends proposals; you see the reason, the evidence and each line it will write before you approve.</li>
+<li><strong>A way back.</strong> Every install is previewed and snapshotted, and every approved change can be undone.</li>
+</ul>
+<h2 id="the-parts-of-heykit">The parts of HeyKit<a class="anchor" href="#the-parts-of-heykit" aria-label="The parts of HeyKit">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>What it is</th>
+<th>Read next</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The <code>heykit</code> command line</td>
+<td>Installs and manages kits for Claude Code</td>
+<td><a href="cli.html">CLI reference</a></td>
+</tr>
+<tr>
+<td>Engineer kit</td>
+<td>12 commands for software work, 8 agents, 4 rules, 5 hooks</td>
+<td><a href="engineer.html">Engineer kit</a></td>
+</tr>
+<tr>
+<td>presales-ai kit</td>
+<td>6 commands for proposals and bids, 1 agent</td>
+<td><a href="presales.html">presales-ai kit</a></td>
+</tr>
+<tr>
+<td>Import kit</td>
+<td>Brings a project from another tool into HeyKit through one undoable proposal, 1 agent</td>
+<td><a href="import.html">Import kit</a></td>
+</tr>
+<tr>
+<td>Desktop app</td>
+<td>Chat sessions with Claude, permissions per project, boards, versioned documents, proposals to approve and terminal</td>
+<td><a href="desktop.html">Desktop app guide</a></td>
+</tr>
+</tbody></table>
+<h2 id="who-it-is-for">Who it is for<a class="anchor" href="#who-it-is-for" aria-label="Who it is for">#</a></h2>
+<ul>
+<li>Developers on Claude Code who want a repeatable path from idea to pull request.</li>
+<li>Tech leads and small teams who want agents to help but still see and approve what they change.</li>
+<li>Presales teams who write proposals from RFPs and need sourced requirements, frozen versions and numbers that agree.</li>
+</ul>
+<h2 id="good-to-know-first">Good to know first<a class="anchor" href="#good-to-know-first" aria-label="Good to know first">#</a></h2>
+<ul>
+<li>Never used Claude or a terminal? Start with <a href="beginner.html">New here? Set up from scratch</a>.</li>
+<li>HeyKit works with Claude Code only. Codex and Cursor are not supported yet.</li>
+<li>HeyKit has no server and needs no extra account or API key. The agents use the Claude Code you already have.</li>
+<li>Plans, tasks and documents stay Markdown and YAML files in your project.</li>
+</ul>
+<p>Next: <a href="install.html">Installation</a>, then the <a href="quickstart.html">Quick start</a>.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<span></span>
+<a class="next" href="beginner.html" rel="next"><span>Next</span><strong>New here? Set up from scratch</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#the-problem-it-solves">The problem it solves</a></li>
+<li class="l2"><a href="#the-parts-of-heykit">The parts of HeyKit</a></li>
+<li class="l2"><a href="#who-it-is-for">Who it is for</a></li>
+<li class="l2"><a href="#good-to-know-first">Good to know first</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

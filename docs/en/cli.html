@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>CLI reference · HeyKit</title>
+<meta name="description" content="Every heykit command, its main flags, exit codes and configuration.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/cli.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html" aria-current="page">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>CLI reference</h1>
+<p>The command line has two names: <code>heykit</code> and the short <code>hk</code>. Every command has <code>--help</code>.</p>
+<h2 id="global-flags">Global flags<a class="anchor" href="#global-flags" aria-label="Global flags">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--json</code></td>
+<td>Print the result as JSON on stdout. Never asks questions.</td>
+</tr>
+<tr>
+<td><code>-y</code>, <code>--yes</code></td>
+<td>Go ahead without asking. Preview with <code>--dry-run</code> first.</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td>Show what would change, write nothing.</td>
+</tr>
+<tr>
+<td><code>--cwd &lt;path&gt;</code></td>
+<td>Run as if started in another folder.</td>
+</tr>
+<tr>
+<td><code>-v</code>, <code>--verbose</code></td>
+<td>More detail on stderr.</td>
+</tr>
+<tr>
+<td><code>--no-color</code></td>
+<td>Plain output. Automatic when the output is not a terminal.</td>
+</tr>
+<tr>
+<td><code>-V</code>, <code>--version</code></td>
+<td>Print the CLI version.</td>
+</tr>
+</tbody></table>
+<p>Without a terminal (scripts, CI) or with <code>--json</code>, the commands that write into Claude Code require <code>--yes</code> or <code>--dry-run</code>, and exit with code 2 if both are missing. Those commands are <code>onboard</code>, <code>kit init</code>, <code>kit refresh</code>, <code>apply</code>, <code>update</code>, <code>rollback</code>, <code>recover</code>, <code>link</code>, <code>uninstall</code> and <code>self-update</code>.</p>
+<p><code>--force</code> exists on the writing commands (except <code>self-update</code>): it allows overwriting files that were edited by hand or are not managed by HeyKit. <code>--target &lt;runtime&gt;</code> picks the runtime; only <code>claude-code</code> exists (the default).</p>
+<h2 id="install-and-kits">Install and kits<a class="anchor" href="#install-and-kits" aria-label="Install and kits">#</a></h2>
+<h3 id="heykit-onboard"><code>heykit onboard</code><a class="anchor" href="#heykit-onboard" aria-label="heykit onboard">#</a></h3>
+<p>First run: choose the prefix, the kit source and the kits, preview, then install.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--prefix &lt;prefix&gt;</code></td>
+<td>Command prefix (<code>&quot;&quot;</code> for none)</td>
+</tr>
+<tr>
+<td><code>--source &lt;git-url|path&gt;</code></td>
+<td>Kit source</td>
+</tr>
+<tr>
+<td><code>--source-name &lt;name&gt;</code></td>
+<td>Name of the new source</td>
+</tr>
+<tr>
+<td><code>--kit &lt;kits&gt;</code></td>
+<td>Kits to install, comma separated</td>
+</tr>
+<tr>
+<td><code>--target &lt;runtime&gt;</code>, <code>--force</code></td>
+<td>As above</td>
+</tr>
+</tbody></table>
+<p>Without a terminal, <code>--source</code> is required when no source exists yet.</p>
+<h3 id="heykit-kit-init-kit"><code>heykit kit init &lt;kit&gt;</code><a class="anchor" href="#heykit-kit-init-kit" aria-label="heykit kit init &lt;kit&gt;">#</a></h3>
+<p>Install one kit into Claude Code.</p>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>--source &lt;name&gt;</code></td>
+<td>Kit source to use</td>
+</tr>
+<tr>
+<td><code>--channel stable|beta</code></td>
+<td>Release channel</td>
+</tr>
+<tr>
+<td><code>--include &lt;names&gt;</code></td>
+<td>Only these skills, or also these packs</td>
+</tr>
+<tr>
+<td><code>--exclude &lt;names&gt;</code></td>
+<td>Leave out these skills or packs</td>
+</tr>
+</tbody></table>
+<h3 id="heykit-kit-list-and-heykit-kit-refresh-kit"><code>heykit kit list</code> and <code>heykit kit refresh &lt;kit&gt;</code><a class="anchor" href="#heykit-kit-list-and-heykit-kit-refresh-kit" aria-label="heykit kit list and heykit kit refresh &lt;kit&gt;">#</a></h3>
+<p><code>kit list</code> shows the installed kits. <code>kit refresh</code> installs the current version of a kit again (with <code>--target</code>, <code>--force</code>).</p>
+<h3 id="heykit-source-add-git-url-path-and-heykit-source-list"><code>heykit source add &lt;git-url|path&gt;</code> and <code>heykit source list</code><a class="anchor" href="#heykit-source-add-git-url-path-and-heykit-source-list" aria-label="heykit source add &lt;git-url|path&gt; and heykit source list">#</a></h3>
+<p>Declare a kit source: a git repository or a folder. <code>source add</code> takes <code>--name</code>, <code>--ref &lt;tag&gt;</code> (default <code>latest</code>) and <code>--subdir &lt;path&gt;</code> (the folder holding the kits, default <code>kits</code>). It only edits the configuration file, so it does not ask for confirmation.</p>
+<h3 id="heykit-link-path"><code>heykit link &lt;path&gt;</code><a class="anchor" href="#heykit-link-path" aria-label="heykit link &lt;path&gt;">#</a></h3>
+<p>Install from a kit folder under development. After changing the kit, run <code>heykit apply</code>. It takes <code>--include</code>, <code>--exclude</code>, <code>--target</code> and <code>--force</code>. The <code>--watch</code> flag does not exist yet.</p>
+<h2 id="command-names-and-configuration">Command names and configuration<a class="anchor" href="#command-names-and-configuration" aria-label="Command names and configuration">#</a></h2>
+<h3 id="heykit-config-get-key-set-key-value-edit"><code>heykit config get &lt;key&gt;</code>, <code>set &lt;key&gt; &lt;value&gt;</code>, <code>edit</code><a class="anchor" href="#heykit-config-get-key-set-key-value-edit" aria-label="heykit config get &lt;key&gt;, set &lt;key&gt; &lt;value&gt;, edit">#</a></h3>
+<p>Read, change, or open the configuration in <code>$EDITOR</code>. The usual keys are <code>prefix</code> and <code>aliases.&lt;skill&gt;</code>. Add <code>--project</code> to use <code>&lt;project&gt;/.heykit/heykit.config.yaml</code> instead of the shared <code>~/.heykit/heykit.config.yaml</code>. After <code>config set</code>, run <code>heykit apply</code>.</p>
+<pre><code class="language-sh">heykit config set prefix x          # /hey-plan becomes /x-plan
+heykit config set aliases.plan p    # or just /p
+heykit apply
+</code></pre>
+<h3 id="heykit-apply"><code>heykit apply</code><a class="anchor" href="#heykit-apply" aria-label="heykit apply">#</a></h3>
+<p>Render every installed kit again with the current configuration. It previews and asks first.</p>
+<h3 id="heykit-skills-list"><code>heykit skills list</code><a class="anchor" href="#heykit-skills-list" aria-label="heykit skills list">#</a></h3>
+<p>Each skill, its command name and where that name comes from (default, prefix or alias).</p>
+<h2 id="update-and-recover">Update and recover<a class="anchor" href="#update-and-recover" aria-label="Update and recover">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>heykit update [--channel stable|beta]</code></td>
+<td>Install the newest version of every kit</td>
+</tr>
+<tr>
+<td><code>heykit rollback [--to &lt;version&gt;|--snapshot &lt;id&gt;]</code></td>
+<td>Undo the last change, or go back to a kit version or a snapshot</td>
+</tr>
+<tr>
+<td><code>heykit backups list</code></td>
+<td>Snapshots, newest first</td>
+</tr>
+<tr>
+<td><code>heykit backups show &lt;id&gt;</code></td>
+<td>Files in one snapshot</td>
+</tr>
+<tr>
+<td><code>heykit recover &lt;id&gt;</code></td>
+<td>Restore everything to the moment a snapshot was taken</td>
+</tr>
+<tr>
+<td><code>heykit uninstall [kit] [--all]</code></td>
+<td>Remove what HeyKit installed, keeping your files</td>
+</tr>
+<tr>
+<td><code>heykit self-update</code></td>
+<td>Replace the <code>heykit</code> program itself with the newest release</td>
+</tr>
+</tbody></table>
+<p>See <a href="update.html">Update and uninstall</a> for details.</p>
+<h2 id="checks">Checks<a class="anchor" href="#checks" aria-label="Checks">#</a></h2>
+<h3 id="heykit-doctor"><code>heykit doctor</code><a class="anchor" href="#heykit-doctor" aria-label="heykit doctor">#</a></h3>
+<p>Checks the installation: valid configuration, files present and unchanged, no clashing command names, hooks still pointing at a program that exists, and whether a newer kit exists. Add <code>--exit-on-fail</code> to exit with code 10 when a check fails.</p>
+<h3 id="heykit-version"><code>heykit version</code><a class="anchor" href="#heykit-version" aria-label="heykit version">#</a></h3>
+<p>The versions of the CLI, the core and the file formats.</p>
+<h2 id="exit-codes">Exit codes<a class="anchor" href="#exit-codes" aria-label="Exit codes">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>Success</td>
+</tr>
+<tr>
+<td>1</td>
+<td>General error</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Wrong syntax or arguments, or an invalid configuration</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Command name conflict</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The target file is not managed by HeyKit or was edited by hand (use <code>--force</code> if you are sure)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The kit source cannot be reached</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Invalid kit, or a wrong checksum</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>doctor --exit-on-fail</code> found a problem</td>
+</tr>
+</tbody></table>
+<h2 id="json-output">JSON output<a class="anchor" href="#json-output" aria-label="JSON output">#</a></h2>
+<p>With <code>--json</code>, each command prints one object with <code>ok</code>, <code>command</code>, <code>version</code>, <code>data</code>, <code>warnings</code> and <code>error</code>:</p>
+<pre><code class="language-json">{ &quot;ok&quot;: true, &quot;command&quot;: &quot;kit.init&quot;, &quot;version&quot;: &quot;0.1.0&quot;, &quot;data&quot;: {}, &quot;warnings&quot;: [], &quot;error&quot;: null }
+</code></pre>
+<p>On failure <code>ok</code> is <code>false</code> and <code>error</code> has a <code>code</code> and a <code>message</code>.</p>
+<h2 id="configuration">Configuration<a class="anchor" href="#configuration" aria-label="Configuration">#</a></h2>
+<p>The file <code>~/.heykit/heykit.config.yaml</code>:</p>
+<pre><code class="language-yaml">version: 1
+prefix: hey                 # lowercase letters and digits, up to 16; &quot;&quot; for none
+separator: &quot;-&quot;              # &quot;-&quot;, &quot;:&quot; or &quot;&quot;
+aliases:                    # skill -&gt; command name, ignores the prefix
+  plan: p
+skills:
+  disable: [deploy]
+backups: { keep: 20 }       # snapshots to keep
+</code></pre>
+<p>Precedence: defaults, then the shared configuration, then the project&#39;s, then command-line flags. HeyKit currently installs into the user folder of Claude Code, so renaming commands with a project configuration still applies to every project (the CLI says so). The <code>sources</code> of a project configuration are always ignored: a freshly cloned repository must not decide where kits are downloaded from.</p>
+<h2 id="other-programs">Other programs<a class="anchor" href="#other-programs" aria-label="Other programs">#</a></h2>
+<p>HeyKit starts <code>git</code>, <code>gh</code> and <code>claude</code> by full path found in <code>PATH</code>, without a shell.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="quickstart.html" rel="prev"><span>Previous</span><strong>Quick start</strong></a>
+<a class="next" href="engineer.html" rel="next"><span>Next</span><strong>Engineer kit</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#global-flags">Global flags</a></li>
+<li class="l2"><a href="#install-and-kits">Install and kits</a></li>
+<li class="l3"><a href="#heykit-onboard">heykit onboard</a></li>
+<li class="l3"><a href="#heykit-kit-init-kit">heykit kit init &lt;kit&gt;</a></li>
+<li class="l3"><a href="#heykit-kit-list-and-heykit-kit-refresh-kit">heykit kit list and heykit kit refresh &lt;kit&gt;</a></li>
+<li class="l3"><a href="#heykit-source-add-git-url-path-and-heykit-source-list">heykit source add &lt;git-url|path&gt; and heykit source list</a></li>
+<li class="l3"><a href="#heykit-link-path">heykit link &lt;path&gt;</a></li>
+<li class="l2"><a href="#command-names-and-configuration">Command names and configuration</a></li>
+<li class="l3"><a href="#heykit-config-get-key-set-key-value-edit">heykit config get &lt;key&gt;, set &lt;key&gt; &lt;value&gt;, edit</a></li>
+<li class="l3"><a href="#heykit-apply">heykit apply</a></li>
+<li class="l3"><a href="#heykit-skills-list">heykit skills list</a></li>
+<li class="l2"><a href="#update-and-recover">Update and recover</a></li>
+<li class="l2"><a href="#checks">Checks</a></li>
+<li class="l3"><a href="#heykit-doctor">heykit doctor</a></li>
+<li class="l3"><a href="#heykit-version">heykit version</a></li>
+<li class="l2"><a href="#exit-codes">Exit codes</a></li>
+<li class="l2"><a href="#json-output">JSON output</a></li>
+<li class="l2"><a href="#configuration">Configuration</a></li>
+<li class="l2"><a href="#other-programs">Other programs</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

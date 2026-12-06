@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Giới thiệu · HeyKit</title>
+<meta name="description" content="HeyKit là gì, gồm những phần nào và dùng cho ai.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/index.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html" aria-current="page">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Giới thiệu</h1>
+<p>HeyKit là một quy trình làm việc cho <a href="https://code.claude.com/docs" rel="noopener noreferrer">Claude Code</a>. Nó gồm hai phần dùng cùng nhau hoặc riêng lẻ:</p>
+<ul>
+<li><strong>Dòng lệnh <code>heykit</code></strong> cài các <em>kit</em> (skill, agent, rule và hook) vào Claude Code. Sau khi cài, bạn gõ các lệnh slash như <code>/hey-plan</code> ngay trong Claude Code.</li>
+<li><strong>App Desktop</strong> cho bạn trò chuyện với Claude theo từng phiên trong project, trả lời những gì nó hỏi và xem công việc trên bảng.</li>
+</ul>
+<p><figure><img src="../../images/session.webp" alt="Một phiên trong app Desktop với thẻ lệnh, thẻ sửa file và các nút bước tiếp theo" width="1800" height="1125" loading="lazy"><figcaption>Một phiên trong app Desktop với thẻ lệnh, thẻ sửa file và các nút bước tiếp theo</figcaption></figure></p>
+<h2 id="van-de-heykit-giai-quyet">Vấn đề HeyKit giải quyết<a class="anchor" href="#van-de-heykit-giai-quyet" aria-label="Vấn đề HeyKit giải quyết">#</a></h2>
+<p>Agent làm nhanh, nhưng làm việc cùng agent thường lộn xộn: yêu cầu mơ hồ nên kết quả lệch, việc nhảy từ ý tưởng sang &quot;xong&quot; mà không có bằng chứng, và khó biết agent đã đụng vào file nào. HeyKit thêm ba thứ:</p>
+<ul>
+<li><strong>Quy trình.</strong> Mỗi lệnh có quy tắc về bằng chứng, phạm vi và lúc nào phải dừng lại hỏi.</li>
+<li><strong>Chỗ để duyệt.</strong> Agent quản lý dự án gửi đề xuất; bạn xem lý do, bằng chứng và đúng từng dòng sẽ ghi rồi mới duyệt.</li>
+<li><strong>Đường lui.</strong> Mỗi lần cài có xem trước và snapshot, mỗi thay đổi đã duyệt hoàn tác được.</li>
+</ul>
+<h2 id="cac-phan-cua-heykit">Các phần của HeyKit<a class="anchor" href="#cac-phan-cua-heykit" aria-label="Các phần của HeyKit">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Là gì</th>
+<th>Xem tiếp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dòng lệnh <code>heykit</code></td>
+<td>Cài và quản lý kit cho Claude Code</td>
+<td><a href="cli.html">Tham chiếu CLI</a></td>
+</tr>
+<tr>
+<td>Kit Engineer</td>
+<td>12 lệnh cho việc làm phần mềm, 8 agent, 4 rule, 5 hook</td>
+<td><a href="engineer.html">Kit Engineer</a></td>
+</tr>
+<tr>
+<td>Kit presales-ai</td>
+<td>6 lệnh cho proposal và hồ sơ thầu, 1 agent</td>
+<td><a href="presales.html">Kit presales-ai</a></td>
+</tr>
+<tr>
+<td>Kit Import</td>
+<td>Đưa dự án từ công cụ khác vào HeyKit bằng một đề xuất hoàn tác được, 1 agent</td>
+<td><a href="import.html">Kit Import</a></td>
+</tr>
+<tr>
+<td>App Desktop</td>
+<td>Phiên chat với Claude, quyền theo từng project, board, tài liệu có version, đề xuất chờ duyệt và terminal</td>
+<td><a href="desktop.html">Hướng dẫn app Desktop</a></td>
+</tr>
+</tbody></table>
+<h2 id="danh-cho-ai">Dành cho ai<a class="anchor" href="#danh-cho-ai" aria-label="Dành cho ai">#</a></h2>
+<ul>
+<li>Lập trình viên dùng Claude Code muốn có lối đi lặp lại được từ ý tưởng tới pull request.</li>
+<li>Tech lead và nhóm nhỏ muốn agent giúp sức nhưng vẫn thấy và duyệt những gì chúng thay đổi.</li>
+<li>Nhóm presales viết proposal từ RFP, cần yêu cầu có nguồn, version đã chốt và số liệu khớp nhau.</li>
+</ul>
+<h2 id="dieu-can-biet-truoc">Điều cần biết trước<a class="anchor" href="#dieu-can-biet-truoc" aria-label="Điều cần biết trước">#</a></h2>
+<ul>
+<li>Chưa dùng Claude hay terminal bao giờ? Bắt đầu ở <a href="beginner.html">Dành cho người mới</a>.</li>
+<li>HeyKit hiện chỉ chạy với Claude Code. Codex và Cursor chưa được hỗ trợ.</li>
+<li>HeyKit không có máy chủ và không cần thêm tài khoản hay API key. Agent dùng chính Claude Code bạn đang có.</li>
+<li>Plan, task và tài liệu vẫn là file Markdown và YAML trong project của bạn.</li>
+</ul>
+<p>Bước tiếp theo: <a href="install.html">Cài đặt</a>, rồi <a href="quickstart.html">Bắt đầu nhanh</a>.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<span></span>
+<a class="next" href="beginner.html" rel="next"><span>Tiếp</span><strong>Dành cho người mới: chuẩn bị từ đầu</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#van-de-heykit-giai-quyet">Vấn đề HeyKit giải quyết</a></li>
+<li class="l2"><a href="#cac-phan-cua-heykit">Các phần của HeyKit</a></li>
+<li class="l2"><a href="#danh-cho-ai">Dành cho ai</a></li>
+<li class="l2"><a href="#dieu-can-biet-truoc">Điều cần biết trước</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

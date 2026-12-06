@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Cập nhật và gỡ cài đặt · HeyKit</title>
+<meta name="description" content="Cập nhật dòng lệnh, kit và app Desktop, quay lại bản cũ và gỡ HeyKit sạch.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/update.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html" aria-current="page">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Cập nhật và gỡ cài đặt</h1>
+<h2 id="cap-nhat">Cập nhật<a class="anchor" href="#cap-nhat" aria-label="Cập nhật">#</a></h2>
+<h3 id="dong-lenh">Dòng lệnh<a class="anchor" href="#dong-lenh" aria-label="Dòng lệnh">#</a></h3>
+<ul>
+<li><strong>Cài bằng npm:</strong> <code>npm install -g heykit@latest</code>.</li>
+<li><strong>Cài bằng <code>install.sh</code> hoặc <code>install.ps1</code>:</strong> <code>heykit self-update</code>. Lệnh tải bản mới nhất từ GitHub, kiểm checksum, chạy thử bản mới rồi mới thay. Nếu <code>heykit</code> được cài bằng npm, <code>self-update</code> không thay file mà chỉ in lệnh npm ở trên.</li>
+</ul>
+<p><code>heykit self-update</code> cũng trỏ lại các hook đã cài về đường dẫn chương trình đang dùng.</p>
+<blockquote>
+<p><strong>Đang dùng 0.1.0?</strong> Bản 0.1.0 tìm bản cập nhật ở một repository cũ không còn phát hành, nên <code>heykit self-update</code> không thấy bản mới. Hãy cài lại một lần bằng npm hoặc bằng lệnh <code>curl</code> / <code>irm</code> ở <a href="install.html">Cài đặt</a>. Từ đó trở đi cập nhật hoạt động bình thường.</p>
+</blockquote>
+<h3 id="kit">Kit<a class="anchor" href="#kit" aria-label="Kit">#</a></h3>
+<pre><code class="language-sh">heykit update
+</code></pre>
+<p>Cài bản mới nhất của mọi kit, có xem trước và hỏi xác nhận. Thêm <code>--channel beta</code> để nhận cả bản thử nghiệm. <code>heykit update</code> không bao giờ hạ phiên bản. Muốn chỉ xem: <code>--dry-run</code>. <code>heykit doctor</code> cho biết khi có kit mới.</p>
+<h3 id="app-desktop">App Desktop<a class="anchor" href="#app-desktop" aria-label="App Desktop">#</a></h3>
+<p>Từ bản 0.2.1, mở <strong>Cài đặt → Cập nhật &amp; Kit</strong> và bấm <strong>Kiểm tra cập nhật</strong>. Nếu có bản mới, <strong>Tải bản …</strong> tải bộ cài cho máy bạn vào thư mục Downloads, kiểm SHA256 rồi mở nó; thoát app rồi cài đè lên bản cũ. Cùng mục đó cập nhật dòng lệnh và các kit. Với bản 0.2.0 trở về trước, tải bản mới từ <a href="../../#download">trang chủ</a> hoặc <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">trang phát hành</a> và cài đè lên bản cũ. Dữ liệu của bạn nằm trong project và <code>~/.heykit</code>, nên không bị mất. Bản mới chưa ký, nên lần mở đầu cần thêm bước như đã nêu ở <a href="install.html">Cài đặt</a>.</p>
+<h2 id="quay-lai">Quay lại<a class="anchor" href="#quay-lai" aria-label="Quay lại">#</a></h2>
+<ul>
+<li><code>heykit rollback</code> hoàn tác lần thay đổi cuối. Chạy lại lệnh sẽ lùi thêm một bước.</li>
+<li><code>heykit rollback --to 0.1.0</code> quay về lần gần nhất kit ở phiên bản đó.</li>
+<li><code>heykit backups list</code> rồi <code>heykit recover &lt;id&gt;</code> quay đúng về một snapshot.</li>
+</ul>
+<p>Rollback trả các file đã cài về như trước nhưng không đổi cấu hình. Nếu bạn rollback sau khi đổi prefix, hãy đặt lại prefix cũ trước lần <code>heykit apply</code> kế tiếp; <code>heykit doctor</code> sẽ nhắc.</p>
+<h2 id="go-cai-dat">Gỡ cài đặt<a class="anchor" href="#go-cai-dat" aria-label="Gỡ cài đặt">#</a></h2>
+<ol>
+<li><p><strong>Gỡ kit khỏi Claude Code.</strong></p>
+<pre><code class="language-sh">heykit uninstall --all        # mọi kit
+heykit uninstall engineer     # hoặc một kit
+</code></pre>
+<p>Lệnh xem trước, hỏi xác nhận, và trả mọi file đã cài về đúng như trước khi cài. File của bạn, và phần bạn tự viết trong <code>CLAUDE.md</code> và <code>settings.json</code>, được giữ lại.</p>
+</li>
+<li><p><strong>Gỡ chương trình <code>heykit</code>.</strong></p>
+<ul>
+<li>Cài bằng npm: <code>npm uninstall -g heykit</code>.</li>
+<li>Cài bằng <code>install.sh</code> hoặc <code>install.ps1</code>: xoá file <code>heykit</code> trong <code>~/.heykit/bin</code> (trên Windows <code>%USERPROFILE%\.heykit\bin</code>) và bỏ thư mục đó khỏi <code>PATH</code> nếu bạn đã thêm.</li>
+</ul>
+</li>
+<li><p><strong>Gỡ app Desktop.</strong> Trên macOS kéo HeyKit ra khỏi Applications. Trên Windows gỡ HeyKit trong Settings → Apps.</p>
+</li>
+<li><p><strong>Xoá dữ liệu còn lại (không bắt buộc).</strong> Thư mục <code>~/.heykit</code> giữ cấu hình, snapshot và nhật ký lượt chạy. Xoá nó khi bạn chắc chắn không cần quay lại. Thư mục <code>.heykit/</code> trong project của bạn giữ dữ liệu như task ngoài plan; HeyKit không tự xoá nó.</p>
+</li>
+</ol>
+<p>Cập nhật hay gỡ HeyKit không đụng tới <code>.claude/settings.local.json</code> trong từng project. File này thuộc về Claude Code, và <code>claude</code> trong terminal vẫn tiếp tục dùng nó.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="safety.html" rel="prev"><span>Trước</span><strong>An toàn và quyền riêng tư</strong></a>
+<a class="next" href="faq.html" rel="next"><span>Tiếp</span><strong>Xử lý sự cố và hỏi đáp</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#cap-nhat">Cập nhật</a></li>
+<li class="l3"><a href="#dong-lenh">Dòng lệnh</a></li>
+<li class="l3"><a href="#kit">Kit</a></li>
+<li class="l3"><a href="#app-desktop">App Desktop</a></li>
+<li class="l2"><a href="#quay-lai">Quay lại</a></li>
+<li class="l2"><a href="#go-cai-dat">Gỡ cài đặt</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

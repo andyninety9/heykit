@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Cài đặt · HeyKit</title>
+<meta name="description" content="Cài dòng lệnh heykit bằng npm hoặc một dòng lệnh, và tải app Desktop cho macOS và Windows.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/install.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html" aria-current="page">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Cài đặt</h1>
+<h2 id="yeu-cau">Yêu cầu<a class="anchor" href="#yeu-cau" aria-label="Yêu cầu">#</a></h2>
+<ul>
+<li><strong><a href="https://code.claude.com/docs/en/setup" rel="noopener noreferrer">Claude Code</a></strong>, đã cài và đăng nhập. HeyKit dùng chính Claude Code của bạn.</li>
+<li><strong>git</strong>.</li>
+<li>Với cách cài bằng npm: Node.js 18 trở lên.</li>
+<li>Dòng lệnh chạy trên macOS (chip Apple và Intel), Linux x64 và Windows x64. App Desktop có cho macOS và Windows 10 và 11 (x64).</li>
+</ul>
+<h2 id="cai-dong-lenh">Cài dòng lệnh<a class="anchor" href="#cai-dong-lenh" aria-label="Cài dòng lệnh">#</a></h2>
+<h3 id="bang-npm">Bằng npm<a class="anchor" href="#bang-npm" aria-label="Bằng npm">#</a></h3>
+<pre><code class="language-sh">npm install -g heykit
+</code></pre>
+<p>Gói cung cấp hai tên lệnh: <code>heykit</code> và bản ngắn <code>hk</code>.</p>
+<h3 id="khong-dung-npm">Không dùng npm<a class="anchor" href="#khong-dung-npm" aria-label="Không dùng npm">#</a></h3>
+<p>macOS và Linux x64:</p>
+<pre><code class="language-sh">curl -fsSL https://andyninety9.github.io/heykit/install.sh | sh
+</code></pre>
+<p>Windows (PowerShell):</p>
+<pre><code class="language-powershell">irm https://andyninety9.github.io/heykit/install.ps1 | iex
+</code></pre>
+<p>Trình cài đặt chép <code>heykit</code> vào <code>~/.heykit/bin</code> (đổi bằng biến <code>HEYKIT_BIN_DIR</code>). Trên Windows nó tự thêm thư mục đó vào PATH của người dùng (mở terminal mới); trên macOS và Linux nó nhắc bạn thêm vào <code>PATH</code> nếu chưa có. Muốn một phiên bản cụ thể, đặt <code>HEYKIT_VERSION</code>, ví dụ <code>HEYKIT_VERSION=0.1.0</code>.</p>
+<p>Kiểm tra:</p>
+<pre><code class="language-sh">heykit version
+</code></pre>
+<p>Sau đó chạy <code>heykit onboard</code> để chọn prefix và kit. Xem <a href="quickstart.html">Bắt đầu nhanh</a>.</p>
+<h2 id="cai-app-desktop">Cài app Desktop<a class="anchor" href="#cai-app-desktop" aria-label="Cài app Desktop">#</a></h2>
+<p>Tải bản cho máy của bạn ở <a href="../../#download">mục Tải về trên trang chủ</a>. Mỗi file có SHA-256 để đối chiếu, và mọi file cũng nằm ở <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">trang phát hành</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Máy</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>macOS, chip Apple</td>
+<td><code>HeyKit-&lt;phiên bản&gt;-mac-arm64.dmg</code></td>
+</tr>
+<tr>
+<td>macOS, chip Intel</td>
+<td><code>HeyKit-&lt;phiên bản&gt;-mac-x64.dmg</code></td>
+</tr>
+<tr>
+<td>Windows 10 và 11, x64</td>
+<td><code>HeyKit-&lt;phiên bản&gt;-win-x64.exe</code></td>
+</tr>
+</tbody></table>
+<p>Đối chiếu SHA-256: <code>shasum -a 256 &lt;file&gt;</code> trên macOS, <code>Get-FileHash &lt;file&gt;</code> trong PowerShell.</p>
+<p>Các tính năng agent của app cần Claude Code đã đăng nhập, và dòng lệnh <code>heykit</code> với kit đã cài (<code>heykit onboard</code>).</p>
+<h3 id="lan-mo-dau-tren-macos">Lần mở đầu trên macOS<a class="anchor" href="#lan-mo-dau-tren-macos" aria-label="Lần mở đầu trên macOS">#</a></h3>
+<p>Bản này chưa được Apple notarize. Mở file <code>.dmg</code> và kéo HeyKit vào Applications. Mở HeyKit một lần; macOS sẽ chặn. Sau đó vào System Settings → Privacy &amp; Security, cuộn xuống và bấm <strong>Open Anyway</strong>.</p>
+<p>Nếu macOS báo app bị hỏng, chạy một lần:</p>
+<pre><code class="language-sh">xattr -dr com.apple.quarantine /Applications/HeyKit.app
+</code></pre>
+<h3 id="lan-mo-dau-tren-windows">Lần mở đầu trên Windows<a class="anchor" href="#lan-mo-dau-tren-windows" aria-label="Lần mở đầu trên Windows">#</a></h3>
+<p>Bản này chưa được ký. Khi SmartScreen hiện &quot;Windows protected your PC&quot;, bấm <strong>More info</strong> rồi <strong>Run anyway</strong>.</p>
+<h2 id="buoc-tiep-theo">Bước tiếp theo<a class="anchor" href="#buoc-tiep-theo" aria-label="Bước tiếp theo">#</a></h2>
+<p><a href="quickstart.html">Bắt đầu nhanh</a>: chạy <code>heykit onboard</code> và lệnh đầu tiên.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="beginner.html" rel="prev"><span>Trước</span><strong>Dành cho người mới: chuẩn bị từ đầu</strong></a>
+<a class="next" href="quickstart.html" rel="next"><span>Tiếp</span><strong>Bắt đầu nhanh</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#yeu-cau">Yêu cầu</a></li>
+<li class="l2"><a href="#cai-dong-lenh">Cài dòng lệnh</a></li>
+<li class="l3"><a href="#bang-npm">Bằng npm</a></li>
+<li class="l3"><a href="#khong-dung-npm">Không dùng npm</a></li>
+<li class="l2"><a href="#cai-app-desktop">Cài app Desktop</a></li>
+<li class="l3"><a href="#lan-mo-dau-tren-macos">Lần mở đầu trên macOS</a></li>
+<li class="l3"><a href="#lan-mo-dau-tren-windows">Lần mở đầu trên Windows</a></li>
+<li class="l2"><a href="#buoc-tiep-theo">Bước tiếp theo</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

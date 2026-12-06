@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="vi" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Kit presales-ai · HeyKit</title>
+<meta name="description" content="6 lệnh cho proposal và hồ sơ thầu, cấu trúc thư mục khách hàng, yêu cầu, version đã chốt và ai_allowed.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-vi.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Bỏ qua tới nội dung</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Tài liệu</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Trang chủ</a>
+<a href="../en/presales.html" lang="en" hreflang="en" data-set="en">English</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Tìm trong tài liệu</label>
+<input id="doc-search" type="search" placeholder="Tìm theo tên trang hoặc đề mục (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="Không thấy kết quả."></ul>
+</div>
+<nav aria-label="Mục lục tài liệu"><ol>
+<li><a href="index.html">Giới thiệu</a></li>
+<li><a href="beginner.html">Dành cho người mới: chuẩn bị từ đầu</a></li>
+<li><a href="install.html">Cài đặt</a></li>
+<li><a href="quickstart.html">Bắt đầu nhanh</a></li>
+<li><a href="cli.html">Tham chiếu CLI</a></li>
+<li><a href="engineer.html">Kit Engineer</a></li>
+<li><a href="presales.html" aria-current="page">Kit presales-ai</a></li>
+<li><a href="import.html">Kit Import</a></li>
+<li><a href="desktop.html">Hướng dẫn app Desktop</a></li>
+<li><a href="safety.html">An toàn và quyền riêng tư</a></li>
+<li><a href="update.html">Cập nhật và gỡ cài đặt</a></li>
+<li><a href="faq.html">Xử lý sự cố và hỏi đáp</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Kit presales-ai</h1>
+<p>Kit presales-ai hỗ trợ làm proposal: từ RFP tới một bản proposal nhất quán và có version. Cài bằng <code>heykit kit init presales-ai</code>, hoặc chọn nó trong <code>heykit onboard</code> (có thể cài cùng kit Engineer). Tên lệnh dưới đây dùng prefix mặc định <code>hey</code>, ví dụ <code>/hey-intake</code>; <code>heykit skills list</code> in tên lệnh thật của bạn.</p>
+<h2 id="cau-truc-thu-muc">Cấu trúc thư mục<a class="anchor" href="#cau-truc-thu-muc" aria-label="Cấu trúc thư mục">#</a></h2>
+<p>Mỗi cơ hội bán hàng là một thư mục project: <code>customers/&lt;khách&gt;/&lt;cơ-hội&gt;/</code>.</p>
+<pre><code class="language-text">customers/&lt;khách&gt;/customer.yaml                     # tên, ngành, ghi chú
+customers/&lt;khách&gt;/&lt;cơ-hội&gt;/opportunity.yaml         # name, customer, stage, value, due, contact, ai_allowed
+customers/&lt;khách&gt;/&lt;cơ-hội&gt;/requirements.yaml        # id, text, source, mandatory, met_in
+customers/&lt;khách&gt;/&lt;cơ-hội&gt;/meetings/&lt;ngày&gt;-&lt;slug&gt;.md
+customers/&lt;khách&gt;/&lt;cơ-hội&gt;/artifacts/&lt;loại&gt;/&lt;tên&gt;/  # current.&lt;đuôi&gt;, meta.yaml, versions/vX.Y.&lt;đuôi&gt;
+</code></pre>
+<p>Giai đoạn (<code>stage</code>) của cơ hội là một trong: <code>lead</code>, <code>discovery</code>, <code>solutioning</code>, <code>proposal</code>, <code>negotiation</code>, <code>won</code>, <code>lost</code>. Agent không tự đổi giai đoạn, không tự cho là thắng hay thua: giai đoạn do bạn đặt.</p>
+<h2 id="luong-lam-viec-thuong-gap">Luồng làm việc thường gặp<a class="anchor" href="#luong-lam-viec-thuong-gap" aria-label="Luồng làm việc thường gặp">#</a></h2>
+<pre><code class="language-text">/hey-recap  →  /hey-intake  →  /hey-solution  →  /hey-estimate  →  /hey-draft  →  /hey-consistency
+</code></pre>
+<p>Tham số đầu tiên của mọi lệnh là <code>&lt;khách&gt;/&lt;cơ-hội&gt;</code>.</p>
+<h2 id="cac-lenh">Các lệnh<a class="anchor" href="#cac-lenh" aria-label="Các lệnh">#</a></h2>
+<h3 id="hey-intake"><code>/hey-intake</code><a class="anchor" href="#hey-intake" aria-label="/hey-intake">#</a></h3>
+<p>Đọc một RFP, brief hoặc biên bản họp và tạo danh sách yêu cầu có đánh số, có nguồn trong <code>requirements.yaml</code>, kèm câu hỏi mở cho mọi chỗ chưa rõ.</p>
+<ul>
+<li><strong>Dùng khi:</strong> có tài liệu của khách mới về và cần rút yêu cầu trước khi thiết kế giải pháp.</li>
+<li><strong>Cú pháp:</strong> <code>/hey-intake &lt;khách&gt;/&lt;cơ-hội&gt; [đường dẫn tài liệu]</code></li>
+<li><strong>Ví dụ:</strong> <code>/hey-intake acme/portal-moi rfp/acme-rfp.pdf</code></li>
+</ul>
+<h3 id="hey-solution"><code>/hey-solution</code><a class="anchor" href="#hey-solution" aria-label="/hey-solution">#</a></h3>
+<p>Thiết kế kiến trúc giải pháp từ danh sách yêu cầu: các thành phần, quyết định chính, giả định rõ ràng và rủi ro, lưu thành một tài liệu kiến trúc sửa được.</p>
+<ul>
+<li><strong>Dùng khi:</strong> sau <code>intake</code>, khi khách cần một kiến trúc hay cách tiếp cận đề xuất.</li>
+<li><strong>Cú pháp:</strong> <code>/hey-solution &lt;khách&gt;/&lt;cơ-hội&gt; [--name &lt;tên-tài-liệu&gt;]</code></li>
+<li><strong>Ví dụ:</strong> <code>/hey-solution acme/portal-moi</code></li>
+</ul>
+<h3 id="hey-estimate"><code>/hey-estimate</code><a class="anchor" href="#hey-estimate" aria-label="/hey-estimate">#</a></h3>
+<p>Lập ước lượng công sức và chi phí từ yêu cầu và kiến trúc: bảng phân rã công việc với khoảng giá trị, giả định và phần loại trừ, sẵn sàng dán vào proposal.</p>
+<ul>
+<li><strong>Dùng khi:</strong> sau <code>solution</code>, khi proposal cần công sức, quy mô nhóm, tiến độ hoặc giá.</li>
+<li><strong>Cú pháp:</strong> <code>/hey-estimate &lt;khách&gt;/&lt;cơ-hội&gt; [--name &lt;tên-tài-liệu&gt;]</code></li>
+<li><strong>Ví dụ:</strong> <code>/hey-estimate acme/portal-moi</code></li>
+</ul>
+<h3 id="hey-draft"><code>/hey-draft</code><a class="anchor" href="#hey-draft" aria-label="/hey-draft">#</a></h3>
+<p>Viết hoặc cập nhật proposal hay SOW từ yêu cầu, kiến trúc và ước lượng, và ghi vào <code>requirements.yaml</code> yêu cầu nào được đáp ứng ở đâu (<code>met_in</code>). Không bao giờ chốt hay gửi.</p>
+<ul>
+<li><strong>Dùng khi:</strong> đã có giải pháp và ước lượng, cần một proposal hay SOW gửi khách.</li>
+<li><strong>Cú pháp:</strong> <code>/hey-draft &lt;khách&gt;/&lt;cơ-hội&gt; [proposal|sow] [--name &lt;tên-tài-liệu&gt;]</code></li>
+<li><strong>Ví dụ:</strong> <code>/hey-draft acme/portal-moi proposal</code></li>
+</ul>
+<h3 id="hey-consistency"><code>/hey-consistency</code><a class="anchor" href="#hey-consistency" aria-label="/hey-consistency">#</a></h3>
+<p>So hai version của một tài liệu và kiểm tra mọi yêu cầu đã được đáp ứng, cùng phạm vi, con số và ngày tháng khớp nhau giữa proposal, ước lượng, kiến trúc và SOW. Chỉ báo cáo, không sửa gì.</p>
+<ul>
+<li><strong>Dùng khi:</strong> trước khi chốt hoặc gửi một version, và sau mọi chỉnh sửa lớn.</li>
+<li><strong>Cú pháp:</strong> <code>/hey-consistency &lt;khách&gt;/&lt;cơ-hội&gt; [&lt;loại&gt;/&lt;tên&gt;] [--from vX.Y] [--to vX.Y|current]</code></li>
+<li><strong>Ví dụ:</strong> <code>/hey-consistency acme/portal-moi proposal/main --from v0.1 --to current</code></li>
+</ul>
+<h3 id="hey-recap"><code>/hey-recap</code><a class="anchor" href="#hey-recap" aria-label="/hey-recap">#</a></h3>
+<p>Biến ghi chú hoặc bản ghi cuộc họp thành một bản ghi có cấu trúc: quyết định, yêu cầu mới của khách, câu hỏi mở và danh sách việc có người phụ trách. Lưu ở <code>meetings/&lt;ngày&gt;-&lt;slug&gt;.md</code>.</p>
+<ul>
+<li><strong>Dùng khi:</strong> sau một cuộc họp với khách hay nội bộ, khi đã có ghi chú thô hoặc transcript.</li>
+<li><strong>Cú pháp:</strong> <code>/hey-recap &lt;khách&gt;/&lt;cơ-hội&gt; [đường dẫn ghi chú | văn bản dán vào] [--date YYYY-MM-DD]</code></li>
+<li><strong>Ví dụ:</strong> <code>/hey-recap acme/portal-moi notes/2026-12-05.txt --date 2026-12-05</code></li>
+</ul>
+<h2 id="yeu-cau">Yêu cầu<a class="anchor" href="#yeu-cau" aria-label="Yêu cầu">#</a></h2>
+<p>Mỗi yêu cầu trong <code>requirements.yaml</code> có <code>id</code> (<code>R-01</code>, <code>R-02</code>…), <code>text</code>, <code>source</code> (tài liệu và trang hay mục), <code>mandatory</code> và <code>met_in</code> (các phần của tài liệu đáp ứng nó). Quy tắc của kit:</p>
+<ul>
+<li>Mọi yêu cầu phải có nguồn. Chỗ chưa rõ ghi thành câu hỏi mở, không đoán.</li>
+<li>Id ổn định: giữ id cũ, thêm id mới ở cuối, không bao giờ đánh số lại.</li>
+<li>Con số trong ước lượng và proposal truy được về một giả định hay một nguồn.</li>
+</ul>
+<p>Trong app Desktop, mục <strong>Ma trận yêu cầu</strong> hiện yêu cầu nào đã có chỗ đáp ứng và yêu cầu nào chưa.</p>
+<h2 id="chot-version">Chốt version<a class="anchor" href="#chot-version" aria-label="Chốt version">#</a></h2>
+<p>Mỗi tài liệu nằm ở <code>artifacts/&lt;loại&gt;/&lt;tên&gt;/</code>: <code>current.*</code> là bản đang sửa, <code>versions/vX.Y.*</code> là các bản đã chốt.</p>
+<ul>
+<li><strong>Bản đã chốt không bao giờ bị sửa, ghi đè hay xoá.</strong> Agent chỉ làm việc trên <code>current.*</code>.</li>
+<li><strong>Chốt một version, và đánh dấu &quot;Đã gửi&quot; hay &quot;Đã ký&quot;, là việc của bạn</strong> trong app Desktop. Agent không làm hai việc đó và không bao giờ ghi &quot;đã gửi&quot; ở đâu cả.</li>
+<li>Khi chốt, HeyKit sao chép <code>current.*</code> thành <code>versions/vX.Y.*</code> và lưu SHA-256. Về sau, nếu một bản đã chốt bị sửa hay mất, app báo một cảnh báo cho project.</li>
+<li>Trạng thái của version: Nháp, Review nội bộ, Đã gửi, Đã ký.</li>
+</ul>
+<p>So sánh hai version theo từng đoạn hiện cho các file văn bản (Markdown, YAML, JSON, CSV, HTML, txt). File <code>.docx</code> chốt được nhưng chưa so sánh được.</p>
+<h2 id="ai-allowed-du-lieu-khach-duoc-bao-ve">ai_allowed: dữ liệu khách được bảo vệ<a class="anchor" href="#ai-allowed-du-lieu-khach-duoc-bao-ve" aria-label="ai_allowed: dữ liệu khách được bảo vệ">#</a></h2>
+<p>Mỗi <code>opportunity.yaml</code> có khoá <code>ai_allowed</code>. Nếu nó là <code>false</code> (hoặc ghi sai kiểu), tài liệu của cơ hội đó <strong>đóng với agent</strong>: agent không đọc, tóm tắt hay trích dẫn nó, và nói rằng cơ hội đang đóng với AI rồi dừng. App Desktop cũng chặn: công cụ file của agent không vào được thư mục đó, và chỉ bạn đổi được <code>ai_allowed</code>. Xem <a href="safety.html">An toàn và quyền riêng tư</a>.</p>
+<h2 id="agent-va-rule">Agent và rule<a class="anchor" href="#agent-va-rule" aria-label="Agent và rule">#</a></h2>
+<p>Kit cài agent <code>presales-pm</code> (theo dõi hạn nộp, tài liệu chưa chốt và yêu cầu chưa đáp ứng, rồi đề xuất việc cần làm; không bao giờ đánh dấu một version là đã gửi) và rule <code>presales</code> với các quy tắc trên. Thêm vài quy tắc nữa: viết bằng ngôn ngữ trong tài liệu của khách trừ khi bạn yêu cầu khác, và giữ phần chỉ dành cho nội bộ ra khỏi file gửi khách.</p>
+
+</article>
+<nav class="pager" aria-label="Tài liệu">
+<a class="prev" href="engineer.html" rel="prev"><span>Trước</span><strong>Kit Engineer</strong></a>
+<a class="next" href="import.html" rel="next"><span>Tiếp</span><strong>Kit Import</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="Trên trang này">
+<strong>Trên trang này</strong>
+<ul>
+<li class="l2"><a href="#cau-truc-thu-muc">Cấu trúc thư mục</a></li>
+<li class="l2"><a href="#luong-lam-viec-thuong-gap">Luồng làm việc thường gặp</a></li>
+<li class="l2"><a href="#cac-lenh">Các lệnh</a></li>
+<li class="l3"><a href="#hey-intake">/hey-intake</a></li>
+<li class="l3"><a href="#hey-solution">/hey-solution</a></li>
+<li class="l3"><a href="#hey-estimate">/hey-estimate</a></li>
+<li class="l3"><a href="#hey-draft">/hey-draft</a></li>
+<li class="l3"><a href="#hey-consistency">/hey-consistency</a></li>
+<li class="l3"><a href="#hey-recap">/hey-recap</a></li>
+<li class="l2"><a href="#yeu-cau">Yêu cầu</a></li>
+<li class="l2"><a href="#chot-version">Chốt version</a></li>
+<li class="l2"><a href="#ai-allowed-du-lieu-khach-duoc-bao-ve">ai_allowed: dữ liệu khách được bảo vệ</a></li>
+<li class="l2"><a href="#agent-va-rule">Agent và rule</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit theo giấy phép MIT.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Báo lỗi</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Bản phát hành</a></footer>
+</body>
+</html>

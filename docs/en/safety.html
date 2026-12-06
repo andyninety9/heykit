@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Safety and privacy · HeyKit</title>
+<meta name="description" content="Claude's permissions per project, HeyKit safety rules, folder trust, how to undo, where data lives and what is sent where.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/safety.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html">Desktop app guide</a></li>
+<li><a href="safety.html" aria-current="page">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Safety and privacy</h1>
+<h2 id="principles">Principles<a class="anchor" href="#principles" aria-label="Principles">#</a></h2>
+<ul>
+<li>Permissions are <strong>Claude Code&#39;s own</strong>, per project. You decide each action on a permission card, or set a rule once.</li>
+<li>The project manager agents <strong>propose</strong>, you <strong>approve</strong>.</li>
+<li>Every change at install time is <strong>previewed</strong> and <strong>snapshotted</strong>.</li>
+<li>Your data is <strong>plain files</strong> on your machine. HeyKit has no server.</li>
+</ul>
+<h2 id="what-claude-can-do-in-the-app">What Claude can do in the app<a class="anchor" href="#what-claude-can-do-in-the-app" aria-label="What Claude can do in the app">#</a></h2>
+<p>Each session in the app is a process of your own <code>claude</code>, running in the project folder. HeyKit has no permission system of its own: what Claude may read, edit or run is decided by Claude Code&#39;s mode and rules.</p>
+<ul>
+<li>The <strong>mode</strong> and the <strong>allow and deny rules</strong> live in <code>&lt;project&gt;/.claude/settings.local.json</code>. Edit them in <strong>Cài đặt project</strong> (project settings), or click <strong>Luôn cho phép</strong> (always allow) on a permission card. <code>claude</code> run in a terminal in the same folder follows the same rules.</li>
+<li>The rules in the project&#39;s <code>.claude/settings.json</code> (the team&#39;s shared file) apply once the folder is trusted; the app only reads that file.</li>
+<li>Anything not yet allowed shows as a permission card in the session. Nothing is refused without a card.</li>
+<li>The default mode, <strong>Hỏi trước khi sửa</strong> (ask before edits), lets Claude read freely and asks before each file edit or command.</li>
+<li>HeyKit&#39;s tools that create, update and link tasks, issues and records are Claude Code tools too: Claude asks on a permission card like for anything else, and the change appears in the activity log, where you can undo it. Project manager agents and the Import kit send proposals to the <strong>Chờ duyệt</strong> (waiting for approval) tab instead of writing directly.</li>
+</ul>
+<p>The cards and the <strong>Cài đặt project</strong> page are described in the <a href="desktop.html">Desktop app guide</a>.</p>
+<p><strong>Two things to remember clearly.</strong></p>
+<ul>
+<li>Claude edits the project&#39;s files directly when you allow it, as when you use Claude Code in a terminal. The app has no undo button for that: review and undo it with git. The <strong>Phiên này</strong> (this session) panel lists the files Claude wrote in the session.</li>
+<li>Permission rules are guard rails, not a sandbox. A command or project script you allow (for example <code>bun run test</code>) can still do anything your account can. The same goes for hooks.</li>
+</ul>
+<h3 id="heykit-safety-rules">HeyKit safety rules<a class="anchor" href="#heykit-safety-rules" aria-label="HeyKit safety rules">#</a></h3>
+<p>HeyKit adds only a few deny rules of its own to each session. No mode, no project rule and no choice on a permission card can lift them:</p>
+<ul>
+<li>the documents of an opportunity with <code>ai_allowed: false</code>: no reading, no editing;</li>
+<li>the project&#39;s <code>.heykit/</code> folder: no reading, no editing;</li>
+<li>frozen versions in <code>versions/</code> folders: readable, not editable;</li>
+<li><code>~/.heykit</code> on your machine: no reading, no editing.</li>
+</ul>
+<p>They are listed under <strong>Luật an toàn</strong> (safety rules) in <strong>Cài đặt project</strong>. When an action is blocked, the session shows a <strong>Bị chặn</strong> (blocked) card naming the rule, and Claude is told so it looks for another way.</p>
+<h3 id="folder-trust">Folder trust<a class="anchor" href="#folder-trust" aria-label="Folder trust">#</a></h3>
+<p>A cloned folder can bring Claude Code settings, hooks and MCP servers with it, and hooks and MCP servers run commands on your machine. So the first time you open a project, the app shows what they would turn on and asks whether you trust the folder.</p>
+<ul>
+<li><strong>Not trusted</strong> (safe mode): sessions use only your own settings in <code>~/.claude</code>; no rule, hook or MCP server of the project is loaded.</li>
+<li><strong>Trusted:</strong> sessions load the project&#39;s settings as well. The project&#39;s hooks and MCP servers run without asking again.</li>
+</ul>
+<p>The trust state is stored on your machine, not in the project. Withdraw it at any time in <strong>Cài đặt project → Tin cậy thư mục</strong> (folder trust). The content of files in the project can still hold malicious instructions that Claude happens to read: read each permission card before you allow it.</p>
+<h3 id="one-writing-session-at-a-time">One writing session at a time<a class="anchor" href="#one-writing-session-at-a-time" aria-label="One writing session at a time">#</a></h3>
+<p>In a project, only one session writes files at a time. Another session&#39;s write request waits until that session&#39;s turn ends, and its card says which session it is waiting for. Reading never waits.</p>
+<h2 id="secret-files">Secret files<a class="anchor" href="#secret-files" aria-label="Secret files">#</a></h2>
+<p>The <code>privacy-block</code> hook of the Engineer kit asks or blocks before an agent reads or writes files that usually hold secrets, such as <code>.env</code> or <code>~/.ssh</code> keys. You can approve one call from the permission prompt; where nobody can answer, the call is refused. Templates and public keys are not blocked.</p>
+<h2 id="customer-data-ai-allowed">Customer data (<code>ai_allowed</code>)<a class="anchor" href="#customer-data-ai-allowed" aria-label="Customer data (ai_allowed)">#</a></h2>
+<p>For a sales opportunity with <code>ai_allowed: false</code>, a safety rule blocks Claude&#39;s file read and edit tools from that folder. The lock holds even when the key has a wrong type or the file is missing or cut off. Only you can change <code>ai_allowed</code>.</p>
+<ul>
+<li>A message that names a locked folder is refused before it reaches Claude.</li>
+<li>If a folder is locked after a session began, a session that is running stops, and the next message in that session is refused; start a new session, because the old one may already hold what is in that folder.</li>
+<li>While a project has a record closed to AI, the agent cannot run shell commands in a session (a command such as <code>cat</code> could read the locked folder). The session shows a notice about it. No rule or mode lifts this, not even <code>Bash(*)</code>. Turn AI back on for that record and start a new session if you need commands.</li>
+</ul>
+<p>See the <a href="presales.html">presales-ai kit</a>.</p>
+<h2 id="undo">Undo<a class="anchor" href="#undo" aria-label="Undo">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>What</th>
+<th>How to undo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Installing a kit, changing the prefix, <code>apply</code>, <code>update</code></td>
+<td><code>heykit rollback</code>, or <code>heykit recover &lt;id&gt;</code> to a snapshot</td>
+</tr>
+<tr>
+<td>Uninstalling</td>
+<td><code>heykit uninstall</code> puts files back byte for byte as before the install</td>
+</tr>
+<tr>
+<td>A change to HeyKit data in the app (an approved proposal, a task, a record)</td>
+<td>The undo button in the activity log</td>
+</tr>
+<tr>
+<td>Renaming commands in Settings</td>
+<td>The <strong>Hoàn tác</strong> button after applying</td>
+</tr>
+<tr>
+<td>Claude editing files in a session</td>
+<td>git</td>
+</tr>
+<tr>
+<td>A saved permission rule</td>
+<td><strong>Gỡ</strong> (remove) in <strong>Cài đặt project</strong></td>
+</tr>
+</tbody></table>
+<p><code>heykit backups list</code> shows the snapshots; HeyKit keeps the last 20 (change it with <code>backups.keep</code>). If an install is interrupted, the next writing command recovers it, and <code>heykit doctor</code> reports an error until then.</p>
+<p>Your own text in <code>CLAUDE.md</code> and <code>settings.json</code> is kept on install and on uninstall.</p>
+<h2 id="where-your-data-lives">Where your data lives<a class="anchor" href="#where-your-data-lives" aria-label="Where your data lives">#</a></h2>
+<p>In <strong>your project folder</strong>: plans, tasks, documents and other files as Markdown and YAML. HeyKit adds a <code>.heykit/</code> folder for its own data.</p>
+<p>In <strong><code>~/.heykit</code></strong> on your machine (on Windows <code>%USERPROFILE%\.heykit</code>):</p>
+<table>
+<thead>
+<tr>
+<th>Entry</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>heykit.config.yaml</code></td>
+<td>Shared configuration: prefix, aliases, kit sources</td>
+</tr>
+<tr>
+<td><code>state.json</code></td>
+<td>What HeyKit has installed</td>
+</tr>
+<tr>
+<td><code>backups/</code></td>
+<td>Snapshots to go back to</td>
+</tr>
+<tr>
+<td><code>cache/</code></td>
+<td>Downloaded kits</td>
+</tr>
+<tr>
+<td><code>logs/sessions/</code></td>
+<td>Logs of the sessions in the app</td>
+</tr>
+<tr>
+<td><code>logs/runs/</code></td>
+<td>Logs of agent runs from before 0.3</td>
+</tr>
+<tr>
+<td><code>agent-policies.json</code></td>
+<td>The packs turned on for each project, and the old agent rights from 0.2 kept as a backup</td>
+</tr>
+<tr>
+<td><code>permission-migrations.json</code></td>
+<td>Which projects had their old rights moved into Claude Code</td>
+</tr>
+<tr>
+<td><code>desktop.json</code></td>
+<td>Recent projects, app preferences, trusted folders, terminal panel state</td>
+</tr>
+<tr>
+<td><code>bin/</code></td>
+<td>The <code>heykit</code> program if you installed with <code>install.sh</code> or <code>install.ps1</code></td>
+</tr>
+</tbody></table>
+<p>The permissions of each project live in <code>&lt;project&gt;/.claude/settings.local.json</code>. The skills, agents, rules and hooks of the kits live in the folder of Claude Code (<code>~/.claude</code>).</p>
+<h2 id="what-is-sent-where">What is sent where<a class="anchor" href="#what-is-sent-where" aria-label="What is sent where">#</a></h2>
+<ul>
+<li>HeyKit has no server and sends no usage data.</li>
+<li>Claude talks to Anthropic through the <code>claude</code> you installed and signed in to, under Claude&#39;s terms. HeyKit keeps no API key.</li>
+<li>The command line contacts GitHub, or the kit source you choose, to fetch kits and updates. <code>heykit self-update</code> downloads the new release from GitHub and checks its checksum. Only GitHub receives your login, if you have one; URLs with a user name or password are refused and masked in all output.</li>
+<li>The app asks GitHub about issues and pull requests through your own <code>gh</code>.</li>
+<li>This website has no tracking and uses no CDN or external fonts.</li>
+</ul>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="desktop.html" rel="prev"><span>Previous</span><strong>Desktop app guide</strong></a>
+<a class="next" href="update.html" rel="next"><span>Next</span><strong>Update and uninstall</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#principles">Principles</a></li>
+<li class="l2"><a href="#what-claude-can-do-in-the-app">What Claude can do in the app</a></li>
+<li class="l3"><a href="#heykit-safety-rules">HeyKit safety rules</a></li>
+<li class="l3"><a href="#folder-trust">Folder trust</a></li>
+<li class="l3"><a href="#one-writing-session-at-a-time">One writing session at a time</a></li>
+<li class="l2"><a href="#secret-files">Secret files</a></li>
+<li class="l2"><a href="#customer-data-ai-allowed">Customer data (ai_allowed)</a></li>
+<li class="l2"><a href="#undo">Undo</a></li>
+<li class="l2"><a href="#where-your-data-lives">Where your data lives</a></li>
+<li class="l2"><a href="#what-is-sent-where">What is sent where</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>

@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en" data-static-lang>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#0d0f12">
+<title>Desktop app guide · HeyKit</title>
+<meta name="description" content="Projects and chat sessions, the cards of a session, permissions per project, the Bảng tab, the terminal and the settings of the Desktop app.">
+<link rel="icon" href="../../icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../assets/site.js"></script>
+<script src="../../assets/docs.js"></script>
+<script src="../../assets/search-en.js"></script>
+</head>
+<body class="docs">
+<a class="skip" href="#content">Skip to content</a>
+<header class="top">
+<a class="brand" href="../../"><img src="../../icon.png" alt="" width="28" height="28"><span>HeyKit</span></a>
+<span class="crumb">Documentation</span>
+<nav class="top-links" aria-label="HeyKit">
+<a href="../../">Home</a>
+<a href="../vi/desktop.html" lang="vi" hreflang="vi" data-set="vi">Tiếng Việt</a>
+</nav>
+</header>
+<div class="doc-grid">
+<aside class="doc-side">
+<div class="search">
+<label for="doc-search">Search the docs</label>
+<input id="doc-search" type="search" placeholder="Search page titles and headings (/)" autocomplete="off">
+<ul id="doc-results" hidden data-none="No results."></ul>
+</div>
+<nav aria-label="Documentation contents"><ol>
+<li><a href="index.html">Introduction</a></li>
+<li><a href="beginner.html">New here? Set up from scratch</a></li>
+<li><a href="install.html">Installation</a></li>
+<li><a href="quickstart.html">Quick start</a></li>
+<li><a href="cli.html">CLI reference</a></li>
+<li><a href="engineer.html">Engineer kit</a></li>
+<li><a href="presales.html">presales-ai kit</a></li>
+<li><a href="import.html">Import kit</a></li>
+<li><a href="desktop.html" aria-current="page">Desktop app guide</a></li>
+<li><a href="safety.html">Safety and privacy</a></li>
+<li><a href="update.html">Update and uninstall</a></li>
+<li><a href="faq.html">Troubleshooting and FAQ</a></li>
+</ol></nav>
+</aside>
+<main id="content" class="doc">
+<article>
+<h1>Desktop app guide</h1>
+<p>The Desktop app is where you talk with Claude in each project, answer what it asks and see the work on boards. The app runs the <code>claude</code> you installed and signed in to; it has no AI and no permission system of its own. All data stays Markdown and YAML files in your project. <a href="install.html">Install</a> the app first, then run <code>heykit onboard</code> so the kits exist in Claude Code. The interface of the app is in Vietnamese, so screen names below are given in Vietnamese with an English hint. Coming from 0.2? See <a href="#what-changed-from-0-2">What changed from 0.2</a>.</p>
+<h2 id="projects-and-sessions">Projects and sessions<a class="anchor" href="#projects-and-sessions" aria-label="Projects and sessions">#</a></h2>
+<p>The sidebar lists the open projects, each with its recent sessions. A session is a conversation with Claude in the project folder, like a Claude Code session in a terminal. A running session has a dot; a session with a card waiting for your answer is labelled <strong>chờ bạn</strong> (waiting for you).</p>
+<ul>
+<li><strong>Phiên mới</strong> (new session, <kbd>⌘N</kbd>, Ctrl N on Windows) opens an empty session in the project on screen.</li>
+<li><strong>Mở project…</strong> (open project) opens any folder. A folder without packs opens on <strong>Cài đặt project</strong> (project settings), where the app suggests packs from the file and folder names.</li>
+<li><strong>Tạo project mới</strong> (new project, in the command palette ⌘K) makes a new folder with the folders the packs you pick need, and starts git if you want.</li>
+<li><strong>Đóng project</strong> (close project) at the end of <strong>Cài đặt project</strong> takes the project off the list and stops its sessions and terminals. No file is deleted.</li>
+</ul>
+<p>Each project has the tabs <strong>Chat</strong>, <strong>Bảng</strong> (boards), <strong>Chờ duyệt</strong> (waiting for approval, shown only while proposals wait) and <strong>Cài đặt project</strong>. The list of recent projects is stored on your machine, not in the project folder. A folder from another tool can be brought into shape with the <a href="import.html">Import kit</a>.</p>
+<h3 id="folder-trust">Folder trust<a class="anchor" href="#folder-trust" aria-label="Folder trust">#</a></h3>
+<p>The first time you open a project, the app asks <strong>Tin cậy thư mục này?</strong> (trust this folder?) and shows what the project&#39;s own settings, hooks and MCP servers would turn on: the permission mode and rules, which hook commands run and when, which MCP servers, its own skills and commands.</p>
+<ul>
+<li><strong>Tin cậy</strong> (trust): sessions load the project&#39;s settings. The project&#39;s hooks and MCP servers run commands on your machine without asking again.</li>
+<li><strong>Mở ở chế độ an toàn</strong> (open in safe mode): sessions use your own settings only; no hook, MCP server or rule of the project is loaded.</li>
+</ul>
+<p>Change it at any time under <strong>Tin cậy thư mục</strong> (folder trust) in <strong>Cài đặt project</strong>.</p>
+<h2 id="in-a-session">In a session<a class="anchor" href="#in-a-session" aria-label="In a session">#</a></h2>
+<p><figure><img src="../../images/session.webp" alt="A session with a command card, a file edit card and next-step buttons" width="1800" height="1125" loading="lazy"><figcaption>A session with a command card, a file edit card and next-step buttons</figcaption></figure></p>
+<p>Type what you need in the chat box and press <kbd>Enter</kbd> (<kbd>⇧Enter</kbd> for a new line). Type <kbd>/</kbd> to see every skill and command Claude Code reports for this session; before the session starts, the list is the installed skills. <kbd>Esc</kbd> stops the running turn.</p>
+<p>Claude answers in text, and each thing it does shows as a card:</p>
+<table>
+<thead>
+<tr>
+<th>Card</th>
+<th>What it is</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Command and result</td>
+<td>A read, a search or a command, with its result. Reads in a row are grouped into one card.</td>
+</tr>
+<tr>
+<td>Sửa, Tạo (edit, create)</td>
+<td>The change to a file, line by line.</td>
+</tr>
+<tr>
+<td>Quyền (permission)</td>
+<td>Claude asks to do something; see <a href="#the-permission-card">The permission card</a>.</td>
+</tr>
+<tr>
+<td>Câu hỏi (question)</td>
+<td>A skill asks you: pick an answer or type another one, then <strong>Trả lời</strong> (answer).</td>
+</tr>
+<tr>
+<td>Plan sẵn sàng để duyệt (plan ready)</td>
+<td>The whole plan. <strong>Duyệt</strong> (approve) and Claude follows it, or <strong>Sửa plan</strong> (revise) with your feedback.</td>
+</tr>
+<tr>
+<td>Subagent</td>
+<td>A sub-agent doing part of the work, with its steps.</td>
+</tr>
+<tr>
+<td>Bị chặn (blocked)</td>
+<td>Something was refused: by you, by a hook, by a permission rule or a safety rule. Claude has been told.</td>
+</tr>
+<tr>
+<td>Lỗi (error)</td>
+<td>The turn did not finish, with the reason and a button such as <strong>Thử lại</strong> (retry) or <strong>Mở Cài đặt project</strong>.</td>
+</tr>
+</tbody></table>
+<p>The <strong>Chi tiết phiên</strong> (session details) button opens the <strong>Phiên này</strong> (this session) panel: the to-do list, the files Claude wrote in the session, the write-lock status, the mode, time, cost and session id. Files changed by commands in the terminal are not listed there.</p>
+<h3 id="next-steps">Next steps<a class="anchor" href="#next-steps" aria-label="Next steps">#</a></h3>
+<p>When a skill finishes without an error, the session shows the <strong>Bước tiếp theo</strong> (next step) buttons the kit declares; after <code>/hey-plan</code>, for example, <strong>Duyệt và cook</strong> (approve and cook). A button only fills the chat box with the command; you edit it if needed and send it yourself. The app never guesses a next step from Claude&#39;s answer and never runs one by itself.</p>
+<h3 id="session-mode">Session mode<a class="anchor" href="#session-mode" aria-label="Session mode">#</a></h3>
+<p>Each session runs in a mode, shown at the top of the page:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>What Claude does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Hỏi trước khi sửa</strong> (ask before edits)</td>
+<td>Reads freely; asks before each file edit or command, unless a rule allows it. Recommended.</td>
+</tr>
+<tr>
+<td><strong>Tự sửa file</strong> (edit files)</td>
+<td>Edits files in the project on its own; still asks before running commands.</td>
+</tr>
+<tr>
+<td><strong>Chỉ lập plan</strong> (plan only)</td>
+<td>Only reads and plans until you approve.</td>
+</tr>
+</tbody></table>
+<p>A new session starts in the project&#39;s default mode. Change the mode of a new session in the chat box (<kbd>⇧Tab</kbd>) before the first message; a session that has started keeps its mode.</p>
+<h3 id="the-permission-card">The permission card<a class="anchor" href="#the-permission-card" aria-label="The permission card">#</a></h3>
+<p><figure><img src="../../images/permission.webp" alt="The permission card with the choices Một lần, Luôn cho phép and Từ chối" width="1800" height="1125" loading="lazy"><figcaption>The permission card with the choices Một lần, Luôn cho phép and Từ chối</figcaption></figure></p>
+<p>When Claude needs to do something it is not yet allowed to, the session stops at a permission card: the command it will run, or the change it will write to a file. Choose:</p>
+<ul>
+<li><strong>Một lần</strong> (once, <kbd>1</kbd>): allow just this time.</li>
+<li><strong>Luôn cho phép</strong> (always allow, <kbd>2</kbd>): save a rule in the project&#39;s <code>.claude/settings.local.json</code>. From then on, matching actions run at once, in the app and when you run <code>claude</code> in a terminal in this folder. The button appears only when Claude Code can suggest a rule.</li>
+<li><strong>Từ chối</strong> (deny, <kbd>3</kbd>): type a note for Claude if you want (for example &quot;work in src/report instead&quot;) and send it. Claude is told and looks for another way.</li>
+</ul>
+<h3 id="one-writing-session-at-a-time">One writing session at a time<a class="anchor" href="#one-writing-session-at-a-time" aria-label="One writing session at a time">#</a></h3>
+<p>Only one session per project writes files at a time. If another session is writing, this session&#39;s write request waits, and the <strong>Đang chờ quyền ghi</strong> (waiting to write) card says for which session, with <strong>Mở phiên đó</strong> (open that session) and <strong>Thôi, từ chối</strong> (deny instead). Reading never waits.</p>
+<h2 id="cai-dat-project-project-settings">Cài đặt project (project settings)<a class="anchor" href="#cai-dat-project-project-settings" aria-label="Cài đặt project (project settings)">#</a></h2>
+<p><figure><img src="../../images/project-settings.webp" alt="The project settings page with the permission mode, allow rules and deny rules" width="1800" height="1125" loading="lazy"><figcaption>The project settings page with the permission mode, allow rules and deny rules</figcaption></figure></p>
+<p>Permissions are Claude Code&#39;s own, per project, stored in <code>&lt;project&gt;/.claude/settings.local.json</code>, the file Claude Code reads. The <strong>Cài đặt project</strong> page has:</p>
+<ul>
+<li><strong>Hướng dẫn cho agent</strong> (guidance for agents): what every agent of the project should follow, for example &quot;Always answer in Vietnamese&quot; or &quot;Run <code>bun test</code> before saying it is done&quot;. See <a href="#guidance-for-agents">Guidance for agents</a>.</li>
+<li><strong>Quyền của agent</strong> (agent permissions): what agents may do, in one section.<ul>
+<li><strong>Chế độ quyền</strong> (permission mode) at the top: the default for every new session; <code>claude</code> run in a terminal in this folder uses the same mode. The <strong>Không hỏi gì</strong> (ask nothing) mode can only be turned on outside HeyKit.</li>
+<li>One rule list, each rule labelled: <strong>Cho phép</strong> (allow: runs at once, without asking) and <strong>Chặn</strong> (deny: always refused, in every mode) are yours, added in the box under the list or with <strong>Luôn cho phép</strong> on a permission card, removed with <strong>Gỡ</strong>; <strong>Của nhóm</strong> (the team&#39;s) come from <code>.claude/settings.json</code> in git and the app only reads them; <strong>An toàn HeyKit</strong> (HeyKit safety) are always on and folded into one line, see <a href="safety.html#heykit-safety-rules">Safety and privacy</a>.</li>
+<li><strong>Thư mục khóa AI</strong> (folders closed to AI) at the end.</li>
+</ul>
+</li>
+<li><strong>Tin cậy thư mục</strong> (folder trust), <strong>Pack</strong> (on and off; turning a pack off deletes no file), <strong>Tóm tắt hằng ngày</strong> (daily summary) and <strong>Đóng project</strong>.</li>
+</ul>
+<h3 id="guidance-for-agents">Guidance for agents<a class="anchor" href="#guidance-for-agents" aria-label="Guidance for agents">#</a></h3>
+<p>Guidance lives in <code>&lt;project&gt;/.claude/rules/heykit.md</code>, one Markdown bullet per item. Once the folder is trusted, every session of the project gets this file first, before the prompt of any agent or skill; <code>claude</code> run in a terminal in this folder reads it too. In safe mode it does not: the file may have come with a repository you just downloaded. There are three ways to add guidance:</p>
+<ul>
+<li>Type it in <strong>Hướng dẫn cho agent</strong>; <strong>Sửa</strong> (edit) and <strong>Gỡ</strong> (remove) on each line; <strong>Mở file</strong> (open file) opens the file in the app&#39;s editor.</li>
+<li>In a session, type <code>/hey-rules thêm always answer in Vietnamese</code>, or say &quot;from now on always…&quot;. The agent writes the guidance to the file and shows the list. <code>/hey-rules</code> shows the list, <code>/hey-rules bỏ 2</code> removes item 2.</li>
+<li>Edit the file yourself. The page follows within a few seconds.</li>
+</ul>
+<p>New guidance applies to new and reopened sessions; a running session keeps the guidance it started with. Guidance cannot lift HeyKit&#39;s safety rules.</p>
+<p>If <code>.claude/settings.local.json</code> is not in <code>.gitignore</code>, the page says so and offers <strong>Thêm vào .gitignore</strong> (add to .gitignore), so your own rules are not committed to the repository. While the folder is in safe mode, sessions do not use the mode and rules on this page until you trust the folder.</p>
+<h2 id="bang-boards">Bảng (boards)<a class="anchor" href="#bang-boards" aria-label="Bảng (boards)">#</a></h2>
+<p><figure><img src="../../images/board.webp" alt="The task board next to the details of a task" width="1800" height="1125" loading="lazy"><figcaption>The task board next to the details of a task</figcaption></figure></p>
+<p>The <strong>Bảng</strong> tab holds the screens of the project&#39;s packs.</p>
+<p>For the Engineer kit:</p>
+<ul>
+<li><strong>Tổng quan</strong> (overview): the agent line, open tasks and issues, pull requests waiting, the daily summary, the next queue of work (<kbd>J</kbd> <kbd>K</kbd> to move, <kbd>↵</kbd> to run) and the activity log, where each change can be undone.</li>
+<li><strong>Board:</strong> the board is the plan. Cards come from the checklists in <code>plans/*/phase-*.md</code>; drag a card to another column and the file changes, edit the file and the card changes. The columns are the status: backlog, todo, doing, review, done. Select a card for its latest session and its activity. The actions on a task (<strong>Lên plan</strong>, <strong>Cook task</strong>, <strong>Chạy review</strong>, <strong>Debug</strong>, <strong>Sửa issue</strong>, <strong>Ghi journal</strong>) open a new session that runs the matching skill.</li>
+<li><strong>Issues</strong>, <strong>Roadmap</strong> and <strong>Journal</strong>.</li>
+</ul>
+<p>For the presales-ai kit: <strong>Tổng quan cơ hội</strong> (opportunity overview), <strong>Pipeline</strong>, <strong>Thư viện tài liệu</strong> (document library), <strong>Ma trận yêu cầu</strong> (requirement matrix) and <strong>Cuộc họp</strong> (meetings). In the library each document has versions (Draft, Internal review, Sent, Signed); you compare a frozen version with the working copy and freeze a new version. A frozen version is never overwritten; marking one as sent to the customer is your action. The <strong>Cho agent đọc tài liệu</strong> (let agents read documents) switch sets <code>ai_allowed</code> of the opportunity. See the <a href="presales.html">presales-ai kit</a>.</p>
+<p><kbd>R</kbd> reads the files and packs again.</p>
+<h2 id="cho-duyet-waiting-for-approval">Chờ duyệt (waiting for approval)<a class="anchor" href="#cho-duyet-waiting-for-approval" aria-label="Chờ duyệt (waiting for approval)">#</a></h2>
+<p>Project manager agents (such as <code>pm</code>) and the Import kit send proposals instead of writing directly. The proposals of a project are in its <strong>Chờ duyệt</strong> tab. Select one to see the reason, the evidence and the exact lines it will write. Shortcuts:</p>
+<table>
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><kbd>J</kbd> <kbd>K</kbd></td>
+<td>Select the next or previous proposal</td>
+</tr>
+<tr>
+<td><kbd>A</kbd></td>
+<td>Approve</td>
+</tr>
+<tr>
+<td><kbd>E</kbd></td>
+<td>Edit, then approve: drop some changes or retitle new items</td>
+</tr>
+<tr>
+<td><kbd>X</kbd></td>
+<td>Reject</td>
+</tr>
+<tr>
+<td><kbd>S</kbd></td>
+<td>Snooze</td>
+</tr>
+</tbody></table>
+<p>If a proposal changes while you are looking at it, the app shows the new version and you must review it before you can approve. After you approve, the change is written to the files and appears in the activity log, where you can undo it.</p>
+<h2 id="terminal">Terminal<a class="anchor" href="#terminal" aria-label="Terminal">#</a></h2>
+<p><kbd>⌃<code>&lt;/kbd&gt; (Control and the backtick key, on macOS too) shows or hides the terminal; &lt;kbd&gt;⌃⇧</code></kbd> opens a new tab. Each tab is a real shell running in the project folder: your login shell on macOS and Linux, PowerShell on Windows (PowerShell 7 if present). Any program runs, including interactive ones such as <code>claude</code>, <code>vim</code> or <code>heykit onboard</code>. There is search (⌘F, or Ctrl Shift F), copy and paste.</p>
+<p>Only you drive the terminal: agents have no way to type into it. Hiding the panel does not stop a shell; a tab ends when you close it, type <code>exit</code> or quit the app. There can be up to 16 terminals at once.</p>
+<h2 id="command-palette-and-window">Command palette and window<a class="anchor" href="#command-palette-and-window" aria-label="Command palette and window">#</a></h2>
+<p><strong>Tìm hoặc chạy lệnh</strong> (search or run a command, <kbd>⌘K</kbd>, Ctrl K on Windows) finds projects, sessions, screens and actions. <kbd>⌘1</kbd>…<kbd>⌘9</kbd> switch between sessions. The full list of shortcuts is in <strong>Cài đặt → Phím tắt</strong> (Settings, keyboard shortcuts).</p>
+<p>The smallest window is 800×560. In a narrow window the sidebar shrinks to a strip of icons and opens over the page when you need it.</p>
+<h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Settings">#</a></h2>
+<ul>
+<li><strong>Tên lệnh</strong> (command names): change the prefix, the separator and the aliases of the skills. The app previews exactly which files it will write and asks before applying; afterwards there is an <strong>Hoàn tác</strong> (undo) button. It is the same as <code>heykit config set</code> and <code>heykit apply</code>.</li>
+<li><strong>Cập nhật &amp; Kit</strong> (updates and kits): the versions of the app and of the <code>heykit</code> command line, against the newest on GitHub. <strong>Tải bản …</strong> downloads the Desktop installer for your machine into Downloads, checks its SHA256 and opens it; the app never replaces itself. <strong>Cập nhật CLI</strong> asks first, then runs <code>heykit self-update</code>; when <code>heykit</code> came from npm, the app shows the npm command to run instead. The kit table lists the installed kits and those your sources offer: <strong>Cài</strong> (install), <strong>Cập nhật</strong> (update) and <strong>Cập nhật tất cả</strong> (update all) all show a preview (with the old → new version), take a snapshot before writing, and offer <strong>Hoàn tác</strong> (undo). Once a day, when the app opens, HeyKit checks on its own and puts a dot beside <strong>Cài đặt</strong> when something newer exists; turn this off with the switch at the end of the section. The check downloads nothing.</li>
+<li><strong>Runtime:</strong> the path and version of the <code>claude</code> the app runs. HeyKit keeps no API key.</li>
+<li><strong>Phím tắt</strong> (keyboard shortcuts).</li>
+<li><strong>Giao diện</strong> (appearance): Tối (dark), Sáng (light) or Theo hệ thống (follow the system).</li>
+</ul>
+<p>Permissions are not in the app settings: they are in the <a href="#cai-dat-project-project-settings">project settings</a> of each project.</p>
+<h2 id="folder-and-editor">Folder and editor<a class="anchor" href="#folder-and-editor" aria-label="Folder and editor">#</a></h2>
+<p>The sidebar has two tabs: <strong>Project</strong> (projects and sessions, as before) and <strong>Folder</strong>. <strong>Folder</strong> shows the file tree of the open project, hiding what <code>.gitignore</code> ignores; <strong>Hiện tất cả</strong> (show all) shows everything. The tree follows changes made by agents or other programs.</p>
+<p>Click a file to open it in an editor built on VS Code&#39;s open-source parts: tabs, splits, highlighting, find and replace, go to line, save with ⌘S (Ctrl+S on Windows). Markdown has a preview beside the source. <strong>Mở trong VS Code</strong> opens the file in VS Code when you need more.</p>
+<ul>
+<li>If an agent changes a file you have open with unsaved changes, the app asks which version to keep; if you have not typed anything, the file reloads.</li>
+<li>On a page of no project (Cài đặt), clicking a file goes to the project&#39;s main page and opens the file there. Moving to another project or <strong>Đóng project</strong> with unsaved files asks whether to save or drop them first; <strong>Huỷ</strong> (cancel) changes nothing.</li>
+<li>Files under <code>versions/</code> are read-only. Secret files (<code>.env</code>, keys…) do not open. Binary or very large files show a notice instead of their content.</li>
+<li><strong>Tiện ích</strong> (extensions) installs from Open VSX: themes, languages, snippets and other web extensions. Extensions that need Node (for example Python support or GitLens) do not work yet and are refused with the reason. The app asks whether you trust the publisher before installing.</li>
+</ul>
+<h2 id="what-is-new-in-0-5">What is new in 0.5<a class="anchor" href="#what-is-new-in-0-5" aria-label="What is new in 0.5">#</a></h2>
+<ul>
+<li>The <strong>Folder</strong> tab with the file tree and an in-app editor, Markdown preview and extensions from Open VSX. See <a href="#folder-and-editor">Folder and editor</a>.</li>
+<li>The project settings page has six sections; rules and the mode are merged into <strong>Quyền của agent</strong> (agent permissions), and rules for agents are renamed <strong>Hướng dẫn cho agent</strong> (guidance for agents).</li>
+<li>One seamless top bar: no white title bar on macOS; on Windows the window buttons follow the app&#39;s colours.</li>
+<li>0.5.1: reading HeyKit&#39;s items, documents and proposals no longer asks for permission (writing still asks); stopping a session while a permission card waits no longer shows a red error; the logo no longer touches the macOS window buttons.</li>
+</ul>
+<h2 id="what-is-new-in-0-4">What is new in 0.4<a class="anchor" href="#what-is-new-in-0-4" aria-label="What is new in 0.4">#</a></h2>
+<ul>
+<li><strong>Quy tắc cho agent</strong> (rules for agents) at the top of the project settings page, and the <code>/hey-rules</code> command (shipped with the import kit, which is installed with every kit) to have an agent add a rule.</li>
+<li>A session opened from <strong>Tóm tắt đầu ngày</strong> (daily summary), a pack action, <strong>Nhờ Claude tư vấn</strong> (ask Claude for advice) or <strong>Chuyển dự án này sang HeyKit</strong> (bring this project into HeyKit) has the same tools as a chat session (read files, run commands, edit through permission cards) and loads the project&#39;s settings like a chat session. The agent only brings its prompt.</li>
+</ul>
+<h2 id="what-changed-from-0-2">What changed from 0.2<a class="anchor" href="#what-changed-from-0-2" aria-label="What changed from 0.2">#</a></h2>
+<p>The app now works through chat sessions, and permissions now use Claude Code&#39;s own mechanism.</p>
+<ul>
+<li><strong>Chat is the main screen.</strong> The sidebar holds projects and their sessions. Each session is a process of your own <code>claude</code>, with a card for each action, and it asks you inside the session instead of refusing silently.</li>
+<li><strong>Permissions per project</strong>, in <code>.claude/settings.local.json</code>, edited in <strong>Cài đặt project</strong> or from a permission card. A rule you save also holds when you run <code>claude</code> in a terminal.</li>
+<li><strong>Removed:</strong> the shared <strong>Cần bạn quyết</strong> inbox, the Agent console screen, <strong>Cài đặt → Quyền agent</strong> (agent rights), the rights levels and the ask/write-at-once switches. Proposals are now in the <strong>Chờ duyệt</strong> tab of each project; boards, the pipeline and documents are in the <strong>Bảng</strong> tab; the chat panel on the right has given way to sessions.</li>
+<li><strong>New:</strong> folder trust, one writing session at a time, next steps declared by the kit, a light theme, windows from 800×560.</li>
+<li><strong>Kits:</strong> next-step buttons need a kit that declares <code>next</code>, and such a kit needs the <code>heykit</code> command line 0.2.2 or later. Update the command line, then run <code>heykit update</code>, as in <a href="update.html">Update and uninstall</a>.</li>
+</ul>
+<p><strong>Moving the old rights.</strong> The first time you open each project after upgrading, the app moves that project&#39;s old agent rights into Claude Code, once:</p>
+<ul>
+<li>the read-only level keeps the <strong>Hỏi trước khi sửa</strong> mode; the edit level and the development-commands level become the <strong>Tự sửa file</strong> mode;</li>
+<li>the development-commands level also adds allow rules for the usual commands such as <code>git add</code>, <code>git commit</code>, test, lint, build;</li>
+<li>a &quot;write at once&quot; switch adds an allow rule for the matching HeyKit write tool.</li>
+</ul>
+<p>A mode you already set in Claude Code yourself is not replaced. The app tells you in one line what it moved; review it in <strong>Cài đặt project</strong>. The old file <code>~/.heykit/agent-policies.json</code> is not changed and stays as a backup, so installing 0.2 again still works. Earlier runs that had a Claude Code session still appear in the session list, and sending a message continues that same conversation.</p>
+
+</article>
+<nav class="pager" aria-label="Documentation">
+<a class="prev" href="import.html" rel="prev"><span>Previous</span><strong>Import kit</strong></a>
+<a class="next" href="safety.html" rel="next"><span>Next</span><strong>Safety and privacy</strong></a>
+</nav>
+</main>
+<aside class="doc-toc" aria-label="On this page">
+<strong>On this page</strong>
+<ul>
+<li class="l2"><a href="#projects-and-sessions">Projects and sessions</a></li>
+<li class="l3"><a href="#folder-trust">Folder trust</a></li>
+<li class="l2"><a href="#in-a-session">In a session</a></li>
+<li class="l3"><a href="#next-steps">Next steps</a></li>
+<li class="l3"><a href="#session-mode">Session mode</a></li>
+<li class="l3"><a href="#the-permission-card">The permission card</a></li>
+<li class="l3"><a href="#one-writing-session-at-a-time">One writing session at a time</a></li>
+<li class="l2"><a href="#cai-dat-project-project-settings">Cài đặt project (project settings)</a></li>
+<li class="l3"><a href="#guidance-for-agents">Guidance for agents</a></li>
+<li class="l2"><a href="#bang-boards">Bảng (boards)</a></li>
+<li class="l2"><a href="#cho-duyet-waiting-for-approval">Chờ duyệt (waiting for approval)</a></li>
+<li class="l2"><a href="#terminal">Terminal</a></li>
+<li class="l2"><a href="#command-palette-and-window">Command palette and window</a></li>
+<li class="l2"><a href="#settings">Settings</a></li>
+<li class="l2"><a href="#folder-and-editor">Folder and editor</a></li>
+<li class="l2"><a href="#what-is-new-in-0-5">What is new in 0.5</a></li>
+<li class="l2"><a href="#what-is-new-in-0-4">What is new in 0.4</a></li>
+<li class="l2"><a href="#what-changed-from-0-2">What changed from 0.2</a></li>
+</ul>
+</aside>
+</div>
+<footer class="foot"><span>HeyKit is released under the MIT license.</span> <a href="https://github.com/andyninety9/heykit/issues" rel="noopener noreferrer">Report a problem</a> · <a href="https://github.com/andyninety9/heykit/releases" rel="noopener noreferrer">Releases</a></footer>
+</body>
+</html>
